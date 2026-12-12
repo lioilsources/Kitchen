@@ -1,0 +1,80 @@
+# Buddha-Bar Prague: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: buddha-bar.cz/cs/menu, jídelní a dezertní menu jaro/léto 2026 (PDF)).
+#   make run CONFIG=menus/praha/buddha-bar.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "buddha-bar.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: nigiri-losos}
+  - {sku: nigiri-tunak}
+  - {sku: nigiri-tataki}
+  - {sku: nigiri-uhor}
+  - {sku: nigiri-hamachi}
+  - {sku: nigiri-hotate}
+  - {sku: nigiri-wagyu}
+  - {sku: nigiri-foie-gras}
+  - {sku: nigiri-set}
+  - {sku: sushi-vyber-2}
+  - {sku: tataki-losos}
+  - {sku: tataki-hrebenatka}
+  - {sku: tataki-hamachi}
+  - {sku: sashimi-tunak}
+  - {sku: sashimi-losos}
+  - {sku: sashimi-uhor}
+  - {sku: sashimi-bila-ryba}
+  - {sku: sashimi-set}
+  - {sku: roll-scallop}
+  - {sku: roll-spicy-tuna}
+  - {sku: roll-del-fuego}
+  - {sku: roll-hamachi}
+  - {sku: roll-dragon}
+  - {sku: roll-philadelphia}
+  - {sku: roll-vege}
+  - {sku: maki-avokado}
+  - {sku: maki-losos}
+  - {sku: maki-tunak}
+  - {sku: maki-okurka}
+  - {sku: maki-uhor}
+  - {sku: maki-hamachi}
+  - {sku: ceviche}
+  - {sku: salat-kureci-asijsky}
+  - {sku: salat-mango-thai}
+  - {sku: wagyu-tataki}
+  - {sku: salat-langustinky}
+  - {sku: jarni-zavitky}
+  - {sku: lilek-miso}
+  - {sku: robata-hovezi}
+  - {sku: tom-yum}
+  - {sku: hovezi-wok-pepr}
+  - {sku: krevety-kari-bisque}
+  - {sku: black-cod}
+  - {sku: pekingska-kachna}
+  - {sku: kari-cervene-zelenina}
+  - {sku: wok-tofu}
+  - {sku: udon}
+  - {sku: smazena-ryze}
+  - {sku: mango-polevka}
+  - {sku: cokoladova-tartaletka}
+  - {sku: karamel-ananas}
+  - {sku: mochi}
+  - {sku: tataki-tunak}
+  - {sku: kaviar}
+  - {sku: edamame}
+  - {sku: gyoza}
+  - {sku: krevety-tempura}
+  - {sku: kureci-supreme}
+  - {sku: wagyu-svickova}
+  - {sku: losos-filet}
+  - {sku: jehneci-kotletky}
+  - {sku: hranolky-lanyz}
+  - {sku: fondant}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

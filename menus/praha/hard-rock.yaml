@@ -1,0 +1,49 @@
+# Hard Rock Cafe Prague: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: Hard Rock Cafe Prague, menu PDF 1/26 Prague ENG).
+#   make run CONFIG=menus/praha/hard-rock.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "hard-rock.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: nachos}
+  - {sku: bangkok-krevety}
+  - {sku: kureci-stripsy}
+  - {sku: ny-strip}
+  - {sku: fajitas}
+  - {sku: smokehouse-combo}
+  - {sku: bbq-kure}
+  - {sku: twisted-mac}
+  - {sku: legendary-burger}
+  - {sku: bbq-bacon-burger}
+  - {sku: legendary-smashed}
+  - {sku: diablo-smashed}
+  - {sku: classic-smashed}
+  - {sku: grilled-chicken-sandwich}
+  - {sku: messi-sandwich}
+  - {sku: cobb-salat}
+  - {sku: southwestern-bowl}
+  - {sku: loaded-fries}
+  - {sku: kureci-kridla}
+  - {sku: losos-filet}
+  - {sku: zebra}
+  - {sku: og-pulled-pork}
+  - {sku: caesar-salat}
+  - {sku: hranolky}
+  - {sku: cibulove-krouzky}
+  - {sku: mac-cheese}
+  - {sku: pecena-zelenina}
+  - {sku: bramborova-kase}
+  - {sku: mix-salatu}
+  - {sku: brownie}
+  - {sku: cheesecake}
+  - {sku: ovocny-kolac}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

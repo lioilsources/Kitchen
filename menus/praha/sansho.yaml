@@ -1,0 +1,28 @@
+# Sansho: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: sansho.cz/lunch a /barmenu (obědové a barové menu, obrázky)).
+#   make run CONFIG=menus/praha/sansho.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "sansho.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: lionhead-polevka}
+  - {sku: kimchi-rolka}
+  - {sku: krab-slider}
+  - {sku: jackfruit-sambal}
+  - {sku: bucek-tri-pepre}
+  - {sku: karamel-veprove}
+  - {sku: rendang}
+  - {sku: sambal-kari-plody}
+  - {sku: gyoza}
+  - {sku: gyoza-houby}
+  - {sku: sashimi-losos}
+  - {sku: ny-strip}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

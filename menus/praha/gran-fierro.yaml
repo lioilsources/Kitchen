@@ -1,0 +1,43 @@
+# Gran Fierro: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: granfierro.cz/menu).
+#   make run CONFIG=menus/praha/gran-fierro.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "gran-fierro.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: mix-grill-argentina}
+  - {sku: mix-grill-veg}
+  - {sku: empanadas}
+  - {sku: yuca-frita}
+  - {sku: provoleta}
+  - {sku: chorizo-criollo}
+  - {sku: ravioli-shiitake}
+  - {sku: padron}
+  - {sku: pina-waldorf}
+  - {sku: palacinka-dulce}
+  - {sku: hovezi-tatarak}
+  - {sku: krevety-aioli}
+  - {sku: cheeseburger}
+  - {sku: veprova-kotleta}
+  - {sku: chobotnice-gril}
+  - {sku: risotto-parmigiano}
+  - {sku: rump-steak}
+  - {sku: flank-steak}
+  - {sku: rib-eye}
+  - {sku: biftek}
+  - {sku: chateaubriand}
+  - {sku: mix-salatu}
+  - {sku: hranolky}
+  - {sku: grilovana-zelenina}
+  - {sku: karamel-ananas}
+  - {sku: cheesecake}
+  - {sku: cokoladova-pena}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

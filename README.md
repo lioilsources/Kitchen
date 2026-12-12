@@ -45,6 +45,53 @@ make run CONFIG=config.kids.yaml      # macOS povolí příchozí spojení; IP M
 
 Novou hru začneš smazáním `kids.db`.
 
+## Pražské restaurace (reálná menu)
+
+Společný katalog jídel `menus/praha/dishes.yaml` (646 jídel z lístků pražských restaurací podle
+[žebříčku Praguest](https://www.praguest.com/cz/nejlepsi-restaurace-v-praze)) a každá restaurace má vlastní menu
+`menus/praha/<restaurace>.yaml`, které z katalogu bere jídla jen podle `sku` (stanici, čas apod. si může přepsat).
+`name` je krátký název na displeje, `aliases` drží celé názvy z lístků, takže bon z pokladny trefí správné jídlo.
+Fotky `art/praha/<sku>.jpg` jsou společné (FLUX.1-schnell, prompty v [`art/praha/README.md`](art/praha/README.md)).
+
+| Restaurace | Config | Jídel |
+|---|---|---|
+| U Matěje | `menus/praha/umateje.yaml` | 20 |
+| Steiner's (Grand Hotel Bohemia) | `menus/praha/steiners.yaml` | 17 |
+| Folklore Garden | `menus/praha/folklore-garden.yaml` | 11 |
+| Ribs of Prague | `menus/praha/ribs-of-prague.yaml` | 26 |
+| Masaryčka | `menus/praha/masarycka.yaml` | 32 |
+| Pivovar U Supa | `menus/praha/u-supa.yaml` | 27 |
+| Restaurace Obecní dům | `menus/praha/obecni-dum.yaml` | 27 |
+| The Artisan (Marriott) | `menus/praha/the-artisan.yaml` | 42 |
+| ZEM (Andaz Prague) | `menus/praha/zem.yaml` | 34 |
+| ZINC (Hilton Old Town) | `menus/praha/zinc.yaml` | 22 |
+| Isaac's BBQ | `menus/praha/isaacs-bbq.yaml` | 28 |
+| Hard Rock Cafe Prague | `menus/praha/hard-rock.yaml` | 33 |
+| Les Moules | `menus/praha/les-moules.yaml` | 45 |
+| The Dutch Pub | `menus/praha/dutch-pub.yaml` | 42 |
+| La Gare | `menus/praha/la-gare.yaml` | 37 |
+| Marina Ristorante | `menus/praha/marina.yaml` | 61 |
+| Indian Jewel | `menus/praha/indian-jewel.yaml` | 76 |
+| Buddha-Bar Prague | `menus/praha/buddha-bar.yaml` | 64 |
+| Asian Temple | `menus/praha/asian-temple.yaml` | 97 |
+| Sansho (oběd a bar) | `menus/praha/sansho.yaml` | 12 |
+| Gran Fierro | `menus/praha/gran-fierro.yaml` | 27 |
+| Lola Vermut y Tapas | `menus/praha/lola.yaml` | 25 |
+| La Bodeguita del Medio | `menus/praha/bodeguita.yaml` | 46 |
+| Pytloun Sky Bar | `menus/praha/pytloun-sky-bar.yaml` | 14 |
+| Deer Restaurant | `menus/praha/deer.yaml` | 45 |
+| Fly Vista Rooftop | `menus/praha/fly-vista.yaml` | 48 |
+| BRICK'S | `menus/praha/bricks.yaml` | 39 |
+| všechno z katalogu | `menus/praha/vse.yaml` | 646 |
+
+Bez jídelního lístku na webu (přeskočeno): Talíř, Zlatá Praha (jen degustační menu), 1890 (NH Carlo IV), Augustine (web nejde otevřít), Old Armoury (jen nápoje), Puro Gelato, Steiner & Kovarik (čokoláda), Muna (jen Instagram).
+
+```bash
+make run CONFIG=menus/praha/u-supa.yaml
+```
+
+Celou restauraci přidá `python3 tools/menubatch.py <data.py>` (formát dat popsaný v nástroji). Nové jídlo ručně: řádek do `dishes.yaml` (+ řádek `sku | subj` do `art/praha/README.md` na fotku), pak `- {sku: …}` do menu restaurace.
+
 ## Komponenty
 
 ```
@@ -84,7 +131,7 @@ make linux                                  # bin/predavka-server-linux-amd64 (b
 sudo cp deploy/predavka.service /etc/systemd/system/ && sudo systemctl enable --now predavka
 ```
 
-Snapcast a reproduktory: [`deploy/snapcast.md`](deploy/snapcast.md). Displeje: Android TV/tablet s Flutter
+Snapcast a reproduktory: [`deploy/snapcast.md`](deploy/snapcast.md). Beta test na iPadu a iPhonu: [`docs/beta-ios.md`](docs/beta-ios.md). Displeje: Android TV/tablet s Flutter
 aplikací, nebo prohlížeč na `http://predavka.local:8080/floor.html`.
 
 ## Testy
