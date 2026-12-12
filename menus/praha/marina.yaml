@@ -1,0 +1,77 @@
+# Marina Ristorante: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: marinaristorante.cz/jidelni-listek).
+#   make run CONFIG=menus/praha/marina.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "marina.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: gamberi-zenzero}
+  - {sku: bruschetta-pomodoro}
+  - {sku: bruschetta-funghi}
+  - {sku: carbonara}
+  - {sku: amatriciana}
+  - {sku: spaghetti-mafiosi}
+  - {sku: maccarun-nduja}
+  - {sku: tagliatelle-bolognese}
+  - {sku: maccarun-losos}
+  - {sku: linguine-frutti}
+  - {sku: gnocchetti-lanyz}
+  - {sku: risotto-nero}
+  - {sku: risotto-funghi}
+  - {sku: risotto-parmigiano}
+  - {sku: pesce-spada}
+  - {sku: ossobuco}
+  - {sku: piatto-pesce}
+  - {sku: astice-diavolo}
+  - {sku: pesce-sale}
+  - {sku: t-bone}
+  - {sku: wagyu-svickova}
+  - {sku: jehneci-kotletky}
+  - {sku: brambory}
+  - {sku: lanyzove-pyre}
+  - {sku: pizza-carpaccio}
+  - {sku: pizza-quattro-formaggi}
+  - {sku: pizza-margherita}
+  - {sku: pizza-diavola}
+  - {sku: pizza-salami-scamorza}
+  - {sku: pizza-capricciosa}
+  - {sku: pizza-prosciutto-cotto}
+  - {sku: pizza-crudo}
+  - {sku: pizza-pollo}
+  - {sku: pizza-vegetariana}
+  - {sku: pizza-tonno}
+  - {sku: fondant}
+  - {sku: cokoladova-pena}
+  - {sku: gnocchi-ricotta}
+  - {sku: hovezi-vyvar}
+  - {sku: rajska-polevka}
+  - {sku: bouillabaisse}
+  - {sku: burrata}
+  - {sku: tatarak-losos}
+  - {sku: carpaccio}
+  - {sku: hovezi-tatarak}
+  - {sku: tagliere}
+  - {sku: salat-kozi-syr}
+  - {sku: caesar-salat}
+  - {sku: caesar}
+  - {sku: mix-salatu}
+  - {sku: losos-filet}
+  - {sku: chobotnice-gril}
+  - {sku: kachni-stehno}
+  - {sku: rib-eye}
+  - {sku: tomahawk}
+  - {sku: biftek}
+  - {sku: grilovana-zelenina}
+  - {sku: tiramisu}
+  - {sku: creme-brulee}
+  - {sku: cheesecake}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

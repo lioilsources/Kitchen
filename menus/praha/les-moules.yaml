@@ -1,0 +1,61 @@
+# Les Moules: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: lesmoules.cz/menu/alacarte, /menu/musle-od-29-10, /menu/ustrice).
+#   make run CONFIG=menus/praha/les-moules.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "les-moules.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: krevety-lastura}
+  - {sku: kalamary-plnene}
+  - {sku: grundle}
+  - {sku: fritto-misto}
+  - {sku: cekankovy-salat}
+  - {sku: salat-chobotnice}
+  - {sku: humr}
+  - {sku: panev-royale}
+  - {sku: krevety-aioli}
+  - {sku: krevety-tom-yum}
+  - {sku: tatarak-royal}
+  - {sku: ballotine}
+  - {sku: masove-koule}
+  - {sku: ruzickova-kapusta}
+  - {sku: musle-nature}
+  - {sku: musle-vino}
+  - {sku: musle-les-moules}
+  - {sku: musle-creme}
+  - {sku: musle-pomodoro}
+  - {sku: musle-mariniere}
+  - {sku: musle-chorizo}
+  - {sku: musle-thai}
+  - {sku: musle-truffe}
+  - {sku: musle-nekonecny}
+  - {sku: ustrice}
+  - {sku: visnovy-pohar}
+  - {sku: kaviar}
+  - {sku: svatojakubky}
+  - {sku: foie-gras}
+  - {sku: sneci}
+  - {sku: hovezi-tatarak}
+  - {sku: hranolky-lanyz}
+  - {sku: syrove-prkenko}
+  - {sku: bouillabaisse}
+  - {sku: mix-salatu}
+  - {sku: salat-gorgonzola}
+  - {sku: chobotnice-gril}
+  - {sku: losos-filet}
+  - {sku: biftek}
+  - {sku: hranolky}
+  - {sku: grenaille}
+  - {sku: creme-brulee}
+  - {sku: fondant}
+  - {sku: dezert-sezona}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

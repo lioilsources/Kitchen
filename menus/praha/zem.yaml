@@ -1,0 +1,50 @@
+# ZEM (Andaz Prague): menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: menumodo.com, večerní à la carte 12. 10. 2026).
+#   make run CONFIG=menus/praha/zem.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "zem.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: bucek-v-pivu}
+  - {sku: susene-uzeniny}
+  - {sku: tataki-tunak}
+  - {sku: okurkovy-salat}
+  - {sku: karaage}
+  - {sku: gyoza}
+  - {sku: edamame}
+  - {sku: krevety-yakitori}
+  - {sku: kanci-hrbet}
+  - {sku: houbovy-kuba}
+  - {sku: veprovy-rizek}
+  - {sku: morske-plody-robata}
+  - {sku: tomahawk}
+  - {sku: kureci-prso}
+  - {sku: tunak-steak}
+  - {sku: kralovske-krevety}
+  - {sku: prazma}
+  - {sku: veprova-kotleta}
+  - {sku: lanyzove-brambory}
+  - {sku: zem-salat}
+  - {sku: pekanova-tartaletka}
+  - {sku: mrkvovy-dort}
+  - {sku: kulajda}
+  - {sku: hovezi-tatarak}
+  - {sku: kachni-stehno}
+  - {sku: gulas}
+  - {sku: rib-eye}
+  - {sku: biftek}
+  - {sku: pstruh-gril}
+  - {sku: morsky-vlk}
+  - {sku: grilovana-zelenina}
+  - {sku: bramborova-kase}
+  - {sku: syrove-prkenko}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

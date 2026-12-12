@@ -1,0 +1,58 @@
+# The Artisan (Marriott): menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: theartisan.cz/en/our-menus, večerní a dětské menu).
+#   make run CONFIG=menus/praha/the-artisan.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "the-artisan.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: susene-hovezi-salat}
+  - {sku: jehneci-marinovane}
+  - {sku: syrovy-krem-krasolesi}
+  - {sku: uzeny-pstruh}
+  - {sku: rybi-kroketa}
+  - {sku: rajce-granita}
+  - {sku: rajska-polevka}
+  - {sku: little-gem}
+  - {sku: kvetak-miso}
+  - {sku: teleci-panenka}
+  - {sku: hovezi-okurky}
+  - {sku: hovezi-brisket}
+  - {sku: veprova-pecene}
+  - {sku: steak-dne}
+  - {sku: libecek-rolada}
+  - {sku: koprivovy-puding}
+  - {sku: pampeliskova-zmrzlina}
+  - {sku: pohanka-dezert}
+  - {sku: detske-kure}
+  - {sku: detsky-losos}
+  - {sku: testoviny-pomodoro}
+  - {sku: detsky-sendvic}
+  - {sku: mini-burger}
+  - {sku: cheesecake}
+  - {sku: ovocny-kolac}
+  - {sku: ovocny-salat}
+  - {sku: bramborova-kase}
+  - {sku: grilovana-zelenina}
+  - {sku: hovezi-tatarak}
+  - {sku: kulajda}
+  - {sku: pstruh-gril}
+  - {sku: candat}
+  - {sku: langos}
+  - {sku: kralik}
+  - {sku: kureci-supreme}
+  - {sku: kachni-prso}
+  - {sku: rib-eye}
+  - {sku: biftek}
+  - {sku: hranolky}
+  - {sku: syrove-prkenko}
+  - {sku: nugety}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}
