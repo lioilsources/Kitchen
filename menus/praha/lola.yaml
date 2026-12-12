@@ -1,0 +1,41 @@
+# Lola Vermut y Tapas: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: lolapraga.cz/menu).
+#   make run CONFIG=menus/praha/lola.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "lola.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: olivy}
+  - {sku: mandle}
+  - {sku: croquetas}
+  - {sku: jamon-iberico}
+  - {sku: manchego}
+  - {sku: pa-amb-tomaquet}
+  - {sku: bravas}
+  - {sku: tortilla}
+  - {sku: berenjena}
+  - {sku: chrest}
+  - {sku: chorizo-slider}
+  - {sku: pulpo-gallega}
+  - {sku: chipirones}
+  - {sku: albondigas-bacalao}
+  - {sku: carrillada}
+  - {sku: arroz-pluma}
+  - {sku: pa-amb-xocolata}
+  - {sku: jahody-slehacka}
+  - {sku: tagliere}
+  - {sku: padron}
+  - {sku: krevety-aioli}
+  - {sku: rump-steak}
+  - {sku: bao}
+  - {sku: creme-brulee}
+  - {sku: cheesecake}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

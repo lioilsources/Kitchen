@@ -1,0 +1,30 @@
+# Pytloun Sky Bar & Restaurant: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: pytlounrestaurants.com, Sky Bar à la carte 26/10 (PDF)).
+#   make run CONFIG=menus/praha/pytloun-sky-bar.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "pytloun-sky-bar.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: salat-kachni-prso}
+  - {sku: salat-beluga}
+  - {sku: veprovy-tomahawk}
+  - {sku: halloumi}
+  - {sku: tatarak-tunak}
+  - {sku: hovezi-tatarak}
+  - {sku: mix-salatu}
+  - {sku: rib-eye}
+  - {sku: flank-steak}
+  - {sku: veprova-panenka}
+  - {sku: kureci-supreme}
+  - {sku: tunak-steak}
+  - {sku: cheesecake}
+  - {sku: fondant}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

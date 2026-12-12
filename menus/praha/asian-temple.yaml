@@ -1,0 +1,113 @@
+# Asian Temple: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: asiantemple.cz/cs/menu/a-la-carte).
+#   make run CONFIG=menus/praha/asian-temple.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "asian-temple.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: nigiri-olihen}
+  - {sku: nigiri-avokado}
+  - {sku: nigiri-kreveta}
+  - {sku: nigiri-bila-ryba}
+  - {sku: gunkan-tobiko}
+  - {sku: nigiri-tacos}
+  - {sku: rolls-set}
+  - {sku: roll-tempura-seafood}
+  - {sku: roll-crunchy-shrimp}
+  - {sku: roll-crunchy-salmon}
+  - {sku: roll-tiger}
+  - {sku: roll-surimi}
+  - {sku: roll-rainbow}
+  - {sku: roll-wagyu}
+  - {sku: roll-hawaiian}
+  - {sku: roll-unagi}
+  - {sku: roll-mango-wave}
+  - {sku: maki-kreveta}
+  - {sku: maki-shiitake}
+  - {sku: maki-oshinko}
+  - {sku: sashimi-hamachi}
+  - {sku: sashimi-olihen}
+  - {sku: sashimi-kreveta}
+  - {sku: chirashi}
+  - {sku: poke-bowl}
+  - {sku: tunak-carpaccio}
+  - {sku: soft-shell-krab}
+  - {sku: kachni-zavitky}
+  - {sku: wakame}
+  - {sku: tatarak-tunak}
+  - {sku: carpaccio-chobotnice}
+  - {sku: kachni-krokety}
+  - {sku: temple-krevety}
+  - {sku: krupavy-bucek}
+  - {sku: gyoza-houby}
+  - {sku: bao}
+  - {sku: kachni-vyvar-udon}
+  - {sku: tom-kha}
+  - {sku: asijsky-vyvar}
+  - {sku: satay-polevka}
+  - {sku: pad-thai}
+  - {sku: veprove-secuan}
+  - {sku: teppanyaki}
+  - {sku: kachni-kari}
+  - {sku: kung-pao}
+  - {sku: bami-goreng}
+  - {sku: jehneci-stir-fry}
+  - {sku: pad-kee-mao}
+  - {sku: hovezi-chilli}
+  - {sku: zelene-kari-hrebenatky}
+  - {sku: sole}
+  - {sku: humr-stir-fry}
+  - {sku: wagyu-katsu-sando}
+  - {sku: yuzu-oblacek}
+  - {sku: mango-sticky-rice}
+  - {sku: seasponge-caramel}
+  - {sku: nigiri-wagyu}
+  - {sku: nigiri-losos}
+  - {sku: nigiri-hamachi}
+  - {sku: nigiri-tunak}
+  - {sku: nigiri-uhor}
+  - {sku: nigiri-set}
+  - {sku: sashimi-set}
+  - {sku: roll-scallop}
+  - {sku: roll-vege}
+  - {sku: roll-dragon}
+  - {sku: maki-tunak}
+  - {sku: maki-uhor}
+  - {sku: maki-losos}
+  - {sku: maki-avokado}
+  - {sku: maki-okurka}
+  - {sku: sashimi-bila-ryba}
+  - {sku: tataki-hamachi}
+  - {sku: tataki-losos}
+  - {sku: sashimi-tunak}
+  - {sku: sashimi-losos}
+  - {sku: salat-mango-thai}
+  - {sku: wagyu-tataki}
+  - {sku: hovezi-wok-pepr}
+  - {sku: pekingska-kachna}
+  - {sku: smazena-ryze}
+  - {sku: mochi}
+  - {sku: tataki-tunak}
+  - {sku: tatarak-losos}
+  - {sku: ustrice}
+  - {sku: gyoza}
+  - {sku: sous-vide-zebra}
+  - {sku: biftek}
+  - {sku: butter-chicken}
+  - {sku: tunak-steak}
+  - {sku: humr}
+  - {sku: wagyu-svickova}
+  - {sku: pecena-zelenina}
+  - {sku: edamame}
+  - {sku: hranolky}
+  - {sku: creme-brulee}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

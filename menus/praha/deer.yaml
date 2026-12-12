@@ -1,0 +1,61 @@
+# Deer Restaurant: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: deerprague.com/menu).
+#   make run CONFIG=menus/praha/deer.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "deer.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: panna-cotta-kozi}
+  - {sku: carpaccio-danek}
+  - {sku: jeleni-mousse}
+  - {sku: caprese}
+  - {sku: salat-zverina}
+  - {sku: salat-svickova-lanyz}
+  - {sku: zverinovy-vyvar}
+  - {sku: burger-zverina}
+  - {sku: tagliatelle-svickova}
+  - {sku: risotto-dyne-kachna}
+  - {sku: ravioli-jelen}
+  - {sku: risotto-safran-plody}
+  - {sku: jeleni-hrbet}
+  - {sku: kanci-plec}
+  - {sku: muflon}
+  - {sku: danek-hrbet}
+  - {sku: kure-slanina}
+  - {sku: livance}
+  - {sku: dezert-les}
+  - {sku: dezert-harmonie}
+  - {sku: zlate-vejce}
+  - {sku: dezert-orloj}
+  - {sku: zmrzlinovy-pohar}
+  - {sku: pralinky}
+  - {sku: hovezi-tatarak}
+  - {sku: tatarak-tunak}
+  - {sku: degustace-predkrmu}
+  - {sku: tunak-nicoise}
+  - {sku: caesar}
+  - {sku: kremova-polevka}
+  - {sku: kulajda}
+  - {sku: dutch-bacon-burger}
+  - {sku: risotto-funghi}
+  - {sku: linguine-frutti}
+  - {sku: svickova-rossini}
+  - {sku: losos-filet}
+  - {sku: flank-steak}
+  - {sku: kureci-supreme}
+  - {sku: veprova-panenka}
+  - {sku: teleci-rizek}
+  - {sku: kachni-prso}
+  - {sku: cheeseburger}
+  - {sku: detske-kure}
+  - {sku: tagliatelle-bolognese}
+  - {sku: strudl}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

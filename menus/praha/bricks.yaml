@@ -1,0 +1,55 @@
+# BRICK'S Restaurant: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: bricksprague.com/menu, BRICKS-Menu 2026-08-05 (PDF)).
+#   make run CONFIG=menus/praha/bricks.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "bricks.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: recky-salat}
+  - {sku: casarecce-krevety}
+  - {sku: tafelspitz}
+  - {sku: bucek-konfit}
+  - {sku: krupicova-espuma}
+  - {sku: zmrzlina-pistacie}
+  - {sku: hovezi-tatarak}
+  - {sku: salat-kozi-syr}
+  - {sku: ceviche}
+  - {sku: carpaccio}
+  - {sku: musle-vino}
+  - {sku: hovezi-vyvar}
+  - {sku: kulajda}
+  - {sku: burrata}
+  - {sku: tunak-nicoise}
+  - {sku: linguine-frutti}
+  - {sku: carbonara}
+  - {sku: risotto}
+  - {sku: biftek}
+  - {sku: rib-eye}
+  - {sku: losos-filet}
+  - {sku: tunak-steak}
+  - {sku: pesce-spada}
+  - {sku: svickova}
+  - {sku: kachni-prso}
+  - {sku: smazeny-syr}
+  - {sku: teleci-rizek}
+  - {sku: kureci-supreme}
+  - {sku: fish-and-chips}
+  - {sku: spenat}
+  - {sku: hranolky}
+  - {sku: bramborova-kase}
+  - {sku: chrest}
+  - {sku: grilovana-zelenina}
+  - {sku: grenaille}
+  - {sku: mix-salatu}
+  - {sku: buchticky}
+  - {sku: fondant}
+  - {sku: sorbet}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

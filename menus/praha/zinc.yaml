@@ -1,0 +1,38 @@
+# ZINC (Hilton Prague Old Town): menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: zincprague.cz/jidlo, sezónní lístek Regioni d'Italia).
+#   make run CONFIG=menus/praha/zinc.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "zinc.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: burrata}
+  - {sku: panzanella}
+  - {sku: tagliere}
+  - {sku: paccheri-norma}
+  - {sku: orecchiette}
+  - {sku: linguine-pesto}
+  - {sku: fritto-orto}
+  - {sku: bruschetta-triglia}
+  - {sku: tagliata-maiale}
+  - {sku: cotoletta}
+  - {sku: tunak-caesar}
+  - {sku: spenat}
+  - {sku: fazolky}
+  - {sku: mix-salatu}
+  - {sku: semifreddo}
+  - {sku: torta-caprese}
+  - {sku: tiramisu}
+  - {sku: carpaccio}
+  - {sku: kureci-prso}
+  - {sku: rib-eye}
+  - {sku: hranolky}
+  - {sku: bramborova-kase}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

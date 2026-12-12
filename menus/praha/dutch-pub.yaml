@@ -1,0 +1,58 @@
+# The Dutch Pub: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: dutchpub.cz/cz/menu).
+#   make run CONFIG=menus/praha/dutch-pub.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "dutch-pub.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: anglicka-snidane}
+  - {sku: vegetarianska-snidane}
+  - {sku: klobasy-vejce}
+  - {sku: mozzarella-bufala}
+  - {sku: jalapenos-ricotta}
+  - {sku: bramborove-lupinky}
+  - {sku: dutch-combo}
+  - {sku: kureci-kridla}
+  - {sku: mozzarella-tycinky}
+  - {sku: arancini}
+  - {sku: salat-mozzarella}
+  - {sku: goat-smash-burger}
+  - {sku: fire-burger}
+  - {sku: dutch-bacon-burger}
+  - {sku: cheeseburger}
+  - {sku: spicy-burger}
+  - {sku: jack-daniels-burger}
+  - {sku: miniburger-set}
+  - {sku: pork-beer-burger}
+  - {sku: vegetarian-burger}
+  - {sku: chicken-burger}
+  - {sku: sous-vide-zebra}
+  - {sku: fish-and-chips}
+  - {sku: carpaccio}
+  - {sku: hovezi-tatarak}
+  - {sku: hranolky}
+  - {sku: cibulove-krouzky}
+  - {sku: hovezi-vyvar}
+  - {sku: caesar-salat}
+  - {sku: salat-kozi-syr}
+  - {sku: rib-eye}
+  - {sku: flank-steak}
+  - {sku: biftek}
+  - {sku: kureci-supreme}
+  - {sku: losos-filet}
+  - {sku: kralovske-krevety}
+  - {sku: grilovana-zelenina}
+  - {sku: brambory}
+  - {sku: grenaille}
+  - {sku: mix-salatu}
+  - {sku: fondant}
+  - {sku: cheesecake}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

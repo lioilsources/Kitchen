@@ -1,0 +1,44 @@
+# Isaac's BBQ: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: isaacsbbq.cz, lístek All Day (obrázky) a oběd).
+#   make run CONFIG=menus/praha/isaacs-bbq.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "isaacs-bbq.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: brisket-cigars}
+  - {sku: nachos-jehne}
+  - {sku: morkova-kost}
+  - {sku: krevety-koktejl}
+  - {sku: opening-act}
+  - {sku: trhane-veprove}
+  - {sku: jehneci-birria}
+  - {sku: jackfruit}
+  - {sku: chuck-eye}
+  - {sku: pecene-fazole}
+  - {sku: mac-cheese}
+  - {sku: duck-fat-fries}
+  - {sku: smoke-show}
+  - {sku: table-breaker}
+  - {sku: og-pulled-pork}
+  - {sku: faux-que}
+  - {sku: kinky-friedman}
+  - {sku: smokey-burger}
+  - {sku: philly-cheesesteak}
+  - {sku: uzene-kure}
+  - {sku: dynovy-cheesecake}
+  - {sku: banana-pudding}
+  - {sku: kridla-buffalo}
+  - {sku: zebra}
+  - {sku: hovezi-brisket}
+  - {sku: bramborova-kase}
+  - {sku: coleslaw}
+  - {sku: pecena-zelenina}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

@@ -1,0 +1,62 @@
+# La Bodeguita del Medio: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: labodeguitadelmedio.cz/cz/menu, jídelní lístek).
+#   make run CONFIG=menus/praha/bodeguita.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "bodeguita.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: ceviche-langusta}
+  - {sku: ceviche-chobotnice}
+  - {sku: mariscos-sagua}
+  - {sku: bisque-langusta}
+  - {sku: fazolova-polevka}
+  - {sku: ropa-vieja}
+  - {sku: lechon}
+  - {sku: masas-cerdo}
+  - {sku: arroz-cubano}
+  - {sku: quesadilla}
+  - {sku: plato-cubano}
+  - {sku: langusta-gril}
+  - {sku: langusta-kokos}
+  - {sku: surf-turf}
+  - {sku: linguine-langusta}
+  - {sku: salat-langusta}
+  - {sku: butterfish-gril}
+  - {sku: mariscos-dos}
+  - {sku: ensalada-cubana}
+  - {sku: salat-kure-avokado}
+  - {sku: flan}
+  - {sku: banan-flambe}
+  - {sku: cokoladove-fondue}
+  - {sku: congri}
+  - {sku: chips-platano}
+  - {sku: ceviche}
+  - {sku: krevety-tempura}
+  - {sku: tatarak-tunak}
+  - {sku: carpaccio-chobotnice}
+  - {sku: musle-vino}
+  - {sku: empanadas}
+  - {sku: kureci-kridla}
+  - {sku: nachos}
+  - {sku: hovezi-tatarak}
+  - {sku: hovezi-vyvar}
+  - {sku: fajitas}
+  - {sku: grilled-chicken-sandwich}
+  - {sku: spicy-burger}
+  - {sku: biftek}
+  - {sku: rib-eye}
+  - {sku: tunak-steak}
+  - {sku: chobotnice-gril}
+  - {sku: salat-gorgonzola}
+  - {sku: grilovana-zelenina}
+  - {sku: brambory}
+  - {sku: hranolky}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

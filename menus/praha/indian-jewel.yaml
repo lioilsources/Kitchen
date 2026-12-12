@@ -1,0 +1,92 @@
+# Indian Jewel: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: indianjewel.cz/cs/menu).
+#   make run CONFIG=menus/praha/indian-jewel.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "indian-jewel.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: krevetovy-salat}
+  - {sku: onion-bhaji}
+  - {sku: pakora-cibule}
+  - {sku: pakora-kure-syr}
+  - {sku: samosa-zelenina}
+  - {sku: samosa-jehne}
+  - {sku: cockova-polevka}
+  - {sku: tandoori-krevety}
+  - {sku: fish-tikka}
+  - {sku: achari-tikka}
+  - {sku: nawabi-tangri}
+  - {sku: tikka-paradise}
+  - {sku: malai-tikka}
+  - {sku: kureci-tikka}
+  - {sku: tikka-hariyali}
+  - {sku: tandoori-kure}
+  - {sku: seekh-kabab}
+  - {sku: malai-seekh}
+  - {sku: ij-platter}
+  - {sku: ij-platter-veg}
+  - {sku: paneer-tikka}
+  - {sku: tandoori-kvetak}
+  - {sku: krevety-madras}
+  - {sku: krevety-tikka-masala}
+  - {sku: krevety-pepper}
+  - {sku: maslove-krevety}
+  - {sku: krevety-korma}
+  - {sku: krevety-vindaloo}
+  - {sku: tikka-masala}
+  - {sku: butter-chicken}
+  - {sku: kureci-pasanda}
+  - {sku: mangove-kure}
+  - {sku: kureci-korma}
+  - {sku: kureci-bhuna}
+  - {sku: kureci-sag}
+  - {sku: kureci-vindaloo}
+  - {sku: kure-jalfarezi}
+  - {sku: kure-rogan-josh}
+  - {sku: kure-madras}
+  - {sku: jehneci-jalfarezi}
+  - {sku: jehneci-vindaloo}
+  - {sku: jehneci-sag}
+  - {sku: jehneci-madras}
+  - {sku: jehneci-rogan-josh}
+  - {sku: jehneci-pasanda}
+  - {sku: jehneci-korma}
+  - {sku: biryani-kure}
+  - {sku: biryani-jehne}
+  - {sku: biryani-zelenina}
+  - {sku: biryani-krevety}
+  - {sku: malai-kofta}
+  - {sku: sag-paneer}
+  - {sku: paneer-tikka-masala}
+  - {sku: kadhai-paneer}
+  - {sku: paneer-korma}
+  - {sku: butter-paneer}
+  - {sku: matar-paneer}
+  - {sku: zampiony-mattar}
+  - {sku: aloo-gobi}
+  - {sku: bombay-aloo}
+  - {sku: mattar-aloo}
+  - {sku: jeera-aloo}
+  - {sku: baingan-bharta}
+  - {sku: mixed-subzi}
+  - {sku: aloo-curry}
+  - {sku: dal-makhani}
+  - {sku: dal-tadka}
+  - {sku: channa-masala}
+  - {sku: rajma-masala}
+  - {sku: mixed-dal}
+  - {sku: mango-kulfi}
+  - {sku: pista-kulfi}
+  - {sku: gulab-jamun}
+  - {sku: kheer}
+  - {sku: sorbet}
+  - {sku: hranolky}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

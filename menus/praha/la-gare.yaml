@@ -1,0 +1,53 @@
+# La Gare: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: lagare.cz/menu/a-la-carte-3, večerní à la carte).
+#   make run CONFIG=menus/praha/la-gare.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "la-gare.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: caneton-rouennaise}
+  - {sku: krevety-zelene-kari}
+  - {sku: tunak-repa}
+  - {sku: rostena-ravigote}
+  - {sku: kambala}
+  - {sku: cervene-krevety}
+  - {sku: kalamary-gril}
+  - {sku: chobotnice-gril}
+  - {sku: bouillabaisse}
+  - {sku: teleci-rack}
+  - {sku: teleci-pecene-hriby}
+  - {sku: kohout-na-vine}
+  - {sku: ragu-cocka}
+  - {sku: tarte-flambee-syr}
+  - {sku: tarte-flambee-spek}
+  - {sku: tarte-flambee-andouillette}
+  - {sku: grenaille}
+  - {sku: cafe-gourmand}
+  - {sku: tarte-tatin}
+  - {sku: cibulovy-krem}
+  - {sku: syrove-prkenko}
+  - {sku: svatojakubky}
+  - {sku: kaviar}
+  - {sku: sneci}
+  - {sku: foie-gras}
+  - {sku: hovezi-tatarak}
+  - {sku: tunak-nicoise}
+  - {sku: mix-salatu}
+  - {sku: kachni-prso}
+  - {sku: veprova-kotleta}
+  - {sku: biftek}
+  - {sku: rump-steak}
+  - {sku: svickova-rossini}
+  - {sku: hranolky}
+  - {sku: bramborova-kase}
+  - {sku: creme-brulee}
+  - {sku: dezert-sezona}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}

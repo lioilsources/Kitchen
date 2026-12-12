@@ -1,0 +1,64 @@
+# Fly Vista Rooftop: menu restaurace ze společného katalogu menus/praha/dishes.yaml (zdroj: flyvista.cz/menu, jídelní lístek CZ (PDF 08/2026)).
+#   make run CONFIG=menus/praha/fly-vista.yaml
+# Položka menu potřebuje jen sku; stanici, čas apod. lze přepsat přímo tady.
+listen: ":8088"
+data_file: "fly-vista.db"
+art_dir: "art/praha"
+catalog: dishes.yaml
+stations:
+  - {id: gril,    name: Gril,     parallelism: 4}
+  - {id: teple,   name: Teplá,    parallelism: 3}
+  - {id: studena, name: Studená,  parallelism: 2}
+  - {id: dezert,  name: Dezerty,  parallelism: 2}
+course_names: {1: předkrm, 2: hlavní, 3: dezert}
+menu:
+  - {sku: vejce-benedikt}
+  - {sku: croissant-vejce}
+  - {sku: vejce-do-skla}
+  - {sku: omeleta}
+  - {sku: michana-vejce}
+  - {sku: bagel-vejce}
+  - {sku: bagel-losos}
+  - {sku: avokado-toast}
+  - {sku: ovesna-kase}
+  - {sku: jogurt-granola}
+  - {sku: chia-pudink}
+  - {sku: french-toast}
+  - {sku: kanapky}
+  - {sku: vitello-tonnato}
+  - {sku: uzeny-losos}
+  - {sku: flan-ricotta}
+  - {sku: mozzarella-carrozza}
+  - {sku: tagliolini-lanyz}
+  - {sku: pecene-houby}
+  - {sku: cokoladova-sfera}
+  - {sku: buchticky}
+  - {sku: cropudink}
+  - {sku: panna-cotta}
+  - {sku: livance}
+  - {sku: hovezi-vyvar}
+  - {sku: tagliere}
+  - {sku: hovezi-tatarak}
+  - {sku: tatarak-tunak}
+  - {sku: foie-gras}
+  - {sku: svatojakubky}
+  - {sku: bramborove-lupinky}
+  - {sku: caesar-salat}
+  - {sku: caesar}
+  - {sku: amatriciana}
+  - {sku: linguine-frutti}
+  - {sku: morsky-vlk}
+  - {sku: chobotnice-gril}
+  - {sku: kureci-supreme}
+  - {sku: rib-eye}
+  - {sku: biftek}
+  - {sku: tomahawk}
+  - {sku: flank-steak}
+  - {sku: pecena-zelenina}
+  - {sku: hranolky}
+  - {sku: bramborova-kase}
+  - {sku: lanyzove-pyre}
+  - {sku: fondant}
+  - {sku: tiramisu}
+tts: {engine: say, say_voice: Zuzana, output: play, play_cmd: [afplay]}
+escpos: {enabled: true, listen: ":9100", forward: "", charset: cp852}
