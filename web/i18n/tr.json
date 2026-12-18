@@ -74,5 +74,6 @@
   "fEtaRefresh": "Salonda ETA yenileme",
   "fQuiet": "Sessiz mod (sessiz)",
   "adminInfo": "ekranlar: {displays} · ses gecikmesi: {ms} ms",
-  "saved": "Kaydedildi"
+  "saved": "Kaydedildi",
+  "warnRasterBon": "POS fişleri görüntü olarak yazdırıyor ({count}×, en son {time}). Fiş yazdırıldı, ancak Předávka onu okuyamıyor. POS'u metin yazdırmaya geçirin veya siparişleri tabletten girin."
 }

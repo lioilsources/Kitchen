@@ -74,5 +74,6 @@
   "fEtaRefresh": "Opdatering af ETA i restauranten",
   "fQuiet": "Stille tilstand (uden stemme)",
   "adminInfo": "skærme: {displays} · stemmeforsinkelse: {ms} ms",
-  "saved": "Gemt"
+  "saved": "Gemt",
+  "warnRasterBon": "Kassesystemet udskriver bonerne som billede ({count}×, senest {time}). Bonen blev udskrevet, men Předávka kan ikke læse den. Skift kassesystemet til tekstudskrift, eller indtast ordrerne på tabletten."
 }

@@ -74,5 +74,6 @@
   "fEtaRefresh": "Atualização do ETA na sala",
   "fQuiet": "Modo silencioso (sem voz)",
   "adminInfo": "ecrãs: {displays} · latência da voz: {ms} ms",
-  "saved": "Guardado"
+  "saved": "Guardado",
+  "warnRasterBon": "O POS imprime os talões como imagem ({count}×, o último às {time}). O talão foi impresso, mas o Předávka não o consegue ler. Mude o POS para impressão de texto ou introduza os pedidos no tablet."
 }

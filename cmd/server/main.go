@@ -78,6 +78,7 @@ func run(cfgPath string) error {
 	go eng.Run(ctx)
 	go h.Run(ctx)
 
+	var bonStats func() any
 	if cfg.EscPOS.Enabled {
 		p, err := escpos.NewParser(cfg.EscPOS.Charset, cfg.EscPOS.TableRe, cfg.EscPOS.ItemRe, cfg.EscPOS.ModRe, cfg.EscPOS.CourseRe)
 		if err != nil {
@@ -93,6 +94,7 @@ func run(cfgPath string) error {
 					slog.Error("escpos order", "err", err)
 				}
 			}}
+		bonStats = func() any { return proxy.Stats() }
 		go func() {
 			if err := proxy.Run(ctx); err != nil {
 				slog.Error("escpos proxy", "err", err)
@@ -101,7 +103,7 @@ func run(cfgPath string) error {
 		}()
 	}
 
-	apiSrv := &api.Server{Engine: eng, WS: h, Web: web.FS, Latency: ann.LastLatency, Clients: h.Clients}
+	apiSrv := &api.Server{Engine: eng, WS: h, Web: web.FS, Latency: ann.LastLatency, Clients: h.Clients, EscPOS: bonStats}
 	if cfg.AppDir != "" {
 		apiSrv.App = os.DirFS(cfg.AppDir)
 	}

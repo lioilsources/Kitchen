@@ -74,5 +74,6 @@
   "fEtaRefresh": "Actualizarea ETA în sală",
   "fQuiet": "Mod silențios (fără voce)",
   "adminInfo": "ecrane: {displays} · latența vocii: {ms} ms",
-  "saved": "Salvat"
+  "saved": "Salvat",
+  "warnRasterBon": "Casa de marcat tipărește bonurile ca imagine ({count}×, ultima dată la {time}). Bonul a fost tipărit, dar Předávka nu îl poate citi. Treceți casa pe tipărire text sau introduceți comenzile pe tabletă."
 }

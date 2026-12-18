@@ -74,5 +74,6 @@
   "fEtaRefresh": "Osveževanje ETA v sali",
   "fQuiet": "Tihi način (brez glasu)",
   "adminInfo": "zasloni: {displays} · zakasnitev glasu: {ms} ms",
-  "saved": "Shranjeno"
+  "saved": "Shranjeno",
+  "warnRasterBon": "Blagajna tiska bone kot sliko ({count}×, nazadnje ob {time}). Bon je bil natisnjen, vendar ga Předávka ne more prebrati. Blagajno preklopite na besedilni tisk ali naročila vnašajte na tablici."
 }

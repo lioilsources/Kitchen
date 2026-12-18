@@ -74,5 +74,6 @@
   "fEtaRefresh": "ETA-vernieuwing in de zaal",
   "fQuiet": "Stille modus (zonder stem)",
   "adminInfo": "displays: {displays} · spraaklatentie: {ms} ms",
-  "saved": "Opgeslagen"
+  "saved": "Opgeslagen",
+  "warnRasterBon": "De kassa drukt bonnen af als afbeelding ({count}×, laatst om {time}). De bon is afgedrukt, maar Předávka kan hem niet lezen. Zet de kassa op tekstafdruk of voer bestellingen in op de tablet."
 }

@@ -20,6 +20,7 @@ type Server struct {
 	Art     fs.FS // volitelně obrázky jídel (config art_dir), servírované na /art/
 	Latency func() time.Duration
 	Clients func() int
+	EscPOS  func() any // počitadla čtení bonů pro admin (nil = bony se nečtou)
 }
 
 func (s *Server) Handler() http.Handler {
@@ -39,11 +40,15 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/settings", func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, s.Engine.Settings()) })
 	mux.HandleFunc("PUT /api/settings", s.putSettings)
 	mux.HandleFunc("GET /api/stats", func(w http.ResponseWriter, r *http.Request) {
-		writeJSON(w, 200, map[string]any{
+		stats := map[string]any{
 			"prep":             s.Engine.PrepStats(),
 			"voice_latency_ms": s.Latency().Milliseconds(),
 			"displays":         s.Clients(),
-		})
+		}
+		if s.EscPOS != nil {
+			stats["escpos"] = s.EscPOS()
+		}
+		writeJSON(w, 200, stats)
 	})
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok\n")) })
 	if s.App != nil {

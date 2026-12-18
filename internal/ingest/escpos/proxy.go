@@ -20,6 +20,23 @@ type Proxy struct {
 	Forward  string // "" = jen odposlech (tiskárna není připojena — např. test s `nc`)
 	Parser   *Parser
 	OnTicket func(Ticket)
+
+	mu    sync.Mutex
+	stats Stats
+}
+
+// Stats counts what the proxy has read since the server started (GET /api/stats → admin page).
+type Stats struct {
+	Bons         int        `json:"bons"`                     // kitchen bons turned into orders
+	RasterBons   int        `json:"raster_bons"`              // bons printed as a picture: forwarded, not readable
+	LastRasterAt *time.Time `json:"last_raster_at,omitempty"` // when the last such bon came
+}
+
+// Stats returns a copy of the counters.
+func (p *Proxy) Stats() Stats {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.stats
 }
 
 func (p *Proxy) Run(ctx context.Context) error {
@@ -109,9 +126,24 @@ func (p *Proxy) process(job []byte) {
 	for _, bon := range Split(job) {
 		t, ok := p.Parser.Parse(bon)
 		if !ok {
+			if t.ImageOnly() {
+				// The printer got the bytes; only the kitchen displays and the voice miss this order.
+				now := time.Now()
+				p.mu.Lock()
+				p.stats.RasterBons++
+				p.stats.LastRasterAt = &now
+				n := p.stats.RasterBons
+				p.mu.Unlock()
+				slog.Warn("escpos: bon printed as an image (raster), cannot be read — switch the POS to text printing or use the tablet",
+					"bytes", len(bon), "raster_bons", n)
+				continue
+			}
 			slog.Info("escpos: not a kitchen bon (skipped)", "text", t.Raw)
 			continue
 		}
+		p.mu.Lock()
+		p.stats.Bons++
+		p.mu.Unlock()
 		slog.Info("escpos: bon", "table", t.Table, "lines", len(t.Lines))
 		if p.OnTicket != nil {
 			p.OnTicket(t)

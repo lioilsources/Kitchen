@@ -112,7 +112,7 @@ seřazené podle pořadí ve frontě (nejstarší první).
 | POST | `/api/quiet` | `{"on":true}` | tichý režim |
 | GET | `/api/menu` | – | menu z konfigurace |
 | GET/PUT | `/api/settings` | Settings | prahy (minuty/sekundy) |
-| GET | `/api/stats` | – | prep-time statistiky |
+| GET | `/api/stats` | – | prep-time statistiky, `voice_latency_ms`, `displays` a `escpos` (`bons`, `raster_bons`, `last_raster_at`; jen když je čtení bonů zapnuté) |
 
 Chyby: HTTP 4xx s `{"error":"..."}`.
 

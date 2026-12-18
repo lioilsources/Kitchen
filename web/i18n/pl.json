@@ -74,5 +74,6 @@
   "fEtaRefresh": "Odświeżanie ETA na sali",
   "fQuiet": "Tryb cichy (bez głosu)",
   "adminInfo": "wyświetlacze: {displays} · opóźnienie głosu: {ms} ms",
-  "saved": "Zapisano"
+  "saved": "Zapisano",
+  "warnRasterBon": "Kasa drukuje bony jako obraz ({count}×, ostatnio o {time}). Bon został wydrukowany, ale Předávka nie potrafi go odczytać. Przełącz kasę na druk tekstowy albo wprowadzaj zamówienia na tablecie."
 }

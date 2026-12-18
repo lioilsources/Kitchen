@@ -74,5 +74,6 @@
   "fEtaRefresh": "Oppdatering av ETA i serveringen",
   "fQuiet": "Stille modus (uten stemme)",
   "adminInfo": "skjermer: {displays} · stemmeforsinkelse: {ms} ms",
-  "saved": "Lagret"
+  "saved": "Lagret",
+  "warnRasterBon": "Kassen skriver ut bongene som bilde ({count}×, sist {time}). Bongen ble skrevet ut, men Předávka kan ikke lese den. Bytt kassen til tekstutskrift, eller legg inn bestillingene på nettbrettet."
 }

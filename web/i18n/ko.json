@@ -74,5 +74,6 @@
   "fEtaRefresh": "홀 ETA 갱신",
   "fQuiet": "무음 모드 (음성 없음)",
   "adminInfo": "디스플레이: {displays} · 음성 지연: {ms} ms",
-  "saved": "저장되었습니다"
+  "saved": "저장되었습니다",
+  "warnRasterBon": "POS가 주문서를 이미지로 인쇄하고 있습니다({count}회, 마지막 {time}). 주문서는 인쇄되었지만 Předávka가 읽을 수 없습니다. POS를 텍스트 인쇄로 바꾸거나 태블릿에서 주문을 입력하세요."
 }

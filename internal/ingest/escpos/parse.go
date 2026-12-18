@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"golang.org/x/text/encoding"
 	"golang.org/x/text/encoding/charmap"
@@ -25,6 +26,23 @@ type Ticket struct {
 	Table string
 	Lines []Line
 	Raw   string // text after stripping control codes (pro ladění parseru)
+	// Raster: the bon carries image data (GS v 0, GS ( L, GS 8 L, ESC *). A logo is harmless;
+	// a POS that prints the whole bon as a picture leaves no text to parse — see ImageOnly.
+	Raster bool
+}
+
+// ImageOnly reports a bon printed as a picture: image data and no readable text.
+// The parser cannot read it; the bytes still reach the printer unchanged.
+func (t Ticket) ImageOnly() bool {
+	if !t.Raster {
+		return false
+	}
+	for _, r := range t.Raw {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			return false
+		}
+	}
+	return true
 }
 
 type Line struct {
@@ -78,22 +96,124 @@ func NewParser(charset, tableRe, itemRe, modRe, courseRe string) (*Parser, error
 	return p, nil
 }
 
+// Token kinds of the printer command stream.
+const (
+	tokByte  = iota // one byte of text (printable, \n or \t)
+	tokSkip         // control sequence the parser does not care about
+	tokCut          // GS V: paper cut, the end of a bon
+	tokImage        // image data: GS v 0, GS ( L, GS 8 L, ESC *
+	tokPage         // ESC t n: code page switch
+)
+
+// next reads the token at raw[i] and returns its length (at least 1, never past the end).
+// Lengths matter: image data is arbitrary bytes, and reading them as commands or text would
+// invent cuts and item lines.
+func next(raw []byte, i int) (n, tok int) {
+	rest := len(raw) - i
+	clamp := func(n int) int {
+		if n < 1 || n > rest {
+			return rest
+		}
+		return n
+	}
+	switch c := raw[i]; c {
+	case esc:
+		if rest < 2 {
+			return rest, tokSkip
+		}
+		switch raw[i+1] {
+		case '@', '2', '<': // init, default spacing
+			return 2, tokSkip
+		case 'p': // cash drawer: m t1 t2
+			return clamp(5), tokSkip
+		case 't':
+			return clamp(3), tokPage
+		case '*': // bit image: m nL nH data
+			if rest < 5 {
+				return rest, tokImage
+			}
+			w := int(raw[i+3]) | int(raw[i+4])<<8
+			if raw[i+2] >= 32 {
+				w *= 3
+			}
+			return clamp(5 + w), tokImage
+		default: // většina ESC příkazů má 1 parametr (ESC ! E - a d J M G R 3 a …)
+			return clamp(3), tokSkip
+		}
+	case gs:
+		if rest < 2 {
+			return rest, tokSkip
+		}
+		switch raw[i+1] {
+		case 'V':
+			if rest >= 3 && (raw[i+2] == 65 || raw[i+2] == 66) {
+				return clamp(4), tokCut // GS V m n
+			}
+			return clamp(3), tokCut
+		case 'k': // barcode
+			if rest >= 3 && raw[i+2] <= 6 {
+				j := bytes.IndexByte(raw[i+3:], 0)
+				if j < 0 {
+					return rest, tokSkip
+				}
+				return clamp(4 + j), tokSkip
+			}
+			if rest >= 4 {
+				return clamp(4 + int(raw[i+3])), tokSkip
+			}
+			return rest, tokSkip
+		case 'v': // raster: GS v 0 m xL xH yL yH data
+			if rest < 8 {
+				return rest, tokImage
+			}
+			x := int(raw[i+4]) | int(raw[i+5])<<8
+			y := int(raw[i+6]) | int(raw[i+7])<<8
+			return clamp(8 + x*y), tokImage
+		case '(': // GS ( fn pL pH data; fn L = graphics
+			tok = tokSkip
+			if rest >= 3 && raw[i+2] == 'L' {
+				tok = tokImage
+			}
+			if rest < 5 {
+				return rest, tok
+			}
+			return clamp(5 + (int(raw[i+3]) | int(raw[i+4])<<8)), tok
+		case '8': // GS 8 L p1 p2 p3 p4 data: graphics with a 32-bit length
+			if rest >= 7 && raw[i+2] == 'L' {
+				n := int(raw[i+3]) | int(raw[i+4])<<8 | int(raw[i+5])<<16 | int(raw[i+6])<<24
+				return clamp(7 + n), tokImage
+			}
+			return clamp(3), tokSkip
+		default: // GS ! B h w H f L … — 1 parametr
+			return clamp(3), tokSkip
+		}
+	case fs:
+		if rest >= 2 && (raw[i+1] == '&' || raw[i+1] == '.') {
+			return 2, tokSkip
+		}
+		return clamp(3), tokSkip
+	case dle: // DLE EOT n / DLE ENQ n — dotaz na stav
+		return clamp(3), tokSkip
+	case '\n', '\t':
+		return 1, tokByte
+	default:
+		if c >= 0x20 {
+			return 1, tokByte
+		}
+		return 1, tokSkip // \r and other control bytes
+	}
+}
+
 // Split cuts a raw printer stream into bons at paper-cut commands (GS V).
 func Split(raw []byte) [][]byte {
 	var out [][]byte
 	start := 0
-	for i := 0; i+1 < len(raw); i++ {
-		if raw[i] == gs && raw[i+1] == 'V' {
-			end := i + 3
-			if i+2 < len(raw) && (raw[i+2] == 65 || raw[i+2] == 66) {
-				end++ // GS V m n
-			}
-			if end > len(raw) {
-				end = len(raw)
-			}
-			out = append(out, raw[start:end])
-			start = end
-			i = end - 1
+	for i := 0; i < len(raw); {
+		n, tok := next(raw, i)
+		i += n
+		if tok == tokCut {
+			out = append(out, raw[start:i])
+			start = i
 		}
 	}
 	if start < len(raw) && len(bytes.TrimSpace(raw[start:])) > 0 {
@@ -105,109 +225,36 @@ func Split(raw []byte) [][]byte {
 // Text strips ESC/POS control sequences and decodes the code page.
 // ESC t n (výběr kódové stránky) přepíše nastavený charset: 18 → CP852, 45/47 → CP1250, 16 → CP1252.
 func (p *Parser) Text(raw []byte) string {
+	text, _ := p.scan(raw)
+	return text
+}
+
+// scan walks the command stream once: it returns the decoded text and whether image data was seen.
+func (p *Parser) scan(raw []byte) (text string, raster bool) {
 	var b []byte
 	cs := p.charset
-	for i := 0; i < len(raw); i++ {
-		c := raw[i]
-		switch c {
-		case esc:
-			if i+1 >= len(raw) {
-				i = len(raw)
-				continue
-			}
-			cmd := raw[i+1]
-			switch cmd {
-			case '@', '2', '<': // init, default spacing
-				i++
-			case 'p': // cash drawer: m t1 t2
-				i += 4
-			case 't':
-				if i+2 < len(raw) {
-					switch raw[i+2] {
-					case 18:
-						cs = "cp852"
-					case 45, 47:
-						cs = "cp1250"
-					case 16:
-						cs = "cp1252"
-					}
+	for i := 0; i < len(raw); {
+		n, tok := next(raw, i)
+		switch tok {
+		case tokByte:
+			b = append(b, raw[i])
+		case tokImage:
+			raster = true
+		case tokPage:
+			if n >= 3 {
+				switch raw[i+2] {
+				case 18:
+					cs = "cp852"
+				case 45, 47:
+					cs = "cp1250"
+				case 16:
+					cs = "cp1252"
 				}
-				i += 2
-			case '*': // bit image: m nL nH data
-				if i+4 < len(raw) {
-					n := int(raw[i+3]) | int(raw[i+4])<<8
-					w := n
-					if raw[i+2] >= 32 {
-						w = n * 3
-					}
-					i += 4 + w
-				} else {
-					i = len(raw)
-				}
-			default: // většina ESC příkazů má 1 parametr (ESC ! E - a d J M G R 3 a …)
-				i += 2
-			}
-		case gs:
-			if i+1 >= len(raw) {
-				i = len(raw)
-				continue
-			}
-			cmd := raw[i+1]
-			switch cmd {
-			case 'V':
-				if i+2 < len(raw) && (raw[i+2] == 65 || raw[i+2] == 66) {
-					i += 3
-				} else {
-					i += 2
-				}
-			case 'k': // barcode
-				if i+2 < len(raw) && raw[i+2] <= 6 {
-					j := bytes.IndexByte(raw[i+3:], 0)
-					if j < 0 {
-						i = len(raw)
-					} else {
-						i += 3 + j
-					}
-				} else if i+3 < len(raw) {
-					i += 3 + int(raw[i+3])
-				} else {
-					i = len(raw)
-				}
-			case 'v': // raster: GS v 0 m xL xH yL yH data
-				if i+7 < len(raw) {
-					x := int(raw[i+4]) | int(raw[i+5])<<8
-					y := int(raw[i+6]) | int(raw[i+7])<<8
-					i += 7 + x*y
-				} else {
-					i = len(raw)
-				}
-			case '(': // GS ( fn pL pH data
-				if i+4 < len(raw) {
-					i += 4 + (int(raw[i+3]) | int(raw[i+4])<<8)
-				} else {
-					i = len(raw)
-				}
-			default: // GS ! B h w H f L … — 1 parametr
-				i += 2
-			}
-		case fs:
-			if i+1 < len(raw) && (raw[i+1] == '&' || raw[i+1] == '.') {
-				i++
-			} else {
-				i += 2
-			}
-		case dle: // DLE EOT n / DLE ENQ n — dotaz na stav
-			i += 2
-		case '\r':
-		case '\n', '\t':
-			b = append(b, c)
-		default:
-			if c >= 0x20 {
-				b = append(b, c)
 			}
 		}
+		i += n
 	}
-	return decode(b, cs)
+	return decode(b, cs), raster
 }
 
 func decode(b []byte, cs string) string {
@@ -231,8 +278,8 @@ func decode(b []byte, cs string) string {
 
 // Parse turns one bon into a ticket. Returns ok=false when it does not look like a kitchen bon.
 func (p *Parser) Parse(raw []byte) (Ticket, bool) {
-	text := p.Text(raw)
-	t := Ticket{Raw: text}
+	text, raster := p.scan(raw)
+	t := Ticket{Raw: text, Raster: raster}
 	course := 0
 	for _, ln := range strings.Split(text, "\n") {
 		if strings.TrimSpace(ln) == "" {

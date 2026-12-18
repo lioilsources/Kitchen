@@ -74,5 +74,6 @@
   "fEtaRefresh": "Actualización del ETA en sala",
   "fQuiet": "Modo silencioso (sin voz)",
   "adminInfo": "pantallas: {displays} · latencia de voz: {ms} ms",
-  "saved": "Guardado"
+  "saved": "Guardado",
+  "warnRasterBon": "El TPV imprime las comandas como imagen ({count}×, la última a las {time}). La comanda se imprimió, pero Předávka no puede leerla. Cambie el TPV a impresión de texto o introduzca los pedidos en la tableta."
 }

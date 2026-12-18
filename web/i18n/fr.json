@@ -74,5 +74,6 @@
   "fEtaRefresh": "Actualisation de l’ETA en salle",
   "fQuiet": "Mode silencieux (sans voix)",
   "adminInfo": "écrans : {displays} · latence de la voix : {ms} ms",
-  "saved": "Enregistré"
+  "saved": "Enregistré",
+  "warnRasterBon": "La caisse imprime les bons sous forme d'image ({count}×, dernier à {time}). Le bon a été imprimé, mais Předávka ne peut pas le lire. Passez la caisse en impression texte ou saisissez les commandes sur la tablette."
 }

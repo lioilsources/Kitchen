@@ -74,5 +74,6 @@
   "fEtaRefresh": "ETA refresh on the floor",
   "fQuiet": "Quiet mode (no voice)",
   "adminInfo": "displays: {displays} · voice latency: {ms} ms",
-  "saved": "Saved"
+  "saved": "Saved",
+  "warnRasterBon": "The POS prints tickets as an image ({count}×, last at {time}). The ticket was printed, but Předávka cannot read it. Switch the POS to text printing, or enter orders on the tablet."
 }
