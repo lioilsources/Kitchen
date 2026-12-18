@@ -29,3 +29,4 @@ app-web:
 # N100 box (Linux amd64); čistý Go SQLite → bez CGO
 linux:
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-server-linux-amd64 ./cmd/server
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-install-linux-amd64 ./cmd/install

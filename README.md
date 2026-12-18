@@ -96,6 +96,7 @@ Celou restauraci přidá `python3 tools/menubatch.py <data.py>` (formát dat pop
 
 ```
 cmd/server            predavka-server (jedna binárka, SQLite, vestavěné web displeje)
+cmd/install           predavka-install: instalace na Ubuntu/Debian jedním opakovatelným příkazem
 internal/queue        stav objednávek z event logu, přechody, snapshoty, časovače a eskalace, fire chodů
 internal/eta          prep-time (statický → naučený p50/p90 z posledních 50 vaření), ETA položek a stolů
 internal/tts          hlášky v češtině (číslovky, skloňování), fronta hlášek s prioritou, Piper/say → přehrávač/Snapcast
@@ -131,10 +132,14 @@ docs/                 plán, protokol, hlášky, šablona pozorování pilotu, z
 ## Produkce (N100, Linux)
 
 ```bash
-make linux                                  # bin/predavka-server-linux-amd64 (bez CGO)
-# /opt/predavka: binárka, config.yaml (z docs/config.example.yaml), venv s piper-tts, hlas cs_CZ-jirka-medium
-sudo cp deploy/predavka.service /etc/systemd/system/ && sudo systemctl enable --now predavka
+make linux                                  # bin/predavka-server-linux-amd64 a bin/predavka-install-linux-amd64 (bez CGO)
+scp bin/predavka-*-linux-amd64 <uživatel>@<adresa-boxu>:
+sudo ./predavka-install-linux-amd64         # na boxu; jde opakovat, existující config.yaml nepřepíše
 ```
+
+Celý postup od Ubuntu Serveru po kontrolní seznam: [`docs/install-linux.md`](docs/install-linux.md). Instalátor nastaví
+jméno `predavka.local`, účet a službu systemd, hlas Piper, zákaz uspávání a firewall. Na skutečném stroji zatím
+neověřeno. Windows 11: [zpráva ze spiku](docs/spikes/04-windows.md), doporučení je Linux.
 
 Před prvním spuštěním a po každé úpravě konfigurace: `predavka-server -config config.yaml -check`. Zkontroluje menu
 a stanice (i názvy z bonu, které by vedly na dvě jídla), regexy bonu, dosažitelnost tiskárny a zvukový výstup; s `-speak`
