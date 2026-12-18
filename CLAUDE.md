@@ -8,7 +8,7 @@ Jeden Go server se SQLite na LAN, bez cloudu, česky.
 
 ## Build a test
 ```
-make build        # bin/predavka-server, bin/sim, bin/escpos-send
+make build        # bin/predavka-server, bin/sim, bin/escpos-*
 make test         # gate: go vet + go test + flutter analyze + flutter test (apps/display)
 make run          # server na :8088 (CONFIG=config.dev.yaml, nebo config.kids.yaml)
 make sim          # simulovaný provoz
@@ -21,7 +21,7 @@ make linux        # binárka pro N100 box (bez CGO)
 - `internal/` – queue, eta, tts, ingest/escpos, hub (WebSocket), api, store (SQLite), config
 - `web/` – displeje v prohlížeči (kitchen, pass, floor, tablet, admin)
 - `apps/display` – Flutter aplikace (Android TV / tablet / web / macOS)
-- `tools/` – simulátor a zkušební bon
+- `tools/` – simulátor, zkušební bon, záznam a rozbor bonu z pokladny (`escpos-capture`, `escpos-parse`)
 - `deploy/` – systemd, Snapcast, piperd.py
 - `docs/` – plán, protokol, hlášky, spiky, `config.example.yaml`
 

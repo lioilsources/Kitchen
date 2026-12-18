@@ -3,6 +3,7 @@
 *.db-wal
 *.db-shm
 /config.yaml
+/run/
 # devconv:start
 .env
 .env.*

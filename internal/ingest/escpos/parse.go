@@ -46,10 +46,10 @@ func (t Ticket) ImageOnly() bool {
 }
 
 type Line struct {
-	Qty    int
-	Name   string
-	Mods   []string
-	Course int
+	Qty    int      `json:"qty"`
+	Name   string   `json:"name"`
+	Mods   []string `json:"mods,omitempty"`
+	Course int      `json:"course,omitempty"`
 }
 
 type Parser struct {

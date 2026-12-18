@@ -252,25 +252,9 @@ func (e *Engine) AddOrder(in NewOrder) (*model.Order, error) {
 	return o, nil
 }
 
+// resolve maps an order line to a dish of the menu (see config.Find for the rules).
 func (e *Engine) resolve(sku, name string) *config.MenuItem {
-	if m := e.menu[sku]; m != nil {
-		return m
-	}
-	n := fold(name)
-	if n == "" {
-		n = fold(sku)
-	}
-	for _, m := range e.menu {
-		if fold(m.Name) == n || fold(m.SKU) == n {
-			return m
-		}
-		for _, a := range m.Aliases {
-			if fold(a) == n {
-				return m
-			}
-		}
-	}
-	return nil
+	return e.cfg.Find(sku, name)
 }
 
 // announceItems speaks the items in the given status: "Stůl sedm: dvě svíčkové, jedna polévka."
@@ -564,23 +548,6 @@ func (e *Engine) sortedItems() []*model.Item {
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Seq < out[j].Seq })
 	return out
-}
-
-// fold normalizes a dish name for matching: lower case, no diacritics, single spaces.
-func fold(s string) string {
-	var b strings.Builder
-	for _, r := range strings.ToLower(strings.TrimSpace(s)) {
-		if f, ok := diacritics[r]; ok {
-			r = f
-		}
-		b.WriteRune(r)
-	}
-	return strings.Join(strings.Fields(b.String()), " ")
-}
-
-var diacritics = map[rune]rune{
-	'á': 'a', 'č': 'c', 'ď': 'd', 'é': 'e', 'ě': 'e', 'í': 'i', 'ň': 'n', 'ó': 'o',
-	'ř': 'r', 'š': 's', 'ť': 't', 'ú': 'u', 'ů': 'u', 'ý': 'y', 'ž': 'z', 'ä': 'a', 'ö': 'o', 'ü': 'u',
 }
 
 // say stamps an announcement with the engine clock before queueing it.

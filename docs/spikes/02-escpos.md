@@ -35,3 +35,21 @@ go run ./cmd/server -config config.dev.yaml       # escpos.listen :9100, forward
 go run ./tools/escpos-send -addr localhost:9100 -table 7
 # nebo surová data: go run ./tools/escpos-send -dump > bon.bin && nc localhost 9100 < bon.bin
 ```
+
+## Vzorek bonu z pilotu
+
+Než se v podniku cokoli instaluje, stačí notebook ve stejné síti jako pokladna:
+
+```bash
+go run ./tools/escpos-capture -forward <ip-tiskárny>:9100     # záznam do run/captures/, bon se vytiskne jako vždy
+go run ./tools/escpos-parse -config config.yaml run/captures/*.bin
+go run ./tools/escpos-parse -config config.yaml -add <jmeno> run/captures/<soubor>.bin
+```
+
+- `escpos-capture` používá stejnou proxy jako server; bez `-forward` jen ukládá (nic se nevytiskne).
+- `escpos-parse` vypíše stůl, položky, modifikátory a u každé položky jídlo z menu, nebo `NEPŘIŘAZENO`. Nepřiřazené názvy
+  patří do menu jako `aliases`. Končí kódem 1, když se nepřečte žádný bon (obrázek, jiná kódová stránka, jiné regexy).
+- `-add` uloží `internal/ingest/escpos/testdata/<jmeno>.bin` a `.json` (nastavení parseru a očekávaný výsledek).
+  Test `TestSamples` projde všechny dvojice, takže vzorek z pilotu od té chvíle hlídá každou změnu parseru.
+- Repo je veřejné. Vzorek dělej ze zkušební objednávky a před commitem se podívej přes `-raw`, že v něm není jméno
+  podniku ani obsluhy. `run/` je v `.gitignore`.

@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "charset": "cp852"
+  },
+  "bons": [
+    {
+      "ok": true,
+      "table": "12",
+      "lines": [
+        {
+          "qty": 1,
+          "name": "Polévka dne"
+        },
+        {
+          "qty": 2,
+          "name": "Svíčková",
+          "mods": [
+            "bez brusinek"
+          ]
+        },
+        {
+          "qty": 1,
+          "name": "Řízek"
+        },
+        {
+          "qty": 1,
+          "name": "Neznámé jídlo"
+        }
+      ]
+    }
+  ]
+}
