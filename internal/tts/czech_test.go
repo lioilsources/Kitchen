@@ -62,3 +62,22 @@ func TestLines(t *testing.T) {
 		t.Errorf("got %q, want %q", got, want)
 	}
 }
+
+func TestWaitClaimStation(t *testing.T) {
+	for _, tc := range []struct {
+		station string
+		n       int
+		want    string
+	}{
+		{"Gril", 2, "Gril, čekají dva stoly."},
+		{"Gril", 4, "Gril, čekají čtyři stoly."},
+		{"Gril", 5, "Gril, čeká pět stolů."},
+		{"teplá", 12, "Teplá, čeká dvanáct stolů."},
+		{"Studená", 22, "Studená, čeká dvacet dva stolů."},
+		{"", 3, "Na kuchaře čekají tři stoly."},
+	} {
+		if got := WaitClaimStation(tc.station, tc.n); got != tc.want {
+			t.Errorf("WaitClaimStation(%q, %d) = %q, want %q", tc.station, tc.n, got, tc.want)
+		}
+	}
+}

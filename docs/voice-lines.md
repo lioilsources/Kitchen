@@ -7,6 +7,10 @@ Testy: `internal/tts/czech_test.go`.
 - Krátké věty, **číslo stolu vždy první**. Žádná čísla jako cifry — vše se vyslovuje slovy ("stůl dvanáct").
 - Max 1 hláška za `announce_min_gap` (výchozí 20 s). Priorita: *ještě jednou* > urgence > kompletní / fire > nová objednávka.
 - Stejná urgence ve frontě se nahradí novější (žádné dvojí "stůl 7 na předávce").
+- „Čeká na kuchaře" se slučuje po stanicích: když na jedné stanici přetáhne práh víc stolů, zazní jedna věta s počtem
+  stolů („Gril, čeká pět stolů."), ne pět vět za sebou. Počet je vždy všechno, co na stanici právě čeká přes práh.
+  Přibude-li další stůl, dokud věta čeká ve frontě hlášek, nahradí ji novější s vyšším počtem. Které stoly to jsou,
+  ukazuje displej stanice (oranžově).
 - Nová objednávka starší než 2 min se nevysloví (displej ji už ukazuje).
 - Tichý režim: nic se nevysloví, ale titulek na displejích a push (webhook) běží dál.
 - Potvrzení claimu: krátký tón (`tts.tone_file`), ne řeč.
@@ -17,7 +21,8 @@ Testy: `internal/tts/czech_test.go`.
 |---|---|---|---|
 | Nová objednávka | přijde bon / tablet; jen položky aktuálního chodu | „Stůl sedm: dvě svíčkové, jedna polévka." | `new_order` |
 | …s úpravou | některá položka má modifikátor | „Stůl sedm: dvě svíčkové, s úpravou." | `new_order` |
-| Čeká na kuchaře | NEW déle než `wait_to_claim` (2 min), 1× na stůl+stanici | „Stůl sedm, gril, čeká na kuchaře." | `wait_claim` |
+| Čeká na kuchaře | NEW déle než `wait_to_claim` (2 min), 1× na stůl+stanici; na stanici čeká jediný stůl | „Stůl sedm, gril, čeká na kuchaře." | `wait_claim` |
+| Čeká na kuchaře, víc stolů | totéž, na stanici čeká víc stolů: jedna věta za stanici | „Gril, čekají tři stoly." / „Gril, čeká pět stolů." | `wait_claim` |
 | Kompletní | poslední položka chodu READY | „Stůl sedm, kompletní." | `complete` |
 | Stárne na předávce | nejstarší READY chodu déle než `pass_aging` (3 min), opakuje se po `reannounce_aging` | „Stůl sedm hotovo, na předávce tři minuty." | `pass_aging` |
 | Fire dalšího chodu | auto (`course_gap`) nebo expo tlačítkem | „Stůl sedm, připravit hlavní." | `fire` |
