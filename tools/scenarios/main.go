@@ -103,7 +103,7 @@ func l(sku string, qty int, mods ...string) queue.OrderLine {
 func main() {
 	cfgPath := flag.String("config", "config.dev.yaml", "config with menu and stations")
 	serve := flag.String("serve", "", "serve one scenario on this address instead of printing JSON")
-	only := flag.String("scenario", "rush", "scenario to serve (empty, few, rush)")
+	only := flag.String("scenario", "rush", "scenario to serve (empty, few, rush, full)")
 	appDir := flag.String("app", "", "Flutter web build to serve at /app/")
 	flag.Parse()
 	cfg, err := config.Load(*cfgPath)
@@ -194,6 +194,43 @@ func main() {
 	s.wait(4 * time.Minute)
 	s.wait(90 * time.Second)
 	snap("rush", "Nestíháme!", s, 0)
+
+	// 4) Plný podnik: 15 stolů najednou, každý v jiném stavu — zkouška kompaktního placu (všechny musí být vidět).
+	s = newSim(cfg, dir, "full", 19, 40)
+	full := []tbl{
+		{"1", []queue.OrderLine{l("polevka-dne", 2), l("svickova", 2)}},
+		{"2", []queue.OrderLine{l("tatarak", 1), l("steak", 1, "medium")}},
+		{"3", []queue.OrderLine{l("burger", 2), l("hranolky", 2)}},
+		{"4", []queue.OrderLine{l("salat", 2)}},
+		{"5", []queue.OrderLine{l("rizek", 3)}},
+		{"6", []queue.OrderLine{l("polevka-dne", 4), l("rizek", 2), l("svickova", 2)}},
+		{"7", []queue.OrderLine{l("svickova", 1), l("tiramisu", 1)}},
+		{"8", []queue.OrderLine{l("steak", 2, "rare")}},
+		{"9", []queue.OrderLine{l("tatarak", 2)}},
+		{"10", []queue.OrderLine{l("burger", 1, "bez cibule"), l("hranolky", 1)}},
+		{"11", []queue.OrderLine{l("polevka-dne", 1), l("palacinky", 1)}},
+		{"12", []queue.OrderLine{l("rizek", 1), l("salat", 1)}},
+		{"14", []queue.OrderLine{l("svickova", 4)}},
+		{"15", []queue.OrderLine{l("steak", 1), l("burger", 1)}},
+		{"bar 1", []queue.OrderLine{l("hranolky", 2)}},
+	}
+	fo := map[string][]string{}
+	for _, w := range full {
+		fo[w.table] = s.order(w.table, w.lines...)
+		s.wait(40 * time.Second)
+	}
+	s.do("claim", "teple", fo["1"][0], fo["6"][0], fo["11"][0], fo["7"][0], fo["14"][0])
+	s.do("claim", "studena", fo["2"][0], fo["4"][0], fo["9"][0], fo["12"][1])
+	s.do("claim", "gril", fo["3"][0], fo["3"][1], fo["5"][0], fo["8"][0])
+	s.wait(2 * time.Minute)
+	s.do("ready", "", fo["1"][0], fo["6"][0], fo["11"][0], fo["4"][0], fo["9"][0])
+	s.wait(time.Minute)
+	s.do("pick", "expo", fo["1"][0])
+	s.do("ready", "", fo["2"][0], fo["12"][1])
+	s.wait(3 * time.Minute)
+	s.do("ready", "", fo["7"][0], fo["3"][1])
+	s.wait(30 * time.Second)
+	snap("full", "Plný podnik (15 stolů)", s, 0)
 
 	if *serve != "" {
 		s, ok := sims[*only]

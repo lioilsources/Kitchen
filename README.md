@@ -122,6 +122,9 @@ docs/                 plán, protokol, hlášky, šablona pozorování pilotu, z
 - **Učení:** každé claim → ready je vzorek; od 5 vzorků se místo odhadu šéfkuchaře použije naměřené p50/p90.
 - **Eskalace:** viz tabulka v [`docs/voice-lines.md`](docs/voice-lines.md). Přetažené vaření jen displej, bez hlasu.
 - **Tichý režim:** bez hlasu, displeje + push (webhook, např. ntfy → hodinky) běží dál.
+- **Plac:** do šesti stolů jeden velký řádek na stůl. Když je jich víc a obrazovka je aspoň 900 bodů široká, přepne se
+  na kompaktní mřížku (web i aplikace): všechny stoly jsou vidět najednou bez posouvání, buňka ukazuje číslo stolu,
+  čas a stav. Zkouška s 15 stoly: `go run ./tools/scenarios -serve :8091 -scenario full` a `http://localhost:8091/floor.html`.
 
 ## Produkce (N100, Linux)
 

@@ -7,7 +7,7 @@
 </head>
 <body>
 <header class="bar"><h1 data-i18n="modeFloor">Plac</h1><span class="sp"></span><span class="muted" id="clock"></span><span class="dot"></span></header>
-<main class="floor"><table><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden><img class="empty-art" src="art/chef.png" alt="" onerror="this.remove()"><span data-i18n="allServed">Vše vydáno.</span></div></main>
+<main class="floor"><table><tbody id="rows"></tbody></table><div id="grid" class="fgrid" hidden></div><div id="empty" class="empty" hidden><img class="empty-art" src="art/chef.png" alt="" onerror="this.remove()"><span data-i18n="allServed">Vše vydáno.</span></div></main>
 <div class="caption"></div>
 <div class="offline" data-i18n="offlineBanner">Spojení se serverem ztraceno…</div>
 <script src="i18n.js"></script>
@@ -22,8 +22,61 @@ function state(t) {
     default: return { eta: t.eta_min > 0 ? T("etaInMin", { min: t.eta_min }) : T("etaSoon"), label: T("statusCooking") };
   }
 }
+// Kompaktní režim: víc stolů, než se vejde pod sebe, se poskládá do mřížky, aby byly vidět všechny bez posouvání.
+const ROWS_MAX = 6;            // do tolika stolů jeden velký řádek na stůl
+const COMPACT_MIN_WIDTH = 900; // užší obrazovka (telefon) nechává seznam s posouváním
+const CELL_MIN_HEIGHT = 64;    // pod tuhle výšku buňky už mřížka není čitelná → seznam
+const CELL_RATIO = 3.2;        // buňka je asi 3,2× širší než vyšší (číslo, čas a stav vedle sebe)
+const GAP = 10, PAD = 16, CAPTION_ROOM = 84; // dole zůstává místo na titulek hlášky
+
+// floorGrid(n, w, h) — sloupce a řádky tak, aby buňky byly co největší.
+function floorGrid(n, w, h) {
+  let best = { cols: 1, rows: Math.max(n, 1) }, bestScale = 0;
+  for (let cols = 1; cols <= 6; cols++) {
+    const rows = Math.ceil(n / cols);
+    const scale = Math.min(h / rows, w / cols / CELL_RATIO);
+    if (scale > bestScale) { bestScale = scale; best = { cols, rows }; }
+  }
+  return best;
+}
+function compactGrid(n) {
+  if (n <= ROWS_MAX || window.innerWidth < COMPACT_MIN_WIDTH) return null;
+  const main = document.querySelector("main.floor");
+  const w = window.innerWidth - 2 * PAD;
+  const h = window.innerHeight - main.getBoundingClientRect().top - PAD - CAPTION_ROOM;
+  const g = floorGrid(n, w, h);
+  g.cellW = (w - GAP * (g.cols - 1)) / g.cols;
+  g.cellH = (h - GAP * (g.rows - 1)) / g.rows;
+  g.unit = Math.min(g.cellH, g.cellW / CELL_RATIO * 1.15); // z jednotky se počítá veškeré písmo buňky
+  return g.cellH >= CELL_MIN_HEIGHT ? g : null;
+}
+let last = null;
 function render(s) {
+  last = s;
   document.getElementById("clock").textContent = new Date(s.now).toLocaleTimeString(I18N.locale, { hour: "2-digit", minute: "2-digit" });
+  const main = document.querySelector("main.floor"), grid = document.getElementById("grid"), rowsEl = document.getElementById("rows");
+  const g = compactGrid(s.tables.length);
+  main.classList.toggle("compact", !!g);
+  grid.hidden = !g;
+  rowsEl.parentNode.hidden = !!g;
+  document.getElementById("empty").hidden = s.tables.length > 0;
+  if (g) {
+    grid.style.setProperty("--cols", g.cols);
+    grid.style.setProperty("--cell-h", g.cellH + "px");
+    grid.style.setProperty("--u", g.unit + "px");
+    grid.classList.toggle("tight", g.unit < 120); // malá buňka: jídla vynechat, zůstane číslo, čas a stav
+    grid.innerHTML = s.tables.map((t) => {
+      const st = state(t);
+      // V buňce je málo místa na „hotovo · 4 min“ v jednom řádku: minuty čekání jdou nahoru místo času.
+      if (t.status === "ready") { st.label = T("tableReady"); st.eta = t.ready_wait_s >= 60 ? T("minutesShort", { min: P.mins(t.ready_wait_s) }) : ""; }
+      const items = t.items.map((i) => `${i.qty}× ${P.esc(i.name)}`).join(", ");
+      const alert = t.alert !== "none" ? ` ${t.alert} breathe` : "";
+      return `<div class="cell ${t.status}${alert}"><div class="num">${P.esc(t.table)}</div><div class="info">${st.eta ? `<div class="eta">${st.eta}</div>` : ""}<div class="state">${st.label}</div><div class="items">${items}</div></div></div>`;
+    }).join("");
+    rowsEl.innerHTML = "";
+    return;
+  }
+  grid.innerHTML = "";
   const rows = s.tables.map((t) => {
     const st = state(t);
     const items = t.items.map((i) => `${P.pic(i)}${i.qty}× ${P.esc(i.name)}`).join(", ");
@@ -31,9 +84,9 @@ function render(s) {
     return `<tr class="${t.status}${alert}"><td>${P.esc(t.table)}</td><td><div class="items">${items}</div></td>
       <td><div class="eta">${st.eta}</div><div class="state">${st.label}</div></td></tr>`;
   });
-  document.getElementById("rows").innerHTML = rows.join("");
-  document.getElementById("empty").hidden = rows.length > 0;
+  rowsEl.innerHTML = rows.join("");
 }
+window.addEventListener("resize", () => last && render(last));
 I18N.ready.then(() => {
   document.title = T("modeFloor") + " — Předávka";
   P.connect(render, (a) => P.caption(a.text));
