@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"io"
 	"log/slog"
 	"net/http"
 	"os"
@@ -13,6 +14,7 @@ import (
 	"time"
 
 	"github.com/lioilsources/Kitchen/internal/api"
+	"github.com/lioilsources/Kitchen/internal/check"
 	"github.com/lioilsources/Kitchen/internal/config"
 	"github.com/lioilsources/Kitchen/internal/eta"
 	"github.com/lioilsources/Kitchen/internal/hub"
@@ -27,7 +29,12 @@ import (
 func main() {
 	cfgPath := flag.String("config", "config.yaml", "path to config")
 	debug := flag.Bool("debug", false, "debug logging")
+	checkOnly := flag.Bool("check", false, "check the config (menu, stations, bon regexes, printer, voice output) and exit; status 1 when something is wrong")
+	speak := flag.Bool("speak", false, "with -check: also play a test sentence through the configured voice output")
 	flag.Parse()
+	if *checkOnly {
+		os.Exit(runCheck(*cfgPath, *speak, os.Stdout))
+	}
 	level := slog.LevelInfo
 	if *debug {
 		level = slog.LevelDebug
@@ -37,6 +44,16 @@ func main() {
 		slog.Error("fatal", "err", err)
 		os.Exit(1)
 	}
+}
+
+// runCheck validates the config without starting anything and returns the process exit status.
+func runCheck(cfgPath string, speak bool, w io.Writer) int {
+	results := check.Run(cfgPath, check.Options{Speak: speak})
+	check.Print(w, results)
+	if check.Failed(results) {
+		return 1
+	}
+	return 0
 }
 
 func run(cfgPath string) error {
