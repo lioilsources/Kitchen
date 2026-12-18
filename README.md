@@ -140,6 +140,10 @@ make linux                                  # bin/predavka-server-linux-amd64 (b
 sudo cp deploy/predavka.service /etc/systemd/system/ && sudo systemctl enable --now predavka
 ```
 
+Před prvním spuštěním a po každé úpravě konfigurace: `predavka-server -config config.yaml -check`. Zkontroluje menu
+a stanice (i názvy z bonu, které by vedly na dvě jídla), regexy bonu, dosažitelnost tiskárny a zvukový výstup; s `-speak`
+navíc přehraje zkušební hlášku. Vypíše řádek za každou oblast (`OK` / `POZOR` / `CHYBA`) a při chybě skončí kódem 1.
+
 Snapcast a reproduktory: [`deploy/snapcast.md`](deploy/snapcast.md). Beta test na iPadu a iPhonu: [`docs/beta-ios.md`](docs/beta-ios.md). Displeje: Android TV/tablet s Flutter
 aplikací, nebo prohlížeč na `http://predavka.local:8080/floor.html`.
 
