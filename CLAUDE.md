@@ -13,11 +13,11 @@ make test         # gate: go vet + go test + flutter analyze + flutter test (app
 make run          # server na :8088 (CONFIG=config.dev.yaml, nebo config.kids.yaml)
 make sim          # simulovaný provoz
 make app-web      # Flutter web build servírovaný na /app/
-make linux        # binárka pro N100 box (bez CGO)
+make linux        # server a instalátor pro N100 box (bez CGO); postup docs/install-linux.md
 ```
 
 ## Mapa
-- `cmd/server` – predavka-server (jedna binárka, vestavěné web displeje)
+- `cmd/server` – predavka-server (jedna binárka, vestavěné web displeje); `cmd/install` – instalátor pro Linux
 - `internal/` – queue, eta, tts, ingest/escpos, hub (WebSocket), api, store (SQLite), config
 - `web/` – displeje v prohlížeči (kitchen, pass, floor, tablet, admin)
 - `apps/display` – Flutter aplikace (Android TV / tablet / web / macOS)
