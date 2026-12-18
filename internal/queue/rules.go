@@ -65,7 +65,7 @@ func (e *Engine) Tick() bool {
 		}
 		key := "claim:" + o.ID + ":" + it.Station
 		if _, done := e.alerted[key]; !done {
-			e.alerted[key] = now
+			e.escalate(key, string(tts.KindWaitClaim), o.ID, map[string]any{"table": o.Table, "station": it.Station})
 			w.fresh = true
 		}
 	}
@@ -112,7 +112,8 @@ func (e *Engine) Tick() bool {
 		if done && (s.ReannounceAging.D() <= 0 || now.Sub(last) < s.ReannounceAging.D()) {
 			continue
 		}
-		e.alerted[key] = now
+		e.escalate(key, string(tts.KindPassAging), o.ID, map[string]any{
+			"table": o.Table, "course": k.course, "repeat": done, "wait_s": int(wait / time.Second)})
 		e.say(tts.Announcement{Kind: tts.KindPassAging, Table: o.Table, Key: key,
 			Text: tts.PassAging(o.Table, int(wait/time.Minute))})
 	}

@@ -109,6 +109,7 @@ tools/sim             simulátor provozu
 tools/escpos-send     zkušební bon do proxy/tiskárny
 tools/escpos-capture  záznam surových dat, která pokladna posílá na tiskárnu (volitelně s přeposláním)
 tools/escpos-parse    co parser z uloženého bonu přečte; `-add` z něj udělá testovací vzorek
+tools/report          měření pilotu z event logu: doba na předávce (medián, p90), eskalace, objednávky za hodinu, CSV za den
 deploy/               systemd, Snapcast, piperd.py
 docs/                 plán, protokol, hlášky, šablona pozorování pilotu, zprávy ze spiků, config.example.yaml
 ```
@@ -123,6 +124,9 @@ docs/                 plán, protokol, hlášky, šablona pozorování pilotu, z
   ETA stolu = max položek aktuálního chodu; na placu se mění nejvýš 1× za 30 s.
 - **Učení:** každé claim → ready je vzorek; od 5 vzorků se místo odhadu šéfkuchaře použije naměřené p50/p90.
 - **Eskalace:** viz tabulka v [`docs/voice-lines.md`](docs/voice-lines.md). Přetažené vaření jen displej, bez hlasu.
+- **Měření:** každá eskalace je také událost v logu (`escalation`), takže po restartu nezazní znovu a
+  `go run ./tools/report -db predavka.db -csv run/reports` z logu spočítá medián a p90 doby READY → PICKED, počty
+  eskalací a objednávky za hodinu; do CSV zapíše jeden soubor za provozní den (den začíná ve 4:00).
 - **Tichý režim:** bez hlasu, displeje + push (webhook, např. ntfy → hodinky) běží dál.
 
 ## Produkce (N100, Linux)
