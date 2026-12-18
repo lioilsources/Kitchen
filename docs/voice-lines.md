@@ -46,3 +46,7 @@ say: {one: porce hranolek, few: porce hranolek, many: porcí hranolek, gender: f
 - Srozumitelnost v hluku odsávání (dB na předávce), hlasitost, zda je lepší hlas `jirka` nebo jiný.
 - Jestli kuchaři chtějí při nové objednávce slyšet i úpravy („bez cibule"), nebo stačí „s úpravou".
 - Délka `announce_min_gap` ve špičce — 20 s může při 50 obj./h vytvářet frontu (staré hlášky se zahazují).
+  V desetiminutové simulaci (40 obj./h) čekaly hlášky ve frontě až 49 s.
+- Sloučená hláška „čeká na kuchaře“: stoly, které překročí práh daleko od sebe, dají každý vlastní větu s rostoucím
+  počtem („Gril, čekají dva stoly.“ … „Gril, čekají tři stoly.“). Slučuje se jen to, co se sejde ve frontě hlášek.
+  Sledovat, jestli to kuchyň neruší víc než jedna věta na stůl.

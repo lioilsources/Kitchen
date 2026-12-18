@@ -112,7 +112,7 @@ tools/escpos-capture  záznam surových dat, která pokladna posílá na tiskár
 tools/escpos-parse    co parser z uloženého bonu přečte; `-add` z něj udělá testovací vzorek
 tools/report          měření pilotu z event logu: doba na předávce (medián, p90), eskalace, objednávky za hodinu, CSV za den
 deploy/               systemd, Snapcast, piperd.py
-docs/                 plán, protokol, hlášky, šablona pozorování pilotu, zprávy ze spiků, config.example.yaml
+docs/                 plán, protokol, hlášky, postup pilotu a návody pro personál, instalace, zprávy ze spiků, config.example.yaml
 ```
 
 ## Jak to funguje
@@ -136,7 +136,7 @@ docs/                 plán, protokol, hlášky, šablona pozorování pilotu, z
 ## Produkce (N100, Linux)
 
 ```bash
-make linux                                  # bin/predavka-server-linux-amd64 a bin/predavka-install-linux-amd64 (bez CGO)
+make linux                                  # bin/predavka-{server,install,report}-linux-amd64 (bez CGO)
 scp bin/predavka-*-linux-amd64 <uživatel>@<adresa-boxu>:
 sudo ./predavka-install-linux-amd64         # na boxu; jde opakovat, existující config.yaml nepřepíše
 ```
@@ -151,6 +151,18 @@ navíc přehraje zkušební hlášku. Vypíše řádek za každou oblast (`OK` /
 
 Snapcast a reproduktory: [`deploy/snapcast.md`](deploy/snapcast.md). Beta test na iPadu a iPhonu: [`docs/beta-ios.md`](docs/beta-ios.md). Displeje: Android TV/tablet s Flutter
 aplikací, nebo prohlížeč na `http://predavka.local:8080/floor.html`.
+
+## Pilot v podniku
+
+[`docs/pilot-runbook.md`](docs/pilot-runbook.md) vede od pozorování přes instalaci a první špičku po vyhodnocení po čtyřech
+týdnech; na konci má zkoušku celého postupu na simulaci. K vytištění:
+
+| Dokument | Pro koho |
+|---|---|
+| [`docs/pilot-observation.md`](docs/pilot-observation.md) | šablona pro pozorování provozu před pilotem |
+| [`docs/pilot-guide-kitchen.md`](docs/pilot-guide-kitchen.md) | kuchyň, jedna stránka |
+| [`docs/pilot-guide-floor.md`](docs/pilot-guide-floor.md) | obsluha, jedna stránka |
+| [`docs/pilot-fallback.md`](docs/pilot-fallback.md) | karta k pokladně: návrat k přímému tisku do jedné minuty |
 
 ## Jazyky displejů
 

@@ -269,6 +269,30 @@ func TestUpgradeReplacesBinaryAndRestarts(t *testing.T) {
 	}
 }
 
+// The report tool is optional: installed when it lies next to the server binary, and never a reason to restart.
+func TestReportToolIsInstalledWhenPresent(t *testing.T) {
+	m := newMachine()
+	if _, err := install(t, m, options{Hostname: "predavka"}); err != nil {
+		t.Fatal(err)
+	}
+	if m.Exists("/opt/predavka/predavka-report") {
+		t.Fatal("report tool installed although it was not supplied")
+	}
+	m.files["/mnt/usb/predavka-report-linux-amd64"] = []byte("report v1")
+	if out, err := install(t, m, options{Hostname: "predavka"}); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if want := []string{"write /opt/predavka/predavka-report"}; strings.Join(m.changes, "|") != strings.Join(want, "|") {
+		t.Errorf("changes = %v, want %v", m.changes, want)
+	}
+	if string(m.files["/opt/predavka/predavka-report"]) != "report v1" {
+		t.Error("report tool not installed")
+	}
+	if _, err := install(t, m, options{Hostname: "predavka"}); err != nil || len(m.changes) != 0 {
+		t.Errorf("third run: err=%v changes=%v", err, m.changes)
+	}
+}
+
 func TestBrokenConfigDoesNotRestart(t *testing.T) {
 	m := newMachine()
 	m.checkFail = true
