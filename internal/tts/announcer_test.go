@@ -49,6 +49,54 @@ func TestAnnouncerPriorityAndCoalescing(t *testing.T) {
 	}
 }
 
+// slowSpeaker needs a while before audio starts, like a synthesizer on a small machine.
+type slowSpeaker struct{ synth time.Duration }
+
+func (s slowSpeaker) Speak(_ context.Context, _ string, started func()) error {
+	time.Sleep(s.synth)
+	started()
+	return nil
+}
+func (slowSpeaker) Tone(context.Context) error { return nil }
+
+// Under load an announcement waits for the gap after the previous one. The stats keep that wait apart from the
+// synthesis, otherwise a busy service would look like a slow voice.
+func TestVoiceStatsSeparateQueueFromSynthesis(t *testing.T) {
+	const synth, gap = 30 * time.Millisecond, 200 * time.Millisecond
+	a := NewAnnouncer(slowSpeaker{synth: synth}, gap, nil)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go a.Run(ctx)
+	waitSpoken := func(n int) VoiceStats {
+		t.Helper()
+		deadline := time.Now().Add(3 * time.Second)
+		for time.Now().Before(deadline) {
+			if v := a.Voice(); v.Spoken >= n {
+				return v
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+		t.Fatalf("announcement %d was not spoken, stats %+v", n, a.Voice())
+		return VoiceStats{}
+	}
+	a.Say(Announcement{Kind: KindComplete, Text: "první"})
+	a.Say(Announcement{Kind: KindComplete, Text: "druhá"})
+	first := waitSpoken(1)
+	if first.SynthMS < synth.Milliseconds() || first.QueueMS > 100 {
+		t.Errorf("first: synth %d ms (want ≥ %d), queue %d ms (want about 0)", first.SynthMS, synth.Milliseconds(), first.QueueMS)
+	}
+	second := waitSpoken(2)
+	if second.QueueMS < (gap - 50*time.Millisecond).Milliseconds() {
+		t.Errorf("second waited %d ms in the queue, want about the %s gap", second.QueueMS, gap)
+	}
+	if second.SynthMS < synth.Milliseconds() || second.SynthMS > second.LatencyMS || second.SynthMS >= gap.Milliseconds() {
+		t.Errorf("second: synth %d ms must not include the queue wait (latency %d ms)", second.SynthMS, second.LatencyMS)
+	}
+	if got := second.QueueMS + second.SynthMS; got < second.LatencyMS-2 || got > second.LatencyMS+2 {
+		t.Errorf("queue %d + synth %d ≠ latency %d", second.QueueMS, second.SynthMS, second.LatencyMS)
+	}
+}
+
 func TestQuietSkipsVoiceButNotifies(t *testing.T) {
 	sp := &recSpeaker{}
 	var notified []string

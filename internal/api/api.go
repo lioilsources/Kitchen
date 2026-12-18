@@ -19,6 +19,7 @@ type Server struct {
 	App     fs.FS // volitelně Flutter web build (apps/display/build/web), servírovaný na /app/
 	Art     fs.FS // volitelně obrázky jídel (config art_dir), servírované na /art/
 	Latency func() time.Duration
+	Voice   func() any // voice output counters (tts.VoiceStats); nil = not reported
 	Clients func() int
 	EscPOS  func() any // počitadla čtení bonů pro admin (nil = bony se nečtou)
 }
@@ -44,6 +45,9 @@ func (s *Server) Handler() http.Handler {
 			"prep":             s.Engine.PrepStats(),
 			"voice_latency_ms": s.Latency().Milliseconds(),
 			"displays":         s.Clients(),
+		}
+		if s.Voice != nil {
+			stats["voice"] = s.Voice()
 		}
 		if s.EscPOS != nil {
 			stats["escpos"] = s.EscPOS()

@@ -6,7 +6,7 @@ jaký stůl**, a jídlo, které leží na předávce, si po pár minutách samo 
 
 Vše běží lokálně na LAN (jeden mini PC), bez cloudu, česky. Plán: [`docs/PLAN.md`](docs/PLAN.md).
 
-## Stav (2026-10-18)
+## Stav (2026-12-18)
 
 | Krok plánu (§8) | Stav |
 |---|---|
@@ -15,6 +15,12 @@ Vše běží lokálně na LAN (jeden mini PC), bez cloudu, česky. Plán: [`docs
 | Spike 2: ESC/POS proxy | ✓ parser + proxy + testy → [zpráva](docs/spikes/02-escpos.md) |
 | Spike 3: displeje `kitchen` / `floor` | ✓ web (vestavěný) + Flutter → [zpráva](docs/spikes/03-display.md) |
 | Fáze 1 jádro: event store, fronta, claim, ETA, učení prep-time, eskalace, fire chodů, WS hub, admin, simulátor | ✓ (bez pilotu) |
+| Příprava pilotu: rastrový bon, vzorek bonu z pokladny, sloučené hlášky, kompaktní plac, měření, kontrola konfigurace, postup a návody | ✓ → [`docs/pilot-runbook.md`](docs/pilot-runbook.md) |
+| Instalace na Linux jedním příkazem | ✓ testy na falešném stroji; **na čistém stroji neověřeno** → [postup](docs/install-linux.md) |
+| Zkouška na cílovém stroji: hlas v klidu (latence pod 1 s) | neověřeno, čeká na cílový stroj → [postup](docs/target-machine-test.md) |
+| Zkouška na cílovém stroji: simulovaná špička (chyby, rychlost syntézy, zátěž) | neověřeno, čeká na cílový stroj |
+| Zkouška na cílovém stroji: Snapcast, dva klienti bez ozvěny | neověřeno, čeká na cílový stroj |
+| Zkouška na cílovém stroji: návrat po výpadku proudu | neověřeno, čeká na cílový stroj |
 | Fáze 0 (pilotní restaurace), fáze 2–5 | – |
 
 ## Rychlý start (macOS, vývoj)

@@ -120,7 +120,8 @@ func run(cfgPath string) error {
 		}()
 	}
 
-	apiSrv := &api.Server{Engine: eng, WS: h, Web: web.FS, Latency: ann.LastLatency, Clients: h.Clients, EscPOS: bonStats}
+	apiSrv := &api.Server{Engine: eng, WS: h, Web: web.FS, Latency: ann.LastLatency, Clients: h.Clients, EscPOS: bonStats,
+		Voice: func() any { return ann.Voice() }}
 	if cfg.AppDir != "" {
 		apiSrv.App = os.DirFS(cfg.AppDir)
 	}

@@ -6,6 +6,8 @@
 // -cooks  simulovaní kuchaři: berou z fronty, vaří (p50 × šum), hlásí hotovo; expo vyzvedává
 // -speed  zrychlení vaření pro demo (2 = vaří 2× rychleji; zkresluje učení prep-time)
 // -n      po tolika objednávkách skončí; s -cooks nejdřív počká, až je kuchyň prázdná, a vypíše souhrn
+//
+//	včetně hlasu: jak dlouho trvala syntéza hlášky a jak dlouho hlášky čekaly ve frontě
 package main
 
 import (
@@ -17,6 +19,7 @@ import (
 	"math/rand/v2"
 	"net/http"
 	"os"
+	"slices"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -72,6 +75,10 @@ func main() {
 		go cookLoop(menu)
 	}
 	start := time.Now()
+	var voice voiceLog
+	if *count > 0 {
+		go voice.watch()
+	}
 	for n := 0; *count == 0 || n < *count; n++ {
 		order(menu)
 		// Poissonův proces: exponenciální mezery mezi objednávkami.
@@ -83,9 +90,65 @@ func main() {
 		drain()
 	}
 	fmt.Printf("Souhrn: objednávek %d · chyb %d · trvání %s\n", sent.Load(), failed.Load(), time.Since(start).Round(time.Second))
+	fmt.Println(voice.summary())
 	if failed.Load() > 0 {
 		os.Exit(1)
 	}
+}
+
+// voiceLog keeps one sample for every announcement the server spoke during the run (GET /api/stats → voice).
+type voiceLog struct {
+	mu           sync.Mutex
+	synth, queue []int64 // milliseconds
+	missed       int     // announcements spoken between two polls
+}
+
+func (v *voiceLog) watch() {
+	last := -1
+	for range time.Tick(2 * time.Second) {
+		var st struct {
+			Voice *struct {
+				Spoken  int   `json:"spoken"`
+				QueueMS int64 `json:"queue_ms"`
+				SynthMS int64 `json:"synth_ms"`
+			} `json:"voice"`
+		}
+		if err := get("/api/stats", &st); err != nil || st.Voice == nil {
+			continue
+		}
+		if last >= 0 && st.Voice.Spoken > last {
+			v.mu.Lock()
+			v.synth = append(v.synth, st.Voice.SynthMS)
+			v.queue = append(v.queue, st.Voice.QueueMS)
+			v.missed += st.Voice.Spoken - last - 1
+			v.mu.Unlock()
+		}
+		last = st.Voice.Spoken
+	}
+}
+
+func (v *voiceLog) summary() string {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	return voiceSummary(v.synth, v.queue, v.missed)
+}
+
+// voiceSummary is the line for the result table of docs/target-machine-test.md.
+func voiceSummary(synth, queue []int64, missed int) string {
+	if len(synth) == 0 {
+		return "Hlas: žádná hláška (tichý režim, vypnutý hlas, nebo server bez měření hlasu)"
+	}
+	s := fmt.Sprintf("Hlas: hlášek %d · syntéza medián %d ms, max %d ms · čekání ve frontě medián %.1f s, max %.1f s",
+		len(synth)+missed, median(synth), slices.Max(synth), float64(median(queue))/1000, float64(slices.Max(queue))/1000)
+	if missed > 0 {
+		s += fmt.Sprintf(" · bez vzorku %d", missed)
+	}
+	return s
+}
+
+func median(v []int64) int64 {
+	s := slices.Sorted(slices.Values(v))
+	return s[len(s)/2]
 }
 
 // drain waits until nothing is waiting, cooking or lying on the pass (later courses included).
