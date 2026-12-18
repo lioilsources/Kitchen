@@ -5,6 +5,7 @@
 // -rate   objednávek za hodinu (pilot: 20–60 míst ≈ 15–50/h ve špičce)
 // -cooks  simulovaní kuchaři: berou z fronty, vaří (p50 × šum), hlásí hotovo; expo vyzvedává
 // -speed  zrychlení vaření pro demo (2 = vaří 2× rychleji; zkresluje učení prep-time)
+// -n      po tolika objednávkách skončí; s -cooks nejdřív počká, až je kuchyň prázdná, a vypíše souhrn
 package main
 
 import (
@@ -15,8 +16,10 @@ import (
 	"log"
 	"math/rand/v2"
 	"net/http"
+	"os"
 	"strconv"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -53,7 +56,9 @@ var (
 	cooks  = flag.Bool("cooks", false, "simulate cooks and expo")
 	speed  = flag.Float64("speed", 1, "cooking speed-up for demos")
 	tables = flag.Int("tables", 15, "number of tables")
-	count  = flag.Int("n", 0, "stop after n orders (0 = forever)")
+	count  = flag.Int("n", 0, "stop after n orders (0 = forever); with -cooks the kitchen is emptied first")
+
+	sent, failed atomic.Int64 // orders accepted by the server, requests that failed
 )
 
 func main() {
@@ -66,6 +71,7 @@ func main() {
 	if *cooks {
 		go cookLoop(menu)
 	}
+	start := time.Now()
 	for n := 0; *count == 0 || n < *count; n++ {
 		order(menu)
 		// Poissonův proces: exponenciální mezery mezi objednávkami.
@@ -73,8 +79,38 @@ func main() {
 		time.Sleep(min(gap, 15*time.Minute))
 	}
 	if *cooks {
-		select {}
+		log.Printf("objednávky odeslány, čekám, až kuchyň dovaří a obsluha vyzvedne")
+		drain()
 	}
+	fmt.Printf("Souhrn: objednávek %d · chyb %d · trvání %s\n", sent.Load(), failed.Load(), time.Since(start).Round(time.Second))
+	if failed.Load() > 0 {
+		os.Exit(1)
+	}
+}
+
+// drain waits until nothing is waiting, cooking or lying on the pass (later courses included).
+func drain() {
+	for range time.Tick(2 * time.Second) {
+		var s snapshot
+		if err := get("/api/state", &s); err != nil {
+			continue // counted and logged by the cook loop
+		}
+		if openItems(s) == 0 {
+			return
+		}
+	}
+}
+
+// openItems counts the items the kitchen or the floor still has to deal with.
+func openItems(s snapshot) int {
+	n := 0
+	for _, it := range s.Items {
+		switch it.Status {
+		case "HOLD", "NEW", "CLAIMED", "COOKING", "READY":
+			n++
+		}
+	}
+	return n
 }
 
 func order(menu []menuItem) {
@@ -112,9 +148,11 @@ func order(menu []menuItem) {
 	table := strconv.Itoa(1 + rand.IntN(*tables))
 	body := map[string]any{"table": table, "source": "sim", "guests": guests, "items": lines}
 	if err := post("/api/orders", body); err != nil {
+		failed.Add(1)
 		log.Printf("order: %v", err)
 		return
 	}
+	sent.Add(1)
 	log.Printf("stůl %s: %d hostů, %d řádků", table, guests, len(lines))
 }
 
@@ -132,6 +170,7 @@ func cookLoop(menu []menuItem) {
 	for range time.Tick(2 * time.Second) {
 		var s snapshot
 		if err := get("/api/state", &s); err != nil {
+			failed.Add(1)
 			log.Printf("state: %v", err)
 			continue
 		}

@@ -13,7 +13,7 @@ make test         # gate: go vet + go test + flutter analyze + flutter test (app
 make run          # server na :8088 (CONFIG=config.dev.yaml, nebo config.kids.yaml)
 make sim          # simulovaný provoz
 make app-web      # Flutter web build servírovaný na /app/
-make linux        # server a instalátor pro N100 box (bez CGO); postup docs/install-linux.md
+make linux        # server, instalátor a měření pilotu pro N100 box (bez CGO); postup docs/install-linux.md
 ```
 
 ## Mapa
@@ -30,4 +30,4 @@ make linux        # server a instalátor pro N100 box (bez CGO); postup docs/ins
 - Produkční `config.yaml` se necommituje (je v `.gitignore`); vzor je `docs/config.example.yaml`.
 
 ## Kam dál
-README.md, `docs/PLAN.md`, `docs/protocol.md`, `Prompts/`
+README.md, `docs/PLAN.md`, `docs/protocol.md`, `docs/pilot-runbook.md` (pilot v podniku), `Prompts/`

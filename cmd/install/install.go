@@ -145,7 +145,11 @@ func (in *installer) steps() []step {
 	if in.o.Timezone != "" {
 		s = append(s, in.timezone())
 	}
-	s = append(s, in.account(), in.dirs(), in.binary(), in.piperd(), in.venv(), in.voice(), in.config())
+	s = append(s, in.account(), in.dirs(), in.binary())
+	if st, ok := in.reportTool(); ok {
+		s = append(s, st)
+	}
+	s = append(s, in.piperd(), in.venv(), in.voice(), in.config())
 	if in.o.Audio == "snapcast" {
 		s = append(s, in.snapcast())
 	}
@@ -279,6 +283,21 @@ func (in *installer) dirs() step {
 func (in *installer) binary() step {
 	dst := in.p("predavka-server")
 	return in.file("server (predavka-server)", dst, 0o755, func() ([]byte, error) { return in.sys.ReadFile(in.o.Bin) }, true)
+}
+
+// reportTool installs the pilot report tool (tools/report) when it was copied next to the server binary.
+// It is optional: the service does not need it.
+func (in *installer) reportTool() (step, bool) {
+	dir := path.Dir(in.o.Bin)
+	for _, name := range []string{"predavka-report-linux-amd64", "predavka-report"} {
+		src := path.Join(dir, name)
+		if !in.sys.Exists(src) {
+			continue
+		}
+		return in.file("měření pilotu (predavka-report)", in.p("predavka-report"), 0o755,
+			func() ([]byte, error) { return in.sys.ReadFile(src) }, false), true
+	}
+	return step{}, false
 }
 
 func (in *installer) piperd() step {

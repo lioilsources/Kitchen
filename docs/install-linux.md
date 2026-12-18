@@ -30,10 +30,11 @@ Na vývojovém počítači v repu:
 
 ```bash
 make linux
-scp bin/predavka-server-linux-amd64 bin/predavka-install-linux-amd64 <uživatel>@<adresa-boxu>:
+scp bin/predavka-*-linux-amd64 <uživatel>@<adresa-boxu>:
 ```
 
-Bez sítě mezi počítači stačí oba soubory přenést na USB disku. Instalátor hledá server vedle sebe.
+Jsou to tři soubory: server, instalátor a `predavka-report` (měření pilotu). Bez sítě mezi počítači je stačí přenést
+na USB disku. Instalátor hledá server vedle sebe; nástroj pro měření nainstaluje, když ho tam najde také.
 
 ## 3. Instalace
 
@@ -62,7 +63,7 @@ Co instalátor dělá. Každý krok se nejdřív podívá na stroj a mění jen 
 | časové pásmo | `timedatectl set-timezone` |
 | účet služby | systémový účet `predavka` ve skupině `audio`, bez přihlášení |
 | adresář | `/opt/predavka` (vlastní ho účet služby, je v něm i databáze) a `voices/` |
-| server, `piperd.py` | nahradí se, jen když se liší obsah |
+| server, `piperd.py`, `predavka-report` | nahradí se, jen když se liší obsah |
 | hlas | `venv` s `piper-tts`, model `.onnx` a `.onnx.json` |
 | konfigurace | `config.yaml` ze vzoru `docs/config.example.yaml`, **jen když chybí**; existující se nikdy nepřepíše |
 | služba | `/etc/systemd/system/predavka.service`, spouští se po startu, po pádu se sama obnoví |
