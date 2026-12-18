@@ -5,6 +5,8 @@ build:
 	go build -o bin/predavka-server ./cmd/server
 	go build -o bin/sim ./tools/sim
 	go build -o bin/escpos-send ./tools/escpos-send
+	go build -o bin/escpos-capture ./tools/escpos-capture
+	go build -o bin/escpos-parse ./tools/escpos-parse
 
 test:
 	go vet ./...

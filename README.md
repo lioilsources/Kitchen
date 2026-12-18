@@ -107,6 +107,8 @@ web/                  displeje v prohlížeči: kitchen, pass, floor, tablet, ad
 apps/display          Flutter aplikace (Android TV / tablet / web)
 tools/sim             simulátor provozu
 tools/escpos-send     zkušební bon do proxy/tiskárny
+tools/escpos-capture  záznam surových dat, která pokladna posílá na tiskárnu (volitelně s přeposláním)
+tools/escpos-parse    co parser z uloženého bonu přečte; `-add` z něj udělá testovací vzorek
 deploy/               systemd, Snapcast, piperd.py
 docs/                 plán, protokol, hlášky, šablona pozorování pilotu, zprávy ze spiků, config.example.yaml
 ```

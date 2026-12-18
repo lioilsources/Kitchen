@@ -11,7 +11,7 @@ Podnik: ______  Datum: ______  Směna (od–do): ______  Pozoroval: ______
 | Expeditor? (kdo stojí na předávce) | |
 | Pokladna (značka, verze, má API?) | |
 | Bonovací tiskárna (model, síť/USB, IP) | |
-| Kódová stránka bonu (zkusit `nc -l 9100 > bon.bin`) | |
+| Kódová stránka bonu (viz „Vzorek bonu“ níže) | |
 | Wi-Fi v kuchyni (signál, kdo ji spravuje) | |
 
 ## Průtok (čárkovat po 15 min)
@@ -37,8 +37,23 @@ Podnik: ______  Datum: ______  Směna (od–do): ______  Pozoroval: ______
 → přepsat do `config.yaml` (`menu:`), `prep` = typicky, `prep_p90` = ve špičce.
 
 ## Vzorek bonu
-Přiložit foto bonu + surová data (`go run ./tools/escpos-send -dump` je vzor; reálný bon zachytit proxy bez forward
-nebo `nc -l 9100 > bon.bin`). Ověřit `go test ./internal/ingest/escpos` s tímto bonem.
+Přiložit foto bonu a surová data. Postup (notebook ve stejné síti jako pokladna, podrobně `docs/spikes/02-escpos.md`):
+
+1. `go run ./tools/escpos-capture -forward <ip-tiskárny>:9100` — notebook se tváří jako tiskárna, bon se vytiskne jako vždy
+   a surová data se uloží do `run/captures/`. Bez `-forward` se jen ukládá a netiskne.
+2. V pokladně dočasně přepsat adresu kuchyňské tiskárny na adresu notebooku a poslat **zkušební objednávku** (aspoň dvě
+   položky, jedna s poznámkou, ideálně dva chody). Potom adresu vrátit.
+3. `go run ./tools/escpos-parse -config config.yaml run/captures/*.bin` — ukáže stůl, položky a názvy, které nejsou v menu.
+   Když je bon obrázek nebo vyjdou nesmysly: zkusit `-charset cp1250`, `-raw`, případně upravit regexy v konfiguraci.
+4. `go run ./tools/escpos-parse -config config.yaml -add <jmeno> run/captures/<soubor>.bin` — uloží vzorek jako test
+   parseru; `go test ./internal/ingest/escpos` ho pak hlídá. Repo je veřejné: vzorek jen ze zkušební objednávky,
+   bez jména podniku a obsluhy.
+
+| | Hodnota |
+|---|---|
+| Bon je text / obrázek | |
+| Kódová stránka | |
+| Názvy na bonu, které nejsou v menu | |
 
 ## Rozhodnutí
 - [ ] Ingest: API pokladny / ESC/POS proxy / tablet

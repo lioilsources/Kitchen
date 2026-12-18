@@ -20,6 +20,8 @@ type Proxy struct {
 	Forward  string // "" = jen odposlech (tiskárna není připojena — např. test s `nc`)
 	Parser   *Parser
 	OnTicket func(Ticket)
+	// OnJob gets the raw bytes of every print job before it is parsed (tools/escpos-capture).
+	OnJob func(raw []byte)
 
 	mu    sync.Mutex
 	stats Stats
@@ -88,6 +90,7 @@ func (p *Proxy) handle(ctx context.Context, pos net.Conn) {
 		}()
 	}
 	var job []byte
+	truncated := false
 	buf := make([]byte, 32*1024)
 	for {
 		pos.SetReadDeadline(time.Now().Add(30 * time.Second))
@@ -100,8 +103,13 @@ func (p *Proxy) handle(ctx context.Context, pos net.Conn) {
 					printer = nil
 				}
 			}
-			if len(job)+n <= maxJob {
+			// Past the cap the job is still forwarded, but nothing more is kept: a copy with a hole
+			// in the middle would parse as garbage.
+			if !truncated && len(job)+n <= maxJob {
 				job = append(job, buf[:n]...)
+			} else if !truncated {
+				truncated = true
+				slog.Warn("escpos: print job over the size limit, only its beginning is read", "limit", maxJob)
 			}
 		}
 		if err != nil {
@@ -117,6 +125,9 @@ func (p *Proxy) handle(ctx context.Context, pos net.Conn) {
 			tc.CloseWrite()
 		}
 		printer.SetReadDeadline(time.Now().Add(2 * time.Second)) // dočíst případné stavové odpovědi
+	}
+	if p.OnJob != nil && len(job) > 0 {
+		p.OnJob(job)
 	}
 	p.process(job)
 	wg.Wait()
