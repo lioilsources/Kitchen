@@ -2,6 +2,7 @@ package queue
 
 import (
 	"context"
+	"slices"
 	"strconv"
 	"time"
 
@@ -27,7 +28,8 @@ func (e *Engine) Run(ctx context.Context) {
 
 // Tick applies the escalation rules (docs/PLAN.md §3 "Timery a eskalace") and reports whether state changed.
 //
-//	wait-to-claim  NEW déle než práh       → hlas 1× "Stůl 7, gril, čeká na kuchaře"
+//	wait-to-claim  NEW déle než práh       → hlas 1× "Stůl 7, gril, čeká na kuchaře";
+//	                                         víc stolů na stanici jednou větou "Gril, čeká pět stolů"
 //	cook overrun   vaření > p90 × faktor   → jen displej (červená), bez hlasu
 //	pass aging     READY déle než práh     → hlas "Stůl 7 hotovo, na předávce 3 minuty" (+ opakování)
 //	course gap     další chod              → auto fire: hotový dřív o p50 než uplyne mezera
@@ -38,16 +40,50 @@ func (e *Engine) Tick() bool {
 	s := e.settings
 	items := e.sortedItems()
 
+	// Wait-to-claim per station. Each order+station is reported once, but a station gets a single
+	// line for everything that waits there: in a rush five tables would otherwise fill the speaker
+	// for two minutes with five sentences nobody can act on one by one.
+	type waiting struct {
+		tables []string // tables with an overdue NEW item, oldest first
+		fresh  bool     // something crossed the threshold in this tick
+	}
+	overdue := map[string]*waiting{}
+	var stations []string
 	for _, it := range items {
-		o := e.orders[it.OrderID]
-		if it.Status == model.StatusNew && now.Sub(it.ChangedAt) >= s.WaitToClaim.D() {
-			key := "claim:" + o.ID + ":" + it.Station
-			if _, done := e.alerted[key]; !done {
-				e.alerted[key] = now
-				e.say(tts.Announcement{Kind: tts.KindWaitClaim, Table: o.Table, Key: key,
-					Text: tts.WaitClaim(o.Table, e.stations[it.Station].Name)})
-			}
+		if it.Status != model.StatusNew || now.Sub(it.ChangedAt) < s.WaitToClaim.D() {
+			continue
 		}
+		o := e.orders[it.OrderID]
+		w := overdue[it.Station]
+		if w == nil {
+			w = &waiting{}
+			overdue[it.Station] = w
+			stations = append(stations, it.Station)
+		}
+		if !slices.Contains(w.tables, o.Table) {
+			w.tables = append(w.tables, o.Table)
+		}
+		key := "claim:" + o.ID + ":" + it.Station
+		if _, done := e.alerted[key]; !done {
+			e.alerted[key] = now
+			w.fresh = true
+		}
+	}
+	for _, id := range stations {
+		w := overdue[id]
+		if !w.fresh {
+			continue
+		}
+		// One key per station: a line still waiting in the announcer queue is replaced by the newer
+		// one, which always describes everything that waits at the station now.
+		a := tts.Announcement{Kind: tts.KindWaitClaim, Key: "claim:" + id}
+		if name := e.stations[id].Name; len(w.tables) == 1 {
+			a.Table = w.tables[0]
+			a.Text = tts.WaitClaim(w.tables[0], name)
+		} else {
+			a.Text = tts.WaitClaimStation(name, len(w.tables))
+		}
+		e.say(a)
 	}
 
 	// Pass aging per order+course: nejstarší READY položka chodu.

@@ -84,3 +84,28 @@ func TestPCM(t *testing.T) {
 		t.Fatalf("PCM = %v %d %d %v", pcm, rate, ch, err)
 	}
 }
+
+// Wait-to-claim lines of one station share a key. While the minimum gap holds the queue back, a
+// newer line replaces the older one, so the speaker names the station once, with the latest count.
+func TestWaitClaimLinesOfOneStationCoalesce(t *testing.T) {
+	sp := &recSpeaker{}
+	a := NewAnnouncer(sp, 50*time.Millisecond, nil)
+	a.Say(Announcement{Kind: KindWaitClaim, Key: "claim:gril", Table: "7", Text: WaitClaim("7", "Gril")})
+	for n := 2; n <= 5; n++ {
+		a.Say(Announcement{Kind: KindWaitClaim, Key: "claim:gril", Text: WaitClaimStation("Gril", n)})
+	}
+	a.Say(Announcement{Kind: KindWaitClaim, Key: "claim:teple", Table: "3", Text: WaitClaim("3", "Teplá")})
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go a.Run(ctx)
+	deadline := time.Now().Add(2 * time.Second)
+	for len(sp.get()) < 2 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	time.Sleep(150 * time.Millisecond) // nothing else may follow
+	got := sp.get()
+	want := []string{"Gril, čeká pět stolů.", "Stůl tři, teplá, čeká na kuchaře."}
+	if len(got) != 2 || got[0] != want[0] || got[1] != want[1] {
+		t.Fatalf("said %q, want %q", got, want)
+	}
+}

@@ -38,6 +38,20 @@ func WaitClaim(table, station string) string {
 	return "Stůl " + Table(table) + ", " + strings.ToLower(station) + ", čeká na kuchaře."
 }
 
+// WaitClaimStation merges the wait-to-claim lines of one station when more tables wait there:
+// "Gril, čekají tři stoly." / "Gril, čeká pět stolů."
+func WaitClaimStation(station string, tables int) string {
+	verb := "čeká"
+	if tables >= 2 && tables <= 4 {
+		verb = "čekají"
+	}
+	n := Number(tables, "m") + " " + Plural(tables, "stůl", "stoly", "stolů")
+	if station == "" {
+		return "Na kuchaře " + verb + " " + n + "."
+	}
+	return Capitalize(station) + ", " + verb + " " + n + "."
+}
+
 // PassAging: "Stůl sedm hotovo, na předávce tři minuty."
 func PassAging(table string, minutes int) string {
 	return "Stůl " + Table(table) + " hotovo, na předávce " + Minutes(minutes) + "."
