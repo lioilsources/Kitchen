@@ -84,6 +84,9 @@ internet při stahování hlasu), oprav příčinu a pusť stejný příkaz znov
 - [ ] `sudo reboot`: do dvou minut po startu běží všechno samo (`systemctl status predavka`).
 - [ ] Vytáhni box ze zásuvky a zapoj ho zpátky: naběhne bez zmáčknutí tlačítka.
 
+Než box odjede do podniku, projdi s ním [zkoušku na cílovém stroji](target-machine-test.md): hlas, špička, dva
+reproduktory, výpadek proudu.
+
 ## 5. Nastavení pro podnik
 
 1. Uprav `/opt/predavka/config.yaml`: stanice, menu (názvy z bonu do `aliases`), `escpos.forward` = adresa tiskárny.

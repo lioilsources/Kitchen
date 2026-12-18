@@ -73,7 +73,7 @@ a položky.
 4. **Poslech.** Pusť server se svou konfigurací a simulovanou špičku a poslouchej deset minut:
    `make run CONFIG=config.yaml` a vedle `make sim`. Oprav tvary v `say`, které znějí špatně.
 5. **Box.** Nainstaluj podle [`install-linux.md`](install-linux.md), nahraj `config.yaml` do `/opt/predavka/` a projdi
-   doma zkoušku na cílovém stroji.
+   doma [zkoušku na cílovém stroji](target-machine-test.md). Po ní smaž zkušební data.
 6. **Vytiskni** oba návody a kartu návratu k přímému tisku. Do karty doplň kroky pro konkrétní pokladnu (z fáze 1).
 
 **Hotovo, když:** kontrola projde, vzorek bonu se přečte celý, box po vytažení ze zásuvky sám naběhne a mluví.

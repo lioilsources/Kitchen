@@ -63,7 +63,17 @@ type Announcer struct {
 	speaker  Speaker
 	onSpeak  func(Announcement) // pro displeje (titulek) a notifikace
 	latency  time.Duration      // poslední: zařazení → konec syntézy/začátek přehrávání
+	voice    VoiceStats
 	lastSaid time.Time
+}
+
+// VoiceStats describes the voice output (GET /api/stats → "voice"). Latency is what a cook perceives; under load
+// most of it is the wait in the queue (min gap between announcements), so synthesis is reported on its own.
+type VoiceStats struct {
+	Spoken    int   `json:"spoken"`     // announcements spoken since the server started
+	LatencyMS int64 `json:"latency_ms"` // last one: queued → audio starts
+	QueueMS   int64 `json:"queue_ms"`   // last one: time it waited in the queue
+	SynthMS   int64 `json:"synth_ms"`   // last one: taken from the queue → audio starts (synthesis)
 }
 
 func NewAnnouncer(sp Speaker, minGap time.Duration, onSpeak func(Announcement)) *Announcer {
@@ -154,6 +164,13 @@ func (a *Announcer) LastLatency() time.Duration {
 	return a.latency
 }
 
+// Voice returns the counters of the voice output.
+func (a *Announcer) Voice() VoiceStats {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.voice
+}
+
 // Run speaks queued announcements one by one, keeping minGap between them.
 func (a *Announcer) Run(ctx context.Context) {
 	for {
@@ -182,10 +199,13 @@ func (a *Announcer) Run(ctx context.Context) {
 			a.onSpeak(an)
 		}
 		slog.Info("announce", "kind", an.Kind, "text", an.Text, "queued", time.Since(an.TS).Round(time.Millisecond))
-		ts := an.TS
+		ts, taken := an.TS, time.Now()
 		err := a.speaker.Speak(ctx, an.Text, func() {
+			now := time.Now()
 			a.mu.Lock()
-			a.latency = time.Since(ts)
+			a.latency = now.Sub(ts)
+			a.voice = VoiceStats{Spoken: a.voice.Spoken + 1, LatencyMS: now.Sub(ts).Milliseconds(),
+				QueueMS: taken.Sub(ts).Milliseconds(), SynthMS: now.Sub(taken).Milliseconds()}
 			a.mu.Unlock()
 		})
 		a.mu.Lock()
