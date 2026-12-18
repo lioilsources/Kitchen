@@ -7,6 +7,7 @@ build:
 	go build -o bin/escpos-send ./tools/escpos-send
 	go build -o bin/escpos-capture ./tools/escpos-capture
 	go build -o bin/escpos-parse ./tools/escpos-parse
+	go build -o bin/report ./tools/report
 
 test:
 	go vet ./...

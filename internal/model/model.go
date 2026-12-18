@@ -83,6 +83,9 @@ const (
 	EvOrderCreated = "order.created"
 	EvItemStatus   = "item.status"
 	EvQuiet        = "system.quiet"
+	// EvEscalation records an escalation that was announced (payload: kind wait_claim | pass_aging, key,
+	// table, repeat). It keeps the "said once" memory across restarts and feeds tools/report.
+	EvEscalation = "escalation"
 )
 
 type Event struct {

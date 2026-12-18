@@ -134,6 +134,17 @@ func (e *Engine) emit(ev *model.Event) error {
 	return e.apply(ev)
 }
 
+// escalate records an announced escalation: in memory, so it is said once, and in the event log,
+// so a restart does not say it again and tools/report can count it.
+func (e *Engine) escalate(key, kind, orderID string, payload map[string]any) {
+	payload["kind"], payload["key"] = kind, key
+	ev := &model.Event{Type: model.EvEscalation, OrderID: orderID, Actor: "system", Payload: payload}
+	if err := e.emit(ev); err != nil {
+		slog.Warn("escalation not logged", "key", key, "err", err)
+		e.alerted[key] = e.now() // still said only once in this run
+	}
+}
+
 func (e *Engine) apply(ev *model.Event) error {
 	switch ev.Type {
 	case model.EvOrderCreated:
@@ -175,6 +186,10 @@ func (e *Engine) apply(ev *model.Event) error {
 		}
 	case model.EvQuiet:
 		e.quiet, _ = ev.Payload["on"].(bool)
+	case model.EvEscalation:
+		if key, _ := ev.Payload["key"].(string); key != "" {
+			e.alerted[key] = ev.TS
+		}
 	default:
 		return fmt.Errorf("unknown event type %q", ev.Type)
 	}

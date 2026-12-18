@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/lioilsources/Kitchen/internal/model"
 	"github.com/lioilsources/Kitchen/internal/tts"
 )
 
@@ -123,5 +124,60 @@ func TestWaitClaimPerStation(t *testing.T) {
 	h.e.Tick()
 	if got := texts(h.v.waitClaims()); len(got) != 3 || got[2] != "Gril, čekají tři stoly." {
 		t.Fatalf("after another table: %q", got)
+	}
+}
+
+// escalations returns the logged escalation events as "kind key repeat".
+func (h *harness) escalations() []string {
+	h.t.Helper()
+	var out []string
+	err := h.st.Events(time.Time{}, func(ev *model.Event) error {
+		if ev.Type == model.EvEscalation {
+			s := ev.Payload["kind"].(string) + " " + ev.Payload["table"].(string)
+			if r, _ := ev.Payload["repeat"].(bool); r {
+				s += " repeat"
+			}
+			out = append(out, s)
+		}
+		return nil
+	})
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	return out
+}
+
+// Escalations are part of the event log: a restart must not say them again, and tools/report counts them.
+func TestEscalationsSurviveRestart(t *testing.T) {
+	h := newHarness(t)
+	h.order("1", "rizek")
+	o, err := h.e.AddOrder(NewOrder{Table: "2", Source: "test", Items: []OrderLine{{SKU: "polevka", Qty: 1}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h.do(o.Items[0].ID, ActClaim)
+	h.do(o.Items[0].ID, ActReady)
+	h.advance(3*time.Minute + time.Second) // table 1 waits for a cook, table 2 ages on the pass
+	h.e.Tick()
+	want := []string{"wait_claim 1", "pass_aging 2"}
+	if got := h.escalations(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("logged escalations = %q, want %q", got, want)
+	}
+
+	h.st.Close()
+	h.open() // restart: state and the "already said" memory come back from the log
+	h.advance(time.Minute)
+	h.e.Tick()
+	if said := h.v.texts(); len(said) != 0 {
+		t.Fatalf("after restart the engine repeated: %q", said)
+	}
+	h.advance(2*time.Minute + time.Second) // reannounce_aging (3 min) since the logged line
+	h.e.Tick()
+	if said := h.v.texts(); len(said) != 1 || said[0] != "Stůl dva hotovo, na předávce šest minut." {
+		t.Fatalf("pass-aging repeat after restart: %q", said)
+	}
+	want = append(want, "pass_aging 2 repeat")
+	if got := h.escalations(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("logged escalations = %q, want %q", got, want)
 	}
 }
