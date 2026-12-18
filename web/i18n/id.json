@@ -74,5 +74,6 @@
   "fEtaRefresh": "Pembaruan ETA di ruang makan",
   "fQuiet": "Mode senyap (tanpa suara)",
   "adminInfo": "layar: {displays} · latensi suara: {ms} ms",
-  "saved": "Tersimpan"
+  "saved": "Tersimpan",
+  "warnRasterBon": "POS mencetak tiket sebagai gambar ({count}×, terakhir pukul {time}). Tiket sudah tercetak, tetapi Předávka tidak dapat membacanya. Ubah POS ke pencetakan teks, atau masukkan pesanan di tablet."
 }

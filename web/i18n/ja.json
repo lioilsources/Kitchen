@@ -74,5 +74,6 @@
   "fEtaRefresh": "ホールのETA更新",
   "fQuiet": "静音モード (音声なし)",
   "adminInfo": "ディスプレイ: {displays} · 音声遅延: {ms} ms",
-  "saved": "保存しました"
+  "saved": "保存しました",
+  "warnRasterBon": "POSが伝票を画像として印刷しています（{count}回、最終 {time}）。伝票は印刷されましたが、Předávka では読み取れません。POSをテキスト印刷に切り替えるか、タブレットで注文を入力してください。"
 }

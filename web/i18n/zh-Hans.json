@@ -74,5 +74,6 @@
   "fEtaRefresh": "大堂 ETA 刷新",
   "fQuiet": "静音模式（无语音）",
   "adminInfo": "显示屏：{displays} · 语音延迟：{ms} 毫秒",
-  "saved": "已保存"
+  "saved": "已保存",
+  "warnRasterBon": "POS 以图片方式打印小票（{count} 次，最近一次 {time}）。小票已打印，但 Předávka 无法读取。请将 POS 改为文本打印，或在平板上录入订单。"
 }

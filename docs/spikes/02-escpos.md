@@ -24,7 +24,9 @@ Když tiskárna nejde, bon se stejně zpracuje (displej) a do logu jde chyba.
 ## Rizika
 - Každá pokladna má jiný layout bonu → regexy per restaurace (`escpos.table_re`, `item_re`, …). Vzorek bonu z pilotu
   přidat jako test.
-- Pokladny, které tisknou bon jako **obrázek** (raster `GS v 0`), parser nepřečte — pak API nebo tablet.
+- Pokladny, které tisknou bon jako **obrázek** (raster `GS v 0`, také `GS ( L`, `GS 8 L`, `ESC *`), parser nepřečte — pak API
+  nebo tablet. Server to pozná: bon přepošle na tiskárnu beze změny, zapíše varování do logu a ukáže ho v Nastavení
+  (`escpos.raster_bons` v `GET /api/stats`). Logo před textovým bonem nevadí.
 - USB tiskárny: proxy chce síťovou tiskárnu; USB řešit přes tiskový server nebo virtuální tiskárnu v POS.
 
 ## Test bez tiskárny

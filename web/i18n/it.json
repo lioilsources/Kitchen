@@ -74,5 +74,6 @@
   "fEtaRefresh": "Aggiornamento ETA in sala",
   "fQuiet": "Modalità silenziosa (senza voce)",
   "adminInfo": "display: {displays} · latenza della voce: {ms} ms",
-  "saved": "Salvato"
+  "saved": "Salvato",
+  "warnRasterBon": "La cassa stampa le comande come immagine ({count}×, l'ultima alle {time}). La comanda è stata stampata, ma Předávka non può leggerla. Imposta la cassa sulla stampa di testo oppure inserisci gli ordini sul tablet."
 }

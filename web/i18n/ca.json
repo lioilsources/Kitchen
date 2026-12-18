@@ -74,5 +74,6 @@
   "fEtaRefresh": "Actualització de l’ETA a la sala",
   "fQuiet": "Mode silenciós (sense veu)",
   "adminInfo": "pantalles: {displays} · latència de la veu: {ms} ms",
-  "saved": "Desat"
+  "saved": "Desat",
+  "warnRasterBon": "El TPV imprimeix les comandes com a imatge ({count}×, l'última a les {time}). La comanda s'ha imprès, però Předávka no la pot llegir. Canvieu el TPV a impressió de text o introduïu les comandes a la tauleta."
 }

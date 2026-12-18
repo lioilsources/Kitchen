@@ -74,5 +74,6 @@
   "fEtaRefresh": "Atualização do ETA no salão",
   "fQuiet": "Modo silencioso (sem voz)",
   "adminInfo": "displays: {displays} · latência da voz: {ms} ms",
-  "saved": "Salvo"
+  "saved": "Salvo",
+  "warnRasterBon": "O PDV imprime as comandas como imagem ({count}×, a última às {time}). A comanda foi impressa, mas o Předávka não consegue lê-la. Mude o PDV para impressão de texto ou lance os pedidos no tablet."
 }

@@ -74,5 +74,6 @@
   "fEtaRefresh": "ETA:n päivitys salissa",
   "fQuiet": "Hiljainen tila (ei ääntä)",
   "adminInfo": "näytöt: {displays} · äänen viive: {ms} ms",
-  "saved": "Tallennettu"
+  "saved": "Tallennettu",
+  "warnRasterBon": "Kassajärjestelmä tulostaa bongit kuvana ({count}×, viimeksi {time}). Bongi tulostui, mutta Předávka ei pysty lukemaan sitä. Vaihda kassajärjestelmä tekstitulostukseen tai syötä tilaukset tabletilla."
 }

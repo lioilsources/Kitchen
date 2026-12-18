@@ -74,5 +74,6 @@
   "fEtaRefresh": "大堂 ETA 重新整理",
   "fQuiet": "靜音模式（無語音）",
   "adminInfo": "顯示屏：{displays} · 語音延遲：{ms} 毫秒",
-  "saved": "已儲存"
+  "saved": "已儲存",
+  "warnRasterBon": "POS 以圖片方式列印出單（{count} 次，最近一次 {time}）。出單已列印，但 Předávka 無法讀取。請將 POS 改為文字列印，或在平板上輸入訂單。"
 }

@@ -74,5 +74,6 @@
   "fEtaRefresh": "Obnova ETA na sále",
   "fQuiet": "Tichý režim (bez hlasu)",
   "adminInfo": "displeje: {displays} · latencia hlasu: {ms} ms",
-  "saved": "Uložené"
+  "saved": "Uložené",
+  "warnRasterBon": "Pokladňa tlačí bony ako obrázok ({count}×, naposledy {time}). Bon sa vytlačil, ale Předávka ho neprečíta. Prepnite v pokladni tlač bonov na text alebo zadávajte objednávky na tablete."
 }

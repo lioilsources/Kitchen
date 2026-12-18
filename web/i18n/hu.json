@@ -74,5 +74,6 @@
   "fEtaRefresh": "ETA frissítése az étteremben",
   "fQuiet": "Csendes mód (hang nélkül)",
   "adminInfo": "kijelzők: {displays} · hangkésleltetés: {ms} ms",
-  "saved": "Mentve"
+  "saved": "Mentve",
+  "warnRasterBon": "A pénztárgép képként nyomtatja a blokkokat ({count}×, legutóbb {time}). A blokk kinyomtatódott, de a Předávka nem tudja elolvasni. Állítsa a pénztárgépet szöveges nyomtatásra, vagy vigye fel a rendeléseket a táblagépen."
 }

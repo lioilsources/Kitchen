@@ -74,5 +74,6 @@
   "fEtaRefresh": "Osvježavanje ETA u sali",
   "fQuiet": "Tihi način (bez glasa)",
   "adminInfo": "zasloni: {displays} · kašnjenje glasa: {ms} ms",
-  "saved": "Spremljeno"
+  "saved": "Spremljeno",
+  "warnRasterBon": "Blagajna ispisuje bonove kao sliku ({count}×, zadnji put u {time}). Bon je ispisan, ali ga Předávka ne može pročitati. Prebacite blagajnu na ispis teksta ili unosite narudžbe na tabletu."
 }

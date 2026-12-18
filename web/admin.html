@@ -7,6 +7,7 @@
 </head>
 <body>
 <header class="bar"><h1 data-i18n="settingsPage">Nastavení</h1><span class="sp"></span><span class="muted" id="info"></span></header>
+<div class="warnbox" id="warn" hidden></div>
 <main class="grid2">
   <section class="panel">
     <h2 style="margin-top:0;font-size:18px" data-i18n="thresholdsVoice">Prahy a hlas</h2>
@@ -43,6 +44,14 @@ async function load() {
     t === "bool" ? `<input type="checkbox" id="${k}" ${s[k] ? "checked" : ""}>` : `<input id="${k}" value="${P.esc(s[k])}" size="8">`}</div>`).join("");
   const st = await P.get("/api/stats");
   document.getElementById("info").textContent = T("adminInfo", { displays: st.displays, ms: st.voice_latency_ms });
+  // Pokladna, která tiskne bon jako obrázek: tiskne se dál, ale objednávky na displeje nedojdou.
+  const warn = document.getElementById("warn");
+  const raster = st.escpos && st.escpos.raster_bons > 0;
+  warn.hidden = !raster;
+  if (raster) {
+    const time = new Date(st.escpos.last_raster_at).toLocaleTimeString(I18N.locale, { hour: "2-digit", minute: "2-digit" });
+    warn.textContent = T("warnRasterBon", { count: st.escpos.raster_bons, time });
+  }
   document.getElementById("prep").innerHTML = st.prep.map((p) => `<tr><td>${P.esc(p.name)}</td><td>${P.esc(p.station)}</td>
     <td>${fmt(p.static_p50_ns)} / ${fmt(p.static_p90_ns)}</td>
     <td>${p.n ? `${fmt(p.learned_p50_ns)} / ${fmt(p.learned_p90_ns)}` : "–"}${p.using === "learned" ? " ✓" : ""}</td><td>${p.n}</td></tr>`).join("");

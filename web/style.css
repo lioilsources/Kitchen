@@ -133,6 +133,8 @@ table.data th { color: var(--muted); font-weight: 500; }
 .links a { display: block; padding: 18px 20px; margin-bottom: 10px; background: var(--panel); border: 1px solid var(--line);
   border-radius: 14px; color: var(--text); text-decoration: none; font-size: 20px; }
 .links a small { display: block; color: var(--muted); font-size: 15px; }
+.warnbox { margin: 16px 20px 0; padding: 12px 16px; border: 1px solid var(--warn); border-radius: 14px;
+  background: #3a2a1c; color: var(--text); font-size: 17px; }
 .toast { position: fixed; inset-inline-end: 20px; bottom: 20px; background: var(--panel-2); border: 1px solid var(--line);
   padding: 10px 16px; border-radius: 10px; opacity: 0; transition: opacity .4s; }
 .toast.show { opacity: 1; }

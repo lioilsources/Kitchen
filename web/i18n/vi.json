@@ -74,5 +74,6 @@
   "fEtaRefresh": "Làm mới ETA ở phòng ăn",
   "fQuiet": "Chế độ im lặng (không có giọng nói)",
   "adminInfo": "màn hình: {displays} · độ trễ giọng nói: {ms} ms",
-  "saved": "Đã lưu"
+  "saved": "Đã lưu",
+  "warnRasterBon": "Máy POS in phiếu dưới dạng hình ảnh ({count}×, lần cuối lúc {time}). Phiếu đã được in, nhưng Předávka không đọc được. Hãy chuyển máy POS sang in văn bản, hoặc nhập đơn trên máy tính bảng."
 }

@@ -74,5 +74,6 @@
   "fEtaRefresh": "Uppdatering av ETA i salen",
   "fQuiet": "Tyst läge (utan röst)",
   "adminInfo": "skärmar: {displays} · röstfördröjning: {ms} ms",
-  "saved": "Sparat"
+  "saved": "Sparat",
+  "warnRasterBon": "Kassan skriver ut bongarna som bild ({count}×, senast {time}). Bongen skrevs ut, men Předávka kan inte läsa den. Ställ om kassan till textutskrift eller mata in beställningarna på surfplattan."
 }

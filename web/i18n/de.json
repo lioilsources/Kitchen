@@ -74,5 +74,6 @@
   "fEtaRefresh": "ETA-Aktualisierung im Saal",
   "fQuiet": "Stillmodus (ohne Stimme)",
   "adminInfo": "Displays: {displays} · Sprachlatenz: {ms} ms",
-  "saved": "Gespeichert"
+  "saved": "Gespeichert",
+  "warnRasterBon": "Die Kasse druckt Bons als Bild ({count}×, zuletzt {time}). Der Bon wurde gedruckt, aber Předávka kann ihn nicht lesen. Stellen Sie die Kasse auf Textdruck um oder geben Sie Bestellungen am Tablet ein."
 }
