@@ -80,6 +80,29 @@ main { padding: 16px 20px 80px; }
 .floor tr.late td { background: #3d211d; }
 .floor tr.hold { opacity: .5; }
 .floor .empty { text-align: center; color: var(--muted); padding: 80px 0; font-size: 32px; }
+/* Kompaktní plac: víc než šest stolů v mřížce bez posouvání. Rozměry buňky počítá floor.html (--cols, --cell-h, --u). */
+.floor.compact { padding: 16px 16px 0; overflow: hidden; }
+.floor table[hidden] { display: none; }
+.floor .fgrid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--cell-h); gap: 10px; }
+.floor .fgrid[hidden] { display: none; }
+.floor .cell { display: flex; align-items: center; gap: calc(var(--u) * .1); padding: 0 calc(var(--u) * .14);
+  background: var(--panel); border-radius: calc(var(--u) * .12); min-width: 0; overflow: hidden; }
+.floor .cell .num { font-size: calc(var(--u) * .6); font-weight: 700; line-height: 1; white-space: nowrap; min-width: calc(var(--u) * .8); }
+.floor .cell .info { flex: 1; min-width: 0; text-align: end; }
+.floor .cell .info > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.floor .cell .eta { font-size: calc(var(--u) * .3); font-weight: 600; line-height: 1.15; }
+.floor .cell .state { font-size: calc(var(--u) * .19); line-height: 1.25; color: var(--muted); }
+.floor .cell .items { font-size: calc(var(--u) * .13); line-height: 1.3; color: var(--muted); }
+.floor .fgrid.tight .items { display: none; }
+.floor .cell.ready { background: #1d3327; }
+.floor .cell.ready .state { color: var(--ok); font-weight: 700; font-size: calc(var(--u) * .21); }
+.floor .cell.ready .eta { color: var(--ok); }
+.floor .cell.warn .eta { color: var(--warn); }
+.floor .cell.late .eta { color: var(--late); }
+.floor .cell.partial .state { color: var(--accent); }
+.floor .cell.warn { background: #3a2a1c; }
+.floor .cell.late { background: #3d211d; }
+.floor .cell.hold { opacity: .5; }
 /* Telefon číšníka: menší písmo a stav smí zalomit, jinak tabulka přeteče doprava. */
 @media (max-width: 600px) {
   .floor td { padding: 12px 12px; }

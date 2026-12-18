@@ -54,8 +54,8 @@
    ],
    "items": [
     {
-     "id": "it_f5ab8efd9ac5",
-     "order_id": "or_793443065b44",
+     "id": "it_5a719ed5933b",
+     "order_id": "or_04ac16bdae60",
      "table": "4",
      "sku": "svickova",
      "name": "Svíčková",
@@ -75,8 +75,8 @@
      "alert": "none"
     },
     {
-     "id": "it_353863b38af3",
-     "order_id": "or_793443065b44",
+     "id": "it_f66c96905885",
+     "order_id": "or_04ac16bdae60",
      "table": "4",
      "sku": "rizek",
      "name": "Řízek",
@@ -96,8 +96,8 @@
      "alert": "none"
     },
     {
-     "id": "it_782242470c79",
-     "order_id": "or_5eb8c8807ef7",
+     "id": "it_6f6a5708f831",
+     "order_id": "or_9070a55b2b6d",
      "table": "2",
      "sku": "salat",
      "name": "Caesar salát",
@@ -117,8 +117,8 @@
      "alert": "none"
     },
     {
-     "id": "it_06367c421d74",
-     "order_id": "or_5eb8c8807ef7",
+     "id": "it_fd1af71638cb",
+     "order_id": "or_9070a55b2b6d",
      "table": "2",
      "sku": "tatarak",
      "name": "Tatarák",
@@ -140,8 +140,8 @@
      "alert": "none"
     },
     {
-     "id": "it_3d1d230ef4e3",
-     "order_id": "or_45098072d783",
+     "id": "it_32e78031f56e",
+     "order_id": "or_b09a48949452",
      "table": "9",
      "sku": "burger",
      "name": "Burger",
@@ -163,8 +163,8 @@
      "alert": "none"
     },
     {
-     "id": "it_a9cd7776c8a5",
-     "order_id": "or_45098072d783",
+     "id": "it_65d865612b9a",
+     "order_id": "or_b09a48949452",
      "table": "9",
      "sku": "hranolky",
      "name": "Hranolky",
@@ -184,8 +184,8 @@
      "alert": "none"
     },
     {
-     "id": "it_08a2bfe009c1",
-     "order_id": "or_45098072d783",
+     "id": "it_6eee1c1bc129",
+     "order_id": "or_b09a48949452",
      "table": "9",
      "sku": "tiramisu",
      "name": "Tiramisu",
@@ -327,8 +327,8 @@
    ],
    "items": [
     {
-     "id": "it_b19db341c5b3",
-     "order_id": "or_b31a7624d84a",
+     "id": "it_e541132199e1",
+     "order_id": "or_1c69ee64622b",
      "table": "1",
      "sku": "steak",
      "name": "Hovězí steak",
@@ -350,8 +350,8 @@
      "alert": "none"
     },
     {
-     "id": "it_a4b8cb831b0e",
-     "order_id": "or_b31a7624d84a",
+     "id": "it_b53226746b98",
+     "order_id": "or_1c69ee64622b",
      "table": "1",
      "sku": "hranolky",
      "name": "Hranolky",
@@ -371,8 +371,8 @@
      "alert": "late"
     },
     {
-     "id": "it_b84fd8eaf6ed",
-     "order_id": "or_b18d9d42335d",
+     "id": "it_d2aa34e7ee04",
+     "order_id": "or_81adecdcbf9c",
      "table": "3",
      "sku": "burger",
      "name": "Burger",
@@ -392,8 +392,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_2cde16e3b19a",
-     "order_id": "or_b18d9d42335d",
+     "id": "it_84df44eeb407",
+     "order_id": "or_81adecdcbf9c",
      "table": "3",
      "sku": "hranolky",
      "name": "Hranolky",
@@ -413,8 +413,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_7c4a349fb211",
-     "order_id": "or_5d2d3284e7bb",
+     "id": "it_6ec58dfb955f",
+     "order_id": "or_a47ab94e5c12",
      "table": "6",
      "sku": "rizek",
      "name": "Řízek",
@@ -434,8 +434,8 @@
      "alert": "none"
     },
     {
-     "id": "it_c1780c5328bb",
-     "order_id": "or_5d2d3284e7bb",
+     "id": "it_c07ec7a86452",
+     "order_id": "or_a47ab94e5c12",
      "table": "6",
      "sku": "svickova",
      "name": "Svíčková",
@@ -455,8 +455,8 @@
      "alert": "late"
     },
     {
-     "id": "it_d1bd9a6c6f93",
-     "order_id": "or_343bca9d94a7",
+     "id": "it_da7ed35ed873",
+     "order_id": "or_344c42e08470",
      "table": "8",
      "sku": "steak",
      "name": "Hovězí steak",
@@ -476,8 +476,8 @@
      "alert": "none"
     },
     {
-     "id": "it_db5788178e13",
-     "order_id": "or_343bca9d94a7",
+     "id": "it_a7f3eb398625",
+     "order_id": "or_344c42e08470",
      "table": "8",
      "sku": "burger",
      "name": "Burger",
@@ -499,8 +499,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_115cd75ab696",
-     "order_id": "or_804adb81a15e",
+     "id": "it_b6111d256fa7",
+     "order_id": "or_6ee2f54afb79",
      "table": "11",
      "sku": "svickova",
      "name": "Svíčková",
@@ -520,8 +520,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_fa6d170b36d9",
-     "order_id": "or_804adb81a15e",
+     "id": "it_c96803b03d20",
+     "order_id": "or_6ee2f54afb79",
      "table": "11",
      "sku": "rizek",
      "name": "Řízek",
@@ -543,8 +543,8 @@
      "alert": "none"
     },
     {
-     "id": "it_1f1fdd4118d0",
-     "order_id": "or_73e1b7a94cb8",
+     "id": "it_353544b9e4ea",
+     "order_id": "or_57b6903403ec",
      "table": "12",
      "sku": "rizek",
      "name": "Řízek",
@@ -564,8 +564,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_959655aa78e0",
-     "order_id": "or_73e1b7a94cb8",
+     "id": "it_4fef49791d86",
+     "order_id": "or_57b6903403ec",
      "table": "12",
      "sku": "hranolky",
      "name": "Hranolky",
@@ -585,8 +585,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_bf98ec8ee138",
-     "order_id": "or_8319bfe3c47c",
+     "id": "it_c1da86b23ba4",
+     "order_id": "or_76c87208ddde",
      "table": "14",
      "sku": "tatarak",
      "name": "Tatarák",
@@ -606,8 +606,8 @@
      "alert": "late"
     },
     {
-     "id": "it_2134bfca1117",
-     "order_id": "or_8319bfe3c47c",
+     "id": "it_194281efd5ae",
+     "order_id": "or_76c87208ddde",
      "table": "14",
      "sku": "salat",
      "name": "Caesar salát",
@@ -627,8 +627,8 @@
      "alert": "late"
     },
     {
-     "id": "it_224763bda51d",
-     "order_id": "or_5495b10c3450",
+     "id": "it_48ead6264d2e",
+     "order_id": "or_e79ca8d035f9",
      "table": "15",
      "sku": "burger",
      "name": "Burger",
@@ -648,8 +648,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_2128d96579cd",
-     "order_id": "or_5495b10c3450",
+     "id": "it_0805fd58bc9a",
+     "order_id": "or_e79ca8d035f9",
      "table": "15",
      "sku": "steak",
      "name": "Hovězí steak",
@@ -671,8 +671,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_a9608cc0a2a1",
-     "order_id": "or_376cd1f5e1a8",
+     "id": "it_fec733d6a5e0",
+     "order_id": "or_b33a03605c33",
      "table": "17",
      "sku": "svickova",
      "name": "Svíčková",
@@ -692,8 +692,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_a59042306acc",
-     "order_id": "or_376cd1f5e1a8",
+     "id": "it_f88941a48646",
+     "order_id": "or_b33a03605c33",
      "table": "17",
      "sku": "rizek",
      "name": "Řízek",
@@ -713,8 +713,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_7983fc19b692",
-     "order_id": "or_91e384654e05",
+     "id": "it_2a556aa7503e",
+     "order_id": "or_e07502c0c29b",
      "table": "20",
      "sku": "steak",
      "name": "Hovězí steak",
@@ -734,8 +734,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_31e972145542",
-     "order_id": "or_a0de202cd88e",
+     "id": "it_909540cc03da",
+     "order_id": "or_eb186b7fffc8",
      "table": "bar 2",
      "sku": "burger",
      "name": "Burger",
@@ -755,8 +755,8 @@
      "alert": "warn"
     },
     {
-     "id": "it_913812f54f03",
-     "order_id": "or_a0de202cd88e",
+     "id": "it_47cd190f70e6",
+     "order_id": "or_eb186b7fffc8",
      "table": "bar 2",
      "sku": "hranolky",
      "name": "Hranolky",
@@ -1043,8 +1043,7 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl tři, gril, čeká na kuchaře.",
-    "table": "3",
+    "text": "Gril, čekají dva stoly.",
     "ts": "2026-10-17T19:13:10+02:00"
    },
    {
@@ -1055,8 +1054,7 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl šest, gril, čeká na kuchaře.",
-    "table": "6",
+    "text": "Gril, čekají tři stoly.",
     "ts": "2026-10-17T19:14:20+02:00"
    },
    {
@@ -1073,8 +1071,7 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl osm, gril, čeká na kuchaře.",
-    "table": "8",
+    "text": "Gril, čekají čtyři stoly.",
     "ts": "2026-10-17T19:15:30+02:00"
    },
    {
@@ -1085,14 +1082,12 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl jedenáct, teplá, čeká na kuchaře.",
-    "table": "11",
+    "text": "Gril, čeká pět stolů.",
     "ts": "2026-10-17T19:16:40+02:00"
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl jedenáct, gril, čeká na kuchaře.",
-    "table": "11",
+    "text": "Teplá, čekají dva stoly.",
     "ts": "2026-10-17T19:16:40+02:00"
    },
    {
@@ -1103,8 +1098,7 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl dvanáct, gril, čeká na kuchaře.",
-    "table": "12",
+    "text": "Gril, čeká šest stolů.",
     "ts": "2026-10-17T19:17:50+02:00"
    },
    {
@@ -1139,9 +1133,13 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl patnáct, gril, čeká na kuchaře.",
-    "table": "15",
+    "text": "Gril, čeká sedm stolů.",
     "ts": "2026-10-17T19:20:10+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Gril, čekají čtyři stoly.",
+    "ts": "2026-10-17T19:20:40+02:00"
    },
    {
     "kind": "wait_claim",
@@ -1151,20 +1149,12 @@
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl sedmnáct, gril, čeká na kuchaře.",
-    "table": "17",
-    "ts": "2026-10-17T19:20:40+02:00"
-   },
-   {
-    "kind": "wait_claim",
-    "text": "Stůl dvacet, gril, čeká na kuchaře.",
-    "table": "20",
+    "text": "Gril, čeká pět stolů.",
     "ts": "2026-10-17T19:21:10+02:00"
    },
    {
     "kind": "wait_claim",
-    "text": "Stůl bar dva, gril, čeká na kuchaře.",
-    "table": "bar 2",
+    "text": "Gril, čeká šest stolů.",
     "ts": "2026-10-17T19:21:40+02:00"
    },
    {
@@ -1193,6 +1183,12 @@
    },
    {
     "kind": "pass_aging",
+    "text": "Stůl čtrnáct hotovo, na předávce šest minut.",
+    "table": "14",
+    "ts": "2026-10-17T19:28:10+02:00"
+   },
+   {
+    "kind": "pass_aging",
     "text": "Stůl tři hotovo, na předávce tři minuty.",
     "table": "3",
     "ts": "2026-10-17T19:28:10+02:00"
@@ -1208,12 +1204,1070 @@
     "text": "Stůl jedenáct hotovo, na předávce tři minuty.",
     "table": "11",
     "ts": "2026-10-17T19:28:10+02:00"
+   }
+  ]
+ },
+ {
+  "id": "full",
+  "title": "Plný podnik (15 stolů)",
+  "snapshot": {
+   "now": "2026-10-17T19:56:30+02:00",
+   "quiet": false,
+   "stations": [
+    {
+     "id": "gril",
+     "name": "Gril"
+    },
+    {
+     "id": "teple",
+     "name": "Teplá"
+    },
+    {
+     "id": "studena",
+     "name": "Studená"
+    },
+    {
+     "id": "dezert",
+     "name": "Dezerty"
+    }
+   ],
+   "items": [
+    {
+     "id": "it_4ca0413fe1f9",
+     "order_id": "or_d011fc7802b2",
+     "table": "1",
+     "sku": "svickova",
+     "name": "Svíčková",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "teple",
+     "course": 2,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:40:00+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 990,
+     "eta_min": 6,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_87988ad77606",
+     "order_id": "or_4dfb445a97b6",
+     "table": "2",
+     "sku": "tatarak",
+     "name": "Tatarák",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "studena",
+     "course": 1,
+     "status": "READY",
+     "claimed_by": "studena",
+     "created_at": "2026-10-17T19:40:40+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:53:00+02:00",
+     "wait_s": 210,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_137a9de4314c",
+     "order_id": "or_4dfb445a97b6",
+     "table": "2",
+     "sku": "steak",
+     "name": "Hovězí steak",
+     "qty": 1,
+     "mods": [
+      "medium"
+     ],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:40:40+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 950,
+     "eta_min": 18,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_8e445825826d",
+     "order_id": "or_a4b6cd7c2790",
+     "table": "3",
+     "sku": "burger",
+     "name": "Burger",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "CLAIMED",
+     "claimed_by": "gril",
+     "created_at": "2026-10-17T19:41:20+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": null,
+     "wait_s": 390,
+     "eta_min": 5,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_f3a5acad3a76",
+     "order_id": "or_a4b6cd7c2790",
+     "table": "3",
+     "sku": "hranolky",
+     "name": "Hranolky",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "READY",
+     "claimed_by": "gril",
+     "created_at": "2026-10-17T19:41:20+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:56:00+02:00",
+     "wait_s": 30,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_964c642faab0",
+     "order_id": "or_fa3e36a7d4da",
+     "table": "4",
+     "sku": "salat",
+     "name": "Caesar salát",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "studena",
+     "course": 1,
+     "status": "READY",
+     "claimed_by": "studena",
+     "created_at": "2026-10-17T19:42:00+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:52:00+02:00",
+     "wait_s": 270,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_17804a05de4d",
+     "order_id": "or_883d54d5aea5",
+     "table": "5",
+     "sku": "rizek",
+     "name": "Řízek",
+     "qty": 3,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "CLAIMED",
+     "claimed_by": "gril",
+     "created_at": "2026-10-17T19:42:40+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": null,
+     "wait_s": 390,
+     "eta_min": 3,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_2a3d4eac71b5",
+     "order_id": "or_39531d651f00",
+     "table": "6",
+     "sku": "polevka-dne",
+     "name": "Polévka dne",
+     "qty": 4,
+     "mods": [],
+     "note": "",
+     "station": "teple",
+     "course": 1,
+     "status": "READY",
+     "claimed_by": "teple",
+     "created_at": "2026-10-17T19:43:20+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:52:00+02:00",
+     "wait_s": 270,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_56dae9bcaca5",
+     "order_id": "or_39531d651f00",
+     "table": "6",
+     "sku": "rizek",
+     "name": "Řízek",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:43:20+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 790,
+     "eta_min": 13,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_da00fe5303d3",
+     "order_id": "or_39531d651f00",
+     "table": "6",
+     "sku": "svickova",
+     "name": "Svíčková",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "teple",
+     "course": 2,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:43:20+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 790,
+     "eta_min": 6,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_184aba7a0a77",
+     "order_id": "or_6c99bdce80b4",
+     "table": "7",
+     "sku": "svickova",
+     "name": "Svíčková",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "teple",
+     "course": 2,
+     "status": "READY",
+     "claimed_by": "teple",
+     "created_at": "2026-10-17T19:44:00+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:56:00+02:00",
+     "wait_s": 30,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_31b6291ad50b",
+     "order_id": "or_6c99bdce80b4",
+     "table": "7",
+     "sku": "tiramisu",
+     "name": "Tiramisu",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "dezert",
+     "course": 3,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:44:00+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 750,
+     "eta_min": 2,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_1ca11c5d16a5",
+     "order_id": "or_36977c2f227f",
+     "table": "8",
+     "sku": "steak",
+     "name": "Hovězí steak",
+     "qty": 2,
+     "mods": [
+      "rare"
+     ],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "CLAIMED",
+     "claimed_by": "gril",
+     "created_at": "2026-10-17T19:44:40+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": null,
+     "wait_s": 390,
+     "eta_min": 8,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_e13b5e4758ea",
+     "order_id": "or_ae83dbb6e734",
+     "table": "9",
+     "sku": "tatarak",
+     "name": "Tatarák",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "studena",
+     "course": 1,
+     "status": "READY",
+     "claimed_by": "studena",
+     "created_at": "2026-10-17T19:45:20+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:52:00+02:00",
+     "wait_s": 270,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_4d133b9bc765",
+     "order_id": "or_0ff4b570e04c",
+     "table": "10",
+     "sku": "burger",
+     "name": "Burger",
+     "qty": 1,
+     "mods": [
+      "bez cibule"
+     ],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "NEW",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:46:00+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 630,
+     "eta_min": 15,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_d8323204d595",
+     "order_id": "or_0ff4b570e04c",
+     "table": "10",
+     "sku": "hranolky",
+     "name": "Hranolky",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "NEW",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:46:00+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 630,
+     "eta_min": 12,
+     "start_in_min": 3,
+     "alert": "warn"
+    },
+    {
+     "id": "it_bbf9be85a061",
+     "order_id": "or_e3208db61fd3",
+     "table": "11",
+     "sku": "polevka-dne",
+     "name": "Polévka dne",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "teple",
+     "course": 1,
+     "status": "READY",
+     "claimed_by": "teple",
+     "created_at": "2026-10-17T19:46:40+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:52:00+02:00",
+     "wait_s": 270,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_8814994fe88e",
+     "order_id": "or_e3208db61fd3",
+     "table": "11",
+     "sku": "palacinky",
+     "name": "Palačinky",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "dezert",
+     "course": 3,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:46:40+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 590,
+     "eta_min": 7,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_5e6dc3a34e7b",
+     "order_id": "or_9ebcb82aee0a",
+     "table": "12",
+     "sku": "rizek",
+     "name": "Řízek",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "HOLD",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:47:20+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 550,
+     "eta_min": 17,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_a067734181e6",
+     "order_id": "or_9ebcb82aee0a",
+     "table": "12",
+     "sku": "salat",
+     "name": "Caesar salát",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "studena",
+     "course": 1,
+     "status": "READY",
+     "claimed_by": "studena",
+     "created_at": "2026-10-17T19:47:20+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": "2026-10-17T19:53:00+02:00",
+     "wait_s": 210,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_3e56f93d397d",
+     "order_id": "or_bcacda4817f7",
+     "table": "14",
+     "sku": "svickova",
+     "name": "Svíčková",
+     "qty": 4,
+     "mods": [],
+     "note": "",
+     "station": "teple",
+     "course": 2,
+     "status": "CLAIMED",
+     "claimed_by": "teple",
+     "created_at": "2026-10-17T19:48:00+02:00",
+     "claimed_at": "2026-10-17T19:50:00+02:00",
+     "ready_at": null,
+     "wait_s": 390,
+     "eta_min": 0,
+     "start_in_min": 0,
+     "alert": "none"
+    },
+    {
+     "id": "it_07018f5fc93e",
+     "order_id": "or_783db10816f7",
+     "table": "15",
+     "sku": "steak",
+     "name": "Hovězí steak",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "NEW",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:48:40+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 470,
+     "eta_min": 22,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_be62b1e1240a",
+     "order_id": "or_783db10816f7",
+     "table": "15",
+     "sku": "burger",
+     "name": "Burger",
+     "qty": 1,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "NEW",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:48:40+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 470,
+     "eta_min": 23,
+     "start_in_min": 0,
+     "alert": "warn"
+    },
+    {
+     "id": "it_274e4617814b",
+     "order_id": "or_bd5dd9e0787b",
+     "table": "bar 1",
+     "sku": "hranolky",
+     "name": "Hranolky",
+     "qty": 2,
+     "mods": [],
+     "note": "",
+     "station": "gril",
+     "course": 2,
+     "status": "NEW",
+     "claimed_by": "",
+     "created_at": "2026-10-17T19:49:20+02:00",
+     "claimed_at": null,
+     "ready_at": null,
+     "wait_s": 430,
+     "eta_min": 19,
+     "start_in_min": 0,
+     "alert": "warn"
+    }
+   ],
+   "tables": [
+    {
+     "table": "4",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 1,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 270,
+     "alert": "warn",
+     "items": [
+      {
+       "name": "Caesar salát",
+       "qty": 2,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "6",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 1,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 270,
+     "alert": "warn",
+     "items": [
+      {
+       "name": "Polévka dne",
+       "qty": 4,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "9",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 1,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 270,
+     "alert": "warn",
+     "items": [
+      {
+       "name": "Tatarák",
+       "qty": 2,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "11",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 1,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 270,
+     "alert": "warn",
+     "items": [
+      {
+       "name": "Polévka dne",
+       "qty": 1,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "2",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 1,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 210,
+     "alert": "warn",
+     "items": [
+      {
+       "name": "Tatarák",
+       "qty": 1,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "12",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 1,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 210,
+     "alert": "warn",
+     "items": [
+      {
+       "name": "Caesar salát",
+       "qty": 1,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "7",
+     "status": "ready",
+     "eta_min": 0,
+     "course": 2,
+     "items_total": 1,
+     "items_ready": 1,
+     "ready_wait_s": 30,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Svíčková",
+       "qty": 1,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "3",
+     "status": "partial",
+     "eta_min": 5,
+     "course": 2,
+     "items_total": 2,
+     "items_ready": 1,
+     "ready_wait_s": 30,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Burger",
+       "qty": 2,
+       "status": "CLAIMED"
+      },
+      {
+       "name": "Hranolky",
+       "qty": 2,
+       "status": "READY"
+      }
+     ]
+    },
+    {
+     "table": "14",
+     "status": "cooking",
+     "eta_min": 0,
+     "course": 2,
+     "items_total": 1,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Svíčková",
+       "qty": 4,
+       "status": "CLAIMED"
+      }
+     ]
+    },
+    {
+     "table": "5",
+     "status": "cooking",
+     "eta_min": 3,
+     "course": 2,
+     "items_total": 1,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Řízek",
+       "qty": 3,
+       "status": "CLAIMED"
+      }
+     ]
+    },
+    {
+     "table": "8",
+     "status": "cooking",
+     "eta_min": 8,
+     "course": 2,
+     "items_total": 1,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Hovězí steak",
+       "qty": 2,
+       "status": "CLAIMED"
+      }
+     ]
+    },
+    {
+     "table": "10",
+     "status": "waiting",
+     "eta_min": 15,
+     "course": 2,
+     "items_total": 2,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Burger",
+       "qty": 1,
+       "status": "NEW"
+      },
+      {
+       "name": "Hranolky",
+       "qty": 1,
+       "status": "NEW"
+      }
+     ]
+    },
+    {
+     "table": "bar 1",
+     "status": "waiting",
+     "eta_min": 19,
+     "course": 2,
+     "items_total": 1,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Hranolky",
+       "qty": 2,
+       "status": "NEW"
+      }
+     ]
+    },
+    {
+     "table": "15",
+     "status": "waiting",
+     "eta_min": 23,
+     "course": 2,
+     "items_total": 2,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Hovězí steak",
+       "qty": 1,
+       "status": "NEW"
+      },
+      {
+       "name": "Burger",
+       "qty": 1,
+       "status": "NEW"
+      }
+     ]
+    },
+    {
+     "table": "1",
+     "status": "hold",
+     "eta_min": 0,
+     "course": 0,
+     "items_total": 1,
+     "items_ready": 0,
+     "ready_wait_s": 0,
+     "alert": "none",
+     "items": [
+      {
+       "name": "Svíčková",
+       "qty": 2,
+       "status": "HOLD"
+      }
+     ]
+    }
+   ]
+  },
+  "voice": [
+   {
+    "kind": "new_order",
+    "text": "Stůl jedna: dvě polévky.",
+    "table": "1",
+    "ts": "2026-10-17T19:40:00+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl dva: jeden tatarák.",
+    "table": "2",
+    "ts": "2026-10-17T19:40:40+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl tři: dva burgery, dvě porce hranolek.",
+    "table": "3",
+    "ts": "2026-10-17T19:41:20+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Stůl jedna, teplá, čeká na kuchaře.",
+    "table": "1",
+    "ts": "2026-10-17T19:42:00+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl čtyři: dva caesar saláty.",
+    "table": "4",
+    "ts": "2026-10-17T19:42:00+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Stůl dva, studená, čeká na kuchaře.",
+    "table": "2",
+    "ts": "2026-10-17T19:42:40+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl pět: tři řízky.",
+    "table": "5",
+    "ts": "2026-10-17T19:42:40+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Stůl tři, gril, čeká na kuchaře.",
+    "table": "3",
+    "ts": "2026-10-17T19:43:20+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl šest: čtyři polévky.",
+    "table": "6",
+    "ts": "2026-10-17T19:43:20+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Studená, čekají dva stoly.",
+    "ts": "2026-10-17T19:44:00+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl sedm: jedna svíčková.",
+    "table": "7",
+    "ts": "2026-10-17T19:44:00+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Gril, čekají dva stoly.",
+    "ts": "2026-10-17T19:44:40+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl osm: dva steaky, s úpravou.",
+    "table": "8",
+    "ts": "2026-10-17T19:44:40+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Teplá, čekají dva stoly.",
+    "ts": "2026-10-17T19:45:20+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl devět: dva tataráky.",
+    "table": "9",
+    "ts": "2026-10-17T19:45:20+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Teplá, čekají tři stoly.",
+    "ts": "2026-10-17T19:46:00+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl deset: jeden burger, jedna porce hranolek, s úpravou.",
+    "table": "10",
+    "ts": "2026-10-17T19:46:00+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Gril, čekají tři stoly.",
+    "ts": "2026-10-17T19:46:40+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl jedenáct: jedna polévka.",
+    "table": "11",
+    "ts": "2026-10-17T19:46:40+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Studená, čekají tři stoly.",
+    "ts": "2026-10-17T19:47:20+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl dvanáct: jeden caesar salát.",
+    "table": "12",
+    "ts": "2026-10-17T19:47:20+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Gril, čekají čtyři stoly.",
+    "ts": "2026-10-17T19:48:00+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl čtrnáct: čtyři svíčkové.",
+    "table": "14",
+    "ts": "2026-10-17T19:48:00+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Teplá, čekají čtyři stoly.",
+    "ts": "2026-10-17T19:48:40+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl patnáct: jeden steak, jeden burger.",
+    "table": "15",
+    "ts": "2026-10-17T19:48:40+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Studená, čekají čtyři stoly.",
+    "ts": "2026-10-17T19:49:20+02:00"
+   },
+   {
+    "kind": "new_order",
+    "text": "Stůl bar jedna: dvě porce hranolek.",
+    "table": "bar 1",
+    "ts": "2026-10-17T19:49:20+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Teplá, čeká pět stolů.",
+    "ts": "2026-10-17T19:50:00+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Gril, čekají dva stoly.",
+    "ts": "2026-10-17T19:50:40+02:00"
+   },
+   {
+    "kind": "wait_claim",
+    "text": "Gril, čekají tři stoly.",
+    "ts": "2026-10-17T19:51:20+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl jedna, kompletní.",
+    "table": "1",
+    "ts": "2026-10-17T19:52:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl šest, kompletní.",
+    "table": "6",
+    "ts": "2026-10-17T19:52:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl jedenáct, kompletní.",
+    "table": "11",
+    "ts": "2026-10-17T19:52:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl čtyři, kompletní.",
+    "table": "4",
+    "ts": "2026-10-17T19:52:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl devět, kompletní.",
+    "table": "9",
+    "ts": "2026-10-17T19:52:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl dva, kompletní.",
+    "table": "2",
+    "ts": "2026-10-17T19:53:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl dvanáct, kompletní.",
+    "table": "12",
+    "ts": "2026-10-17T19:53:00+02:00"
    },
    {
     "kind": "pass_aging",
-    "text": "Stůl čtrnáct hotovo, na předávce šest minut.",
-    "table": "14",
-    "ts": "2026-10-17T19:28:10+02:00"
+    "text": "Stůl čtyři hotovo, na předávce tři minuty.",
+    "table": "4",
+    "ts": "2026-10-17T19:55:00+02:00"
+   },
+   {
+    "kind": "pass_aging",
+    "text": "Stůl šest hotovo, na předávce tři minuty.",
+    "table": "6",
+    "ts": "2026-10-17T19:55:00+02:00"
+   },
+   {
+    "kind": "pass_aging",
+    "text": "Stůl devět hotovo, na předávce tři minuty.",
+    "table": "9",
+    "ts": "2026-10-17T19:55:00+02:00"
+   },
+   {
+    "kind": "pass_aging",
+    "text": "Stůl jedenáct hotovo, na předávce tři minuty.",
+    "table": "11",
+    "ts": "2026-10-17T19:55:00+02:00"
+   },
+   {
+    "kind": "pass_aging",
+    "text": "Stůl dvanáct hotovo, na předávce tři minuty.",
+    "table": "12",
+    "ts": "2026-10-17T19:56:00+02:00"
+   },
+   {
+    "kind": "pass_aging",
+    "text": "Stůl dva hotovo, na předávce tři minuty.",
+    "table": "2",
+    "ts": "2026-10-17T19:56:00+02:00"
+   },
+   {
+    "kind": "complete",
+    "text": "Stůl sedm, kompletní.",
+    "table": "7",
+    "ts": "2026-10-17T19:56:00+02:00"
    }
   ]
  }
