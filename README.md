@@ -103,6 +103,7 @@ Celou restauraci přidá `python3 tools/menubatch.py <data.py>` (formát dat pop
 ```
 cmd/server            predavka-server (jedna binárka, SQLite, vestavěné web displeje)
 cmd/install           predavka-install: instalace na Ubuntu/Debian jedním opakovatelným příkazem
+cmd/relay             predavka-relay: tisk bonů nezávislý na serveru, fronta úloh na disku (docs/relay.md)
 internal/queue        stav objednávek z event logu, přechody, snapshoty, časovače a eskalace, fire chodů
 internal/eta          prep-time (statický → naučený p50/p90 z posledních 50 vaření), ETA položek a stolů
 internal/tts          hlášky v češtině (číslovky, skloňování), fronta hlášek s prioritou, Piper/say → přehrávač/Snapcast
@@ -150,6 +151,10 @@ sudo ./predavka-install-linux-amd64         # na boxu; jde opakovat, existujíc�
 Celý postup od Ubuntu Serveru po kontrolní seznam: [`docs/install-linux.md`](docs/install-linux.md). Instalátor nastaví
 jméno `predavka.local`, účet a službu systemd, hlas Piper, zákaz uspávání a firewall. Na skutečném stroji zatím
 neověřeno. Windows 11: [zpráva ze spiku](docs/spikes/04-windows.md), doporučení je Linux.
+
+Tisk nezávislý na serveru: s [`predavka-relay`](docs/relay.md) se bony tisknou, i když server neběží, a po jeho startu
+se doplní na displeje, každý jednou. Zapíná se ručně (`escpos.relay: true` a vlastní jednotka systemd); bez něj tiskne
+vestavěná proxy jako dosud.
 
 Před prvním spuštěním a po každé úpravě konfigurace: `predavka-server -config config.yaml -check`. Zkontroluje menu
 a stanice (i názvy z bonu, které by vedly na dvě jídla), regexy bonu, dosažitelnost tiskárny a zvukový výstup; s `-speak`

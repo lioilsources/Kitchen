@@ -38,6 +38,8 @@ type Voice interface {
 var (
 	ErrNotFound   = errors.New("not found")
 	ErrTransition = errors.New("invalid transition")
+	// ErrDuplicate: an order with this ingest key is already in the log.
+	ErrDuplicate = errors.New("duplicate order")
 )
 
 // replayWindow: on startup only recent events matter (one service day plus margin).
@@ -60,6 +62,7 @@ type Engine struct {
 	seq    int64
 
 	alerted  map[string]time.Time // klíč eskalace → kdy naposledy hlášeno
+	ingested map[string]struct{}  // ingest keys of the orders in the log (see NewOrder.IngestKey)
 	etaShown map[string]shownETA  // stůl → co ukazuje displej na place (mění se max 1× za eta_refresh)
 	onChange []func()
 }
@@ -79,7 +82,7 @@ func NewWithClock(cfg *config.Config, st EventStore, learner *eta.Learner, voice
 		cfg: cfg, menu: cfg.MenuBySKU(), stations: map[string]model.Station{},
 		store: st, learner: learner, voice: voice, settings: cfg.Settings, now: now,
 		orders: map[string]*model.Order{}, items: map[string]*model.Item{},
-		alerted: map[string]time.Time{}, etaShown: map[string]shownETA{},
+		alerted: map[string]time.Time{}, ingested: map[string]struct{}{}, etaShown: map[string]shownETA{},
 	}
 	for _, s := range cfg.Stations {
 		e.stations[s.ID] = s
@@ -157,6 +160,9 @@ func (e *Engine) apply(ev *model.Event) error {
 			return err
 		}
 		e.orders[o.ID] = &o
+		if o.IngestKey != "" {
+			e.ingested[o.IngestKey] = struct{}{}
+		}
 		for _, it := range o.Items {
 			e.seq++
 			it.Seq = e.seq
@@ -213,7 +219,15 @@ type NewOrder struct {
 	Guests int         `json:"guests"`
 	Note   string      `json:"note"`
 	Items  []OrderLine `json:"items"`
+	// IngestKey makes the order idempotent: a second order with the same key is refused with ErrDuplicate.
+	IngestKey string `json:"-"`
+	// PrintedAt is when the bon was printed, if the order arrives later (a spooled job after a server outage).
+	// The kitchen has had the paper since then, so an old bon is shown on the displays but not announced.
+	PrintedAt time.Time `json:"-"`
 }
+
+// staleOrder: a bon printed this long ago is not news for the voice any more.
+const staleOrder = 2 * time.Minute
 
 func (e *Engine) AddOrder(in NewOrder) (*model.Order, error) {
 	in.Table = strings.TrimSpace(in.Table)
@@ -224,8 +238,15 @@ func (e *Engine) AddOrder(in NewOrder) (*model.Order, error) {
 		return nil, errors.New("order has no items")
 	}
 	e.mu.Lock()
+	if in.IngestKey != "" {
+		if _, seen := e.ingested[in.IngestKey]; seen {
+			e.mu.Unlock()
+			return nil, ErrDuplicate
+		}
+	}
 	now := e.now()
-	o := &model.Order{ID: model.NewID("or"), Source: in.Source, Table: in.Table, Guests: in.Guests, Note: in.Note, CreatedAt: now}
+	o := &model.Order{ID: model.NewID("or"), Source: in.Source, Table: in.Table, Guests: in.Guests, Note: in.Note, CreatedAt: now,
+		IngestKey: in.IngestKey}
 	minCourse := 0
 	for _, l := range in.Items {
 		m := e.resolve(l.SKU, l.Name)
@@ -261,7 +282,9 @@ func (e *Engine) AddOrder(in NewOrder) (*model.Order, error) {
 		e.mu.Unlock()
 		return nil, err
 	}
-	e.announceItems(o.Table, o.Items, model.StatusNew, tts.KindNewOrder)
+	if in.PrintedAt.IsZero() || now.Sub(in.PrintedAt) < staleOrder {
+		e.announceItems(o.Table, o.Items, model.StatusNew, tts.KindNewOrder)
+	}
 	e.mu.Unlock()
 	e.changed()
 	return o, nil

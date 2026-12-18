@@ -3,6 +3,7 @@ package escpos
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net"
@@ -14,12 +15,15 @@ import (
 const maxJob = 1 << 20
 
 // Proxy listens like a network printer (RAW 9100), forwards everything to the real printer
-// and hands every parsed bon to OnTicket.
+// and hands every parsed bon to OnTicket. With predavka-relay in front, Run is not used: the relay
+// owns the printer port and delivers the jobs through Process.
 type Proxy struct {
-	Listen   string
-	Forward  string // "" = jen odposlech (tiskárna není připojena — např. test s `nc`)
-	Parser   *Parser
-	OnTicket func(Ticket)
+	Listen  string
+	Forward string // "" = jen odposlech (tiskárna není připojena — např. test s `nc`)
+	Parser  *Parser
+	// OnTicket turns a bon into an order. ErrSeen means the bon was taken before (redelivered job);
+	// any other error means the order was not stored and the job should come again.
+	OnTicket func(Ticket) error
 	// OnJob gets the raw bytes of every print job before it is parsed (tools/escpos-capture).
 	OnJob func(raw []byte)
 
@@ -129,12 +133,31 @@ func (p *Proxy) handle(ctx context.Context, pos net.Conn) {
 	if p.OnJob != nil && len(job) > 0 {
 		p.OnJob(job)
 	}
-	p.process(job)
+	if _, err := p.Process("", time.Time{}, job); err != nil {
+		slog.Error("escpos: order not stored", "err", err)
+	}
 	wg.Wait()
 }
 
-func (p *Proxy) process(job []byte) {
-	for _, bon := range Split(job) {
+// ErrSeen is what OnTicket returns for a bon it has already turned into an order.
+var ErrSeen = errors.New("bon already taken")
+
+// Result says what one print job contained (reply of POST /api/ingest/escpos).
+type Result struct {
+	Bons       int `json:"bons"`       // kitchen bons found in the job
+	Orders     int `json:"orders"`     // of those, new orders
+	Duplicates int `json:"duplicates"` // of those, taken before (the job was delivered again)
+	Raster     int `json:"raster"`     // bons printed as a picture
+	Skipped    int `json:"skipped"`    // other print-outs (not a kitchen bon)
+}
+
+// Process parses one print job and hands its bons to OnTicket. id names the job when it comes from the relay's
+// spool ("" = read off the wire); printedAt is when the relay captured it. An error means some order was not
+// stored: the caller should deliver the same job again, bons already taken are then reported as duplicates.
+func (p *Proxy) Process(id string, printedAt time.Time, job []byte) (Result, error) {
+	var res Result
+	var failed error
+	for i, bon := range Split(job) {
 		t, ok := p.Parser.Parse(bon)
 		if !ok {
 			if t.ImageOnly() {
@@ -147,17 +170,34 @@ func (p *Proxy) process(job []byte) {
 				p.mu.Unlock()
 				slog.Warn("escpos: bon printed as an image (raster), cannot be read — switch the POS to text printing or use the tablet",
 					"bytes", len(bon), "raster_bons", n)
+				res.Raster++
 				continue
 			}
 			slog.Info("escpos: not a kitchen bon (skipped)", "text", t.Raw)
+			res.Skipped++
 			continue
 		}
-		p.mu.Lock()
-		p.stats.Bons++
-		p.mu.Unlock()
-		slog.Info("escpos: bon", "table", t.Table, "lines", len(t.Lines))
+		res.Bons++
+		if id != "" {
+			t.Key, t.PrintedAt = fmt.Sprintf("%s#%d", id, i), printedAt
+		}
+		var err error
 		if p.OnTicket != nil {
-			p.OnTicket(t)
+			err = p.OnTicket(t)
+		}
+		switch {
+		case errors.Is(err, ErrSeen):
+			res.Duplicates++
+			slog.Info("escpos: bon already taken (job delivered again)", "table", t.Table, "key", t.Key)
+		case err != nil:
+			failed = errors.Join(failed, fmt.Errorf("table %s: %w", t.Table, err))
+		default:
+			res.Orders++
+			p.mu.Lock()
+			p.stats.Bons++
+			p.mu.Unlock()
+			slog.Info("escpos: bon", "table", t.Table, "lines", len(t.Lines))
 		}
 	}
+	return res, failed
 }

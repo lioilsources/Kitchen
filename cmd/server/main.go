@@ -18,9 +18,11 @@ import (
 	"github.com/lioilsources/Kitchen/internal/config"
 	"github.com/lioilsources/Kitchen/internal/eta"
 	"github.com/lioilsources/Kitchen/internal/hub"
+	"github.com/lioilsources/Kitchen/internal/ingest"
 	"github.com/lioilsources/Kitchen/internal/ingest/escpos"
 	"github.com/lioilsources/Kitchen/internal/notify"
 	"github.com/lioilsources/Kitchen/internal/queue"
+	"github.com/lioilsources/Kitchen/internal/relay"
 	"github.com/lioilsources/Kitchen/internal/store"
 	"github.com/lioilsources/Kitchen/internal/tts"
 	"github.com/lioilsources/Kitchen/web"
@@ -96,32 +98,29 @@ func run(cfgPath string) error {
 	go h.Run(ctx)
 
 	var bonStats func() any
+	var ingestJob func(id string, at time.Time, raw []byte) (any, error)
 	if cfg.EscPOS.Enabled {
 		p, err := escpos.NewParser(cfg.EscPOS.Charset, cfg.EscPOS.TableRe, cfg.EscPOS.ItemRe, cfg.EscPOS.ModRe, cfg.EscPOS.CourseRe)
 		if err != nil {
 			return err
 		}
-		proxy := &escpos.Proxy{Listen: cfg.EscPOS.Listen, Forward: cfg.EscPOS.Forward, Parser: p,
-			OnTicket: func(t escpos.Ticket) {
-				in := queue.NewOrder{Table: t.Table, Source: "escpos"}
-				for _, l := range t.Lines {
-					in.Items = append(in.Items, queue.OrderLine{Name: l.Name, Qty: l.Qty, Mods: l.Mods, Course: l.Course})
-				}
-				if _, err := eng.AddOrder(in); err != nil {
-					slog.Error("escpos order", "err", err)
-				}
-			}}
+		proxy := &escpos.Proxy{Listen: cfg.EscPOS.Listen, Forward: cfg.EscPOS.Forward, Parser: p, OnTicket: ingest.EscPOS(eng)}
 		bonStats = func() any { return proxy.Stats() }
-		go func() {
-			if err := proxy.Run(ctx); err != nil {
-				slog.Error("escpos proxy", "err", err)
-				stop()
-			}
-		}()
+		ingestJob = ingest.Jobs(proxy, cfg.EscPOS.MaxJobAge.D())
+		if cfg.EscPOS.Relay {
+			slog.Info("escpos: bons come from predavka-relay", "endpoint", relay.IngestPath)
+		} else {
+			go func() {
+				if err := proxy.Run(ctx); err != nil {
+					slog.Error("escpos proxy", "err", err)
+					stop()
+				}
+			}()
+		}
 	}
 
 	apiSrv := &api.Server{Engine: eng, WS: h, Web: web.FS, Latency: ann.LastLatency, Clients: h.Clients, EscPOS: bonStats,
-		Voice: func() any { return ann.Voice() }}
+		Voice: func() any { return ann.Voice() }, Ingest: ingestJob}
 	if cfg.AppDir != "" {
 		apiSrv.App = os.DirFS(cfg.AppDir)
 	}
