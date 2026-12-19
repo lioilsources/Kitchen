@@ -69,6 +69,7 @@ function render(s) {
 
 async function bump(i) {
   const it = tickets[i];
+  if (it && it.status === "READY") return;
   try {
     if (it) await P.post(`/api/items/${it.id}/bump`, { by });
     else if (station) await P.post(`/api/stations/${station}/bump`, { by });
@@ -78,7 +79,8 @@ async function bump(i) {
 
 document.getElementById("tickets").addEventListener("click", (ev) => {
   const el = ev.target.closest(".ticket");
-  if (el) bump(+el.dataset.i);
+  // A ready ticket is not tappable: one more tap used to mark the dish as picked up. That belongs to the pass.
+  if (el && !el.classList.contains("READY")) bump(+el.dataset.i);
 });
 document.getElementById("repeat").onclick = () => P.post("/api/repeat");
 
