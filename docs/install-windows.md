@@ -116,8 +116,18 @@ Zpátky na službu: stejný příkaz s `-start service`.
 | Odklad aktualizací | ručně, nejvýš 5 týdnů | zásadami |
 | Vzdálená správa | jen cizí nástroj | Vzdálená plocha |
 
-Instalátor edici pozná sám. Restart mimo aktivní hodiny (3:00–9:00) zůstává možný na obou edicích; server po něm
-naběhne sám.
+Instalátor edici pozná sám. Restart mimo aktivní hodiny (3:00–9:00) zůstává možný na obou edicích.
+
+**Pilotní počítač má Windows Home.** Restartům kvůli aktualizacím se tam nedá zabránit úplně, jen je odsunout a
+přežít:
+
+1. **Aktivní hodiny 9:00–3:00** nastaví instalátor; v té době Windows sám nerestartuje.
+2. **Odložení před důležitým týdnem:** Nastavení → Windows Update → „Pozastavit aktualizace“ (po týdnech, nejvýš 5).
+   Dělá se ručně; po uplynutí se aktualizace nainstalují najednou, proto je lepší pustit je ve volný den.
+3. **Po restartu naběhne služba sama**, bez přihlášení (při `-start task` po automatickém přihlášení).
+4. **Stav se obnoví:** rozpracované objednávky jsou v databázi `C:\Predavka\predavka.db` a po startu jsou zpátky na
+   displejích. Bon, který pokladna pošle, když je počítač vypnutý, se neztratí jen tehdy, když ho pokladna tiskne
+   i jinam; viz `docs/pilot-fallback.md`.
 
 ## 7. Aktualizace a nastavení
 
