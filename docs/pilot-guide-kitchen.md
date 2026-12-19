@@ -9,8 +9,8 @@
 | Bereš si jídlo | **ťukni na lístek** | rámeček zmodrá („převzato“), obsluha vidí, že se vaří |
 | Jídlo je na předávce | **ťukni na lístek znovu** | lístek se zmenší a vybledne („hotovo“), obsluha ho vidí zeleně |
 
-**Na hotový lístek už neťukej.** Třetí ťuknutí ho označí jako vyzvednutý a obsluze zmizí z displeje. Ťuknutí se nedá
-vrátit; když se spleteš, řekni to na předávce.
+Na hotový lístek už displej nereaguje; vyzvednutí odklikává obsluha na předávce. Ťuknutí se nedá vrátit; když se
+spleteš, řekni to na předávce.
 
 S tlačítky pod displejem: čísla **1–9** vyberou lístek, **Enter** ho potvrdí. **Enter** bez výběru nejdřív dokončí to,
 co se vaří, a teprve když se nevaří nic, vezme nejstarší nový lístek. **R** zopakuje poslední hlášku.

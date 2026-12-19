@@ -58,11 +58,12 @@ func New(c config.TTS) (Speaker, error) {
 	var out output
 	switch c.Output {
 	case "play":
-		cmd := c.PlayCmd
-		if len(cmd) == 0 {
-			cmd = []string{"aplay", "-q"}
+		// No play_cmd: aplay on Linux, the built-in player on Windows.
+		if len(c.PlayCmd) == 0 {
+			out = defaultPlayer()
+		} else {
+			out = player{cmd: c.PlayCmd}
 		}
-		out = player{cmd: cmd}
 	case "snapfifo":
 		if c.SnapFIFO == "" {
 			return nil, errors.New("tts: snap_fifo is required for output snapfifo")
@@ -165,6 +166,9 @@ func (p *piperd) start() error {
 		return err
 	}
 	cmd.Stderr = os.Stderr
+	// Sentences go to the helper as UTF-8. Python on Windows would read a pipe in the ANSI code
+	// page and garble Czech letters; on Linux these variables change nothing.
+	cmd.Env = append(os.Environ(), "PYTHONUTF8=1", "PYTHONIOENCODING=utf-8")
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("piperd: %w", err)
 	}

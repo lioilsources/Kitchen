@@ -337,11 +337,12 @@ func voice(r *report, cfg *config.Config, opt Options) {
 	case "", "none":
 		r.add(Warn, "hlas", "tts.output: none — hlášky nebudou slyšet")
 	case "play":
-		cmd := t.PlayCmd
-		if len(cmd) == 0 {
-			cmd = []string{"aplay"}
+		switch {
+		case len(t.PlayCmd) > 0:
+			prog("play_cmd", t.PlayCmd[0])
+		case !tts.NativePlayback(): // Windows plays through winmm, no program needed
+			prog("play_cmd", "aplay")
 		}
-		prog("play_cmd", cmd[0])
 	case "snapfifo":
 		if t.SnapFIFO == "" {
 			fail("tts.snap_fifo chybí")

@@ -113,7 +113,7 @@ seřazené podle pořadí ve frontě (nejstarší první).
 | POST | `/api/quiet` | `{"on":true}` | tichý režim |
 | GET | `/api/menu` | – | menu z konfigurace |
 | GET/PUT | `/api/settings` | Settings | prahy (minuty/sekundy) |
-| GET | `/api/stats` | – | prep-time statistiky, `voice_latency_ms`, `voice` (`spoken`, `latency_ms`, `queue_ms`, `synth_ms` poslední hlášky: celkem, čekání ve frontě, syntéza), `displays` a `escpos` (`bons`, `raster_bons`, `last_raster_at`; jen když je čtení bonů zapnuté) |
+| GET | `/api/stats` | – | prep-time statistiky, `voice_latency_ms`, `voice` (`spoken`, `latency_ms`, `queue_ms`, `synth_ms` poslední hlášky: celkem, čekání ve frontě, syntéza), `unknown_items` (`count`, `names`, `last_at`: řádky objednávek, které od startu serveru nenašly jídlo v menu a šly na první stanici), `displays` a `escpos` (`bons`, `raster_bons`, `last_raster_at`; jen když je čtení bonů zapnuté) |
 
 Chyby: HTTP 4xx s `{"error":"..."}`.
 

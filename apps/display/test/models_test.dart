@@ -7,6 +7,7 @@ import 'package:predavka_display/models.dart';
 import 'package:predavka_display/screens/floor.dart';
 import 'package:predavka_display/screens/pass.dart';
 import 'package:predavka_display/widgets/format.dart';
+import 'package:predavka_display/widgets/ticket_card.dart';
 
 const sampleSnapshot = '''
 {
@@ -218,6 +219,29 @@ void main() {
       expect(g[0].items, hasLength(2));
       expect(g[1].hasHold, isTrue);
     });
+  });
+
+  testWidgets('hotový lístek v kuchyni nejde odkliknout', (tester) async {
+    final ready = ItemView.fromJson({
+      'id': 'it_1',
+      'table': '7',
+      'name': 'Svíčková',
+      'qty': 1,
+      'status': 'READY',
+      'wait_s': 30,
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('cs'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: Center(child: ReadyChip(item: ready))),
+      ),
+    );
+    expect(find.text('7'), findsOneWidget);
+    // No tap target inside: picking up is done on the pass display, never by a tap in the kitchen.
+    expect(find.descendant(of: find.byType(ReadyChip), matching: find.byType(InkWell)), findsNothing);
+    expect(find.descendant(of: find.byType(ReadyChip), matching: find.byType(GestureDetector)), findsNothing);
   });
 
   testWidgets('FloorRow zobrazí stůl, ETA a stav', (tester) async {

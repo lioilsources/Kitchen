@@ -200,20 +200,19 @@ class TicketCard extends StatelessWidget {
 
 /// Malý šedý lístek pro READY položky (konec fronty).
 class ReadyChip extends StatelessWidget {
-  const ReadyChip({super.key, required this.item, required this.onTap});
+  const ReadyChip({super.key, required this.item});
 
   final ItemView item;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final alert = Palette.alertColor(item.alert);
+    // Not tappable on purpose: a third tap in the kitchen used to mark the dish as picked up.
+    // Picking up belongs to the pass display.
     return Material(
       color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
+      child: IgnorePointer(
         child: Breathing(
           color: alert,
           baseColor: Palette.surface.withValues(alpha: 0.6),

@@ -58,7 +58,7 @@ main { padding: 16px 20px 80px; }
 .ticket.warn { border-color: var(--warn); }
 .ticket.late { border-color: var(--late); }
 .ticket.HOLD { opacity: .45; }
-.ticket.READY { opacity: .5; min-height: 0; }
+.ticket.READY { opacity: .5; min-height: 0; cursor: default; }
 .ticket.READY .table { font-size: 28px; }
 .ticket.READY .name { font-size: 18px; }
 .ticket.selected { outline: 3px solid var(--text); outline-offset: 2px; }
