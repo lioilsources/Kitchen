@@ -228,7 +228,7 @@ class _KitchenScreenState extends State<KitchenScreen> {
                           spacing: 10,
                           runSpacing: 10,
                           children: [
-                            for (final r in ready) ReadyChip(key: ValueKey(r.id), item: r, onTap: () => _bumpItem(r)),
+                            for (final r in ready) ReadyChip(key: ValueKey(r.id), item: r),
                           ],
                         ),
                       ],
