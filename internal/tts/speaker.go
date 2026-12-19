@@ -166,6 +166,9 @@ func (p *piperd) start() error {
 		return err
 	}
 	cmd.Stderr = os.Stderr
+	// Sentences go to the helper as UTF-8. Python on Windows would read a pipe in the ANSI code
+	// page and garble Czech letters; on Linux these variables change nothing.
+	cmd.Env = append(os.Environ(), "PYTHONUTF8=1", "PYTHONIOENCODING=utf-8")
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("piperd: %w", err)
 	}

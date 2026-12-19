@@ -131,6 +131,8 @@ naběhne sám.
 
 - **Zvuk ze služby.** Server přehrává přes Windows (`winmm`). Jestli je slyšet i ze služby bez přihlášeného uživatele,
   ukáže až stroj. Záloha je `-start task`.
+- **Hlas Piper pod Windows.** `piper-tts` pro Windows existuje a server s ním mluví stejně jako na Linuxu (česká
+  písmena posílá v UTF-8), ale rychlost první věty a chování po restartu ukáže až stroj.
 - **Jméno `predavka.local`.** Windows 11 má odpovídat na své jméno přes mDNS sám; když ne, displeje otevírej adresou.
 - **Antivirus.** Může zpomalit první start hlasu nebo zablokovat neznámý program. Výjimka pro `C:\Predavka`.
 - **Texty nástrojů.** Instalátor čte čísla, ne přeložené texty, ale výstup `sc`, `powercfg` a `reg` na českém Windows
