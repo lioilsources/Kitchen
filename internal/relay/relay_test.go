@@ -257,7 +257,7 @@ func send(t *testing.T, addr string, data []byte) {
 // eventually polls until ok() holds; what() describes the state for the failure message.
 func eventually(t *testing.T, what func() string, ok func() bool) {
 	t.Helper()
-	deadline := time.Now().Add(5 * time.Second)
+	deadline := time.Now().Add(15 * time.Second) // generous: CI runners and -race are slow
 	for time.Now().Before(deadline) {
 		if ok() {
 			return
@@ -330,7 +330,9 @@ func TestPrintingSurvivesServerCrash(t *testing.T) {
 		req, _ := http.NewRequest(http.MethodPost, srv.url()+relay.IngestPath, bytes.NewReader(lostData))
 		req.Header.Set(relay.HeaderJobID, lost)
 		req.Header.Set(relay.HeaderJobAt, time.Now().UTC().Format(time.RFC3339Nano))
-		resp, err := http.DefaultClient.Do(req)
+		// A fresh connection every time: a kept-alive one would still point at the server killed above.
+		client := &http.Client{Transport: &http.Transport{DisableKeepAlives: true}, Timeout: 10 * time.Second}
+		resp, err := client.Do(req)
 		if err != nil {
 			t.Fatal(err)
 		}
