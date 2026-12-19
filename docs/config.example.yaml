@@ -103,7 +103,7 @@ tts:
   # output: snapfifo (Snapcast → předávka + zřetězené repro v kuchyni) | play | none
   output: snapfifo
   snap_fifo: /tmp/snapfifo
-  # play_cmd: ["aplay", "-q"]    # pro output: play (Linux); macOS: ["afplay"]
+  # play_cmd: ["aplay", "-q"]    # pro output: play (Linux); macOS: ["afplay"]; Windows: nech vypnuté, hraje systém
   tone_file: ""                  # krátký WAV při claimu (prázdné = bez tónu)
 
 escpos:

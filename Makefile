@@ -1,5 +1,5 @@
 CONFIG ?= config.dev.yaml
-.PHONY: build test run sim bon app-web linux
+.PHONY: build test run sim bon app-web linux windows
 
 build:
 	go build -o bin/predavka-server ./cmd/server
@@ -32,3 +32,9 @@ linux:
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-server-linux-amd64 ./cmd/server
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-install-linux-amd64 ./cmd/install
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-report-linux-amd64 ./tools/report
+
+# Mini PC s Windows 11; postup docs/install-windows.md
+windows:
+	GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-server-windows-amd64.exe ./cmd/server
+	GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-install-windows-amd64.exe ./cmd/install
+	GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-report-windows-amd64.exe ./tools/report

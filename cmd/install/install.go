@@ -27,6 +27,13 @@ type options struct {
 	Voice    string
 	Printer  string
 	DryRun   bool
+
+	// Windows only (see windows.go).
+	Windows     bool
+	Start       string // service | task
+	Edition     string // auto | home | pro
+	ActiveHours string // "9-3"; empty = leave Windows Update alone
+	Restart     bool   // restart the server even when no file changed (after editing the config)
 }
 
 const (
@@ -73,22 +80,38 @@ type installer struct {
 	sys     system
 	out     io.Writer
 	restart bool // something the running server uses has changed
+	reboot  bool // Windows: the machine must be restarted (new name)
 	changed int
 }
 
 func (in *installer) p(elem ...string) string {
+	if in.o.Windows {
+		return wp(append([]string{in.o.Prefix}, elem...)...)
+	}
 	return path.Join(append([]string{in.o.Prefix}, elem...)...)
 }
 
 func (in *installer) run() error {
 	o := in.o
-	switch o.Audio {
-	case "play", "snapcast", "none":
-	default:
-		return fmt.Errorf("-audio %q neznám (play, snapcast, none)", o.Audio)
-	}
-	if !o.DryRun && in.sys.Euid() != 0 {
-		return errors.New("instalace mění systém, spusť ji přes sudo (nebo s -dry-run jen pro náhled)")
+	steps := in.steps
+	if o.Windows {
+		if err := in.winValidate(); err != nil {
+			return err
+		}
+		// "net session" succeeds only in an elevated (administrator) console.
+		if _, err := in.sys.Probe("net", "session"); err != nil && !o.DryRun {
+			return errors.New("instalace mění systém: spusť ji v příkazovém řádku otevřeném „jako správce“ (nebo s -dry-run jen pro náhled)")
+		}
+		steps, in.restart = in.winSteps, o.Restart
+	} else {
+		switch o.Audio {
+		case "play", "snapcast", "none":
+		default:
+			return fmt.Errorf("-audio %q neznám (play, snapcast, none)", o.Audio)
+		}
+		if !o.DryRun && in.sys.Euid() != 0 {
+			return errors.New("instalace mění systém, spusť ji přes sudo (nebo s -dry-run jen pro náhled)")
+		}
 	}
 	if _, err := in.sys.ReadFile(o.Bin); err != nil {
 		return fmt.Errorf("nenašel jsem predavka-server (%s): zkopíruj ho vedle instalátoru nebo zadej -bin", o.Bin)
@@ -96,7 +119,7 @@ func (in *installer) run() error {
 	if o.DryRun {
 		fmt.Fprintln(in.out, "Náhled (-dry-run): nic se nemění.")
 	}
-	for _, s := range in.steps() {
+	for _, s := range steps() {
 		need, why, err := s.need()
 		if err != nil {
 			return fmt.Errorf("%s: %w", s.name, err)
@@ -124,6 +147,10 @@ func (in *installer) run() error {
 	}
 	if err := in.verify(); err != nil {
 		return err
+	}
+	if o.Windows {
+		in.winDone()
+		return nil
 	}
 	host := o.Hostname
 	if host == "" {
@@ -623,6 +650,9 @@ func (in *installer) verify() error {
 			return nil
 		}
 		in.sys.Sleep(500 * time.Millisecond)
+	}
+	if in.o.Windows {
+		return fmt.Errorf("server neodpovídá na %s; podívej se do logu: %s", url, in.p("predavka.log"))
 	}
 	return fmt.Errorf("server neodpovídá na %s; podívej se do logu: journalctl -u predavka -n 50", url)
 }

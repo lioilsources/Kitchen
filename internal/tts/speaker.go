@@ -58,11 +58,12 @@ func New(c config.TTS) (Speaker, error) {
 	var out output
 	switch c.Output {
 	case "play":
-		cmd := c.PlayCmd
-		if len(cmd) == 0 {
-			cmd = []string{"aplay", "-q"}
+		// No play_cmd: aplay on Linux, the built-in player on Windows.
+		if len(c.PlayCmd) == 0 {
+			out = defaultPlayer()
+		} else {
+			out = player{cmd: c.PlayCmd}
 		}
-		out = player{cmd: cmd}
 	case "snapfifo":
 		if c.SnapFIFO == "" {
 			return nil, errors.New("tts: snap_fifo is required for output snapfifo")

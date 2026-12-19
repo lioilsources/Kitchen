@@ -3,6 +3,9 @@
 Datum: 2026-12-18. Jediný mini PC pro pilot má Windows 11. Otázka: provozovat Předávku přímo na Windows, nebo na
 stroj dát Linux? Tohle je jen zpráva; služba pro Windows se nedělá, dokud nepadne rozhodnutí.
 
+> **Rozhodnuto 19. 12. 2026: Windows nativně, jeden reproduktor u počítače.** Služba a instalátor jsou hotové, postup je
+> v [`docs/install-windows.md`](../install-windows.md). Zpráva níž zůstává jako podklad rozhodnutí.
+
 **Co je ověřeno a co ne:** sestavení pro Windows je ověřené příkazem na vývojovém Macu. Všechno ostatní je rozbor
 kódu a dokumentace cizích projektů. **Na stroji s Windows nebylo spuštěno nic**, žádný nebyl k dispozici.
 
