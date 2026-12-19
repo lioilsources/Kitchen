@@ -105,6 +105,7 @@ seřazené podle pořadí ve frontě (nejstarší první).
 | POST | `/api/items/{id}/serve` | – | PICKED→SERVED |
 | POST | `/api/items/{id}/void` | – | →VOID |
 | POST | `/api/items/{id}/hold` | – | NEW→HOLD |
+| POST | `/api/ingest/escpos` | surová tisková úloha; hlavičky `X-Predavka-Job` (id úlohy) a `X-Predavka-Job-At` (čas zachycení, RFC 3339) | příjem od `predavka-relay` ([`relay.md`](relay.md)): bony z úlohy se stanou objednávkami, každý právě jednou. `200` = převzato (`bons`, `orders`, `duplicates`, `raster`, `skipped`, nebo `too_old`), `400`/`413` = neposílat znovu, jinak relay úlohu drží a zkouší to dál |
 | POST | `/api/stations/{id}/bump` | `{"by":"..."}` | bump nejstarší položky stanice (pro bump bar bez výběru) |
 | POST | `/api/tables/{table}/pick` | – | všechny READY položky stolu → PICKED (expo) |
 | POST | `/api/tables/{table}/fire` | – | HOLD položky dalšího chodu → NEW |

@@ -41,6 +41,9 @@ type Order struct {
 	Note      string    `json:"note,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 	Items     []*Item   `json:"items"`
+	// IngestKey names the document the order came from (a spooled print job and the bon in it).
+	// It is stored with the order, so a job delivered twice makes one order even across restarts.
+	IngestKey string `json:"ingest_key,omitempty"`
 }
 
 type Item struct {

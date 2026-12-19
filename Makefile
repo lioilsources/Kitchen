@@ -8,6 +8,7 @@ build:
 	go build -o bin/escpos-capture ./tools/escpos-capture
 	go build -o bin/escpos-parse ./tools/escpos-parse
 	go build -o bin/report ./tools/report
+	go build -o bin/predavka-relay ./cmd/relay
 
 test:
 	go vet ./...
@@ -32,6 +33,7 @@ linux:
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-server-linux-amd64 ./cmd/server
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-install-linux-amd64 ./cmd/install
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-report-linux-amd64 ./tools/report
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-relay-linux-amd64 ./cmd/relay
 
 # Mini PC s Windows 11; postup docs/install-windows.md
 windows:

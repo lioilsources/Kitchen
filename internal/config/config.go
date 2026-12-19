@@ -91,6 +91,12 @@ type EscPOS struct {
 	ItemRe   string `yaml:"item_re"`  // regex se skupinami (?P<qty>) (?P<name>)
 	ModRe    string `yaml:"mod_re"`   // řádek modifikátoru, skupina (?P<mod>)
 	CourseRe string `yaml:"course_re"`
+	// Relay: predavka-relay owns the printer port (Listen, Forward are then its flags, not ours) and delivers
+	// the print jobs to POST /api/ingest/escpos. The server keeps parsing; printing no longer depends on it.
+	Relay bool `yaml:"relay"`
+	// MaxJobAge: a job the relay delivers later than this (server was down) is taken off the spool but makes no
+	// order: the kitchen cooked it from paper long ago. Default 10 min.
+	MaxJobAge Duration `yaml:"max_job_age"`
 }
 
 type Notify struct {

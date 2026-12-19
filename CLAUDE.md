@@ -19,6 +19,7 @@ make windows      # totéž pro Windows 11 (služba Windows, zvuk přes winmm); 
 
 ## Mapa
 - `cmd/server` – predavka-server (jedna binárka, vestavěné web displeje); `cmd/install` – instalátor pro Linux a Windows 11
+- `cmd/relay` – predavka-relay: tisk bonů nezávislý na serveru (`internal/relay`, `docs/relay.md`)
 - `internal/` – queue, eta, tts, ingest/escpos, hub (WebSocket), api, store (SQLite), config
 - `web/` – displeje v prohlížeči (kitchen, pass, floor, tablet, admin)
 - `apps/display` – Flutter aplikace (Android TV / tablet / web / macOS)

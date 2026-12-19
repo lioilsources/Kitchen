@@ -111,6 +111,8 @@ escpos:
   listen: ":9100"                # pokladna tiskne sem místo na tiskárnu
   forward: "<printer-ip>:9100"   # skutečná kuchyňská tiskárna (prázdné = jen odposlech)
   charset: cp852                 # cp852 | cp1250 | utf8 (ESC t n v datech má přednost)
+  # relay: true                  # tisk obstarává predavka-relay (docs/relay.md); listen a forward se pak nepoužijí
+  # max_job_age: 10m             # s relay: starší bon z fronty se po výpadku serveru už neukáže
   # Regexy se dají přepsat per restaurace (výchozí viz internal/ingest/escpos/parse.go):
   # table_re: '(?i)st[ůu]l\s*(?P<table>\d+)'
   # item_re:  '^\s*(?P<qty>\d+)\s*x\s+(?P<name>.+)$'
