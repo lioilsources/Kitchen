@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -31,6 +32,7 @@ func main() {
 	debug := flag.Bool("debug", false, "debug logging")
 	checkOnly := flag.Bool("check", false, "check the config (menu, stations, bon regexes, printer, voice output) and exit; status 1 when something is wrong")
 	speak := flag.Bool("speak", false, "with -check: also play a test sentence through the configured voice output")
+	logPath := flag.String("log", "", "write the log to this file instead of stderr (Windows: a scheduled task or a service has no console)")
 	flag.Parse()
 	if *checkOnly {
 		os.Exit(runCheck(*cfgPath, *speak, os.Stdout))
@@ -39,11 +41,45 @@ func main() {
 	if *debug {
 		level = slog.LevelDebug
 	}
-	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level})))
-	if err := run(*cfgPath); err != nil {
+	var logTo io.Writer = os.Stderr
+	if *logPath != "" {
+		f, err := openLog(*logPath)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "log:", err)
+			os.Exit(1)
+		}
+		defer f.Close()
+		logTo = f
+	}
+	slog.SetDefault(slog.New(slog.NewTextHandler(logTo, &slog.HandlerOptions{Level: level})))
+	// Started by the Windows service manager: it tells us when to stop instead of a signal.
+	if handled, err := runAsService(func(ctx context.Context) error { return run(ctx, *cfgPath) }); handled {
+		if err != nil {
+			slog.Error("fatal", "err", err)
+			os.Exit(1)
+		}
+		return
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := run(ctx, *cfgPath); err != nil {
 		slog.Error("fatal", "err", err)
 		os.Exit(1)
 	}
+}
+
+// maxLog: a log file past this size is moved aside (one generation, <name>.1) when the server starts.
+const maxLog = 10 << 20
+
+// openLog opens the log file for appending and keeps it from growing without bound.
+func openLog(path string) (*os.File, error) {
+	if st, err := os.Stat(path); err == nil && st.Size() > maxLog {
+		os.Remove(path + ".1")
+		if err := os.Rename(path, path+".1"); err != nil {
+			return nil, err
+		}
+	}
+	return os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 }
 
 // runCheck validates the config without starting anything and returns the process exit status.
@@ -56,12 +92,12 @@ func runCheck(cfgPath string, speak bool, w io.Writer) int {
 	return 0
 }
 
-func run(cfgPath string) error {
+func run(ctx context.Context, cfgPath string) error {
 	cfg, err := config.Load(cfgPath)
 	if err != nil {
 		return err
 	}
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, stop := context.WithCancel(ctx)
 	defer stop()
 
 	st, err := store.Open(cfg.DataFile)

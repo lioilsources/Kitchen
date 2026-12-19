@@ -17,6 +17,7 @@ Vše běží lokálně na LAN (jeden mini PC), bez cloudu, česky. Plán: [`docs
 | Fáze 1 jádro: event store, fronta, claim, ETA, učení prep-time, eskalace, fire chodů, WS hub, admin, simulátor | ✓ (bez pilotu) |
 | Příprava pilotu: rastrový bon, vzorek bonu z pokladny, sloučené hlášky, kompaktní plac, měření, kontrola konfigurace, postup a návody | ✓ → [`docs/pilot-runbook.md`](docs/pilot-runbook.md) |
 | Instalace na Linux jedním příkazem | ✓ testy na falešném stroji; **na čistém stroji neověřeno** → [postup](docs/install-linux.md) |
+| Instalace na Windows 11 jedním příkazem (služba, nativní zvuk) | ✓ testy na falešném stroji, překlad pro Windows; **na skutečném Windows neověřeno** → [postup](docs/install-windows.md) |
 | Zkouška na cílovém stroji: hlas v klidu (latence pod 1 s) | neověřeno, čeká na cílový stroj → [postup](docs/target-machine-test.md) |
 | Zkouška na cílovém stroji: simulovaná špička (chyby, rychlost syntézy, zátěž) | neověřeno, čeká na cílový stroj |
 | Zkouška na cílovém stroji: Snapcast, dva klienti bez ozvěny | neověřeno, čeká na cílový stroj |
@@ -149,7 +150,12 @@ sudo ./predavka-install-linux-amd64         # na boxu; jde opakovat, existujíc�
 
 Celý postup od Ubuntu Serveru po kontrolní seznam: [`docs/install-linux.md`](docs/install-linux.md). Instalátor nastaví
 jméno `predavka.local`, účet a službu systemd, hlas Piper, zákaz uspávání a firewall. Na skutečném stroji zatím
-neověřeno. Windows 11: [zpráva ze spiku](docs/spikes/04-windows.md), doporučení je Linux.
+neověřeno.
+
+Windows 11 (Home i Pro, jeden reproduktor u počítače): `make windows`, potom na počítači v příkazovém řádku jako správce
+`predavka-install-windows-amd64.exe`. Založí službu Windows, hlas, firewall, zákaz uspávání a aktivní hodiny aktualizací;
+postup je v [`docs/install-windows.md`](docs/install-windows.md). Na skutečném Windows zatím neověřeno. Synchronní zvuk
+na víc reproduktorů (Snapcast) je jen na Linuxu.
 
 Před prvním spuštěním a po každé úpravě konfigurace: `predavka-server -config config.yaml -check`. Zkontroluje menu
 a stanice (i názvy z bonu, které by vedly na dvě jídla), regexy bonu, dosažitelnost tiskárny a zvukový výstup; s `-speak`
