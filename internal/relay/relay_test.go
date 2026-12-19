@@ -403,19 +403,21 @@ func TestSpoolIsBounded(t *testing.T) {
 		eventually(t, func() string { return fmt.Sprintf("printer has %d B, want %d", len(prn.printed()), len(want)) },
 			func() bool { return bytes.Equal(prn.printed(), want) })
 	}
-	eventually(t, func() string { return fmt.Sprintf("spool %v", r.Pending()) }, func() bool { return len(r.Pending()) == 3 })
-	// What is left are the newest three.
+	// What is left are the newest three. The printer gets the bytes before the bon reaches the spool,
+	// so the spool is polled until the fifth bon is in and the second one is gone.
+	wantKept := append(append(bon("3"), bon("4")...), bon("5")...)
 	var kept []byte
-	for _, id := range r.Pending() {
-		b, err := os.ReadFile(filepath.Join(r.SpoolDir(), id+".job"))
-		if err != nil {
-			t.Fatal(err)
+	eventually(t, func() string { return fmt.Sprintf("spool keeps %q, want the three newest bons", kept) }, func() bool {
+		kept = nil
+		for _, id := range r.Pending() {
+			b, err := os.ReadFile(filepath.Join(r.SpoolDir(), id+".job"))
+			if err != nil {
+				return false // dropped between listing and reading
+			}
+			kept = append(kept, b...)
 		}
-		kept = append(kept, b...)
-	}
-	if wantKept := append(append(bon("3"), bon("4")...), bon("5")...); !bytes.Equal(kept, wantKept) {
-		t.Errorf("spool keeps %q, want the three newest bons", kept)
-	}
+		return bytes.Equal(kept, wantKept)
+	})
 }
 
 // With neither printer nor server there is nobody to take the bon. The relay must not swallow it:
