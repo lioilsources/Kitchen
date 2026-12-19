@@ -45,6 +45,7 @@ func (s *Server) Handler() http.Handler {
 			"prep":             s.Engine.PrepStats(),
 			"voice_latency_ms": s.Latency().Milliseconds(),
 			"displays":         s.Clients(),
+			"unknown_items":    s.Engine.Unknown(),
 		}
 		if s.Voice != nil {
 			stats["voice"] = s.Voice()
