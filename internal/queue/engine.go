@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -60,6 +61,7 @@ type Engine struct {
 	seq    int64
 
 	alerted  map[string]time.Time // klíč eskalace → kdy naposledy hlášeno
+	unknown  UnknownItems         // order lines that matched no dish (since start)
 	etaShown map[string]shownETA  // stůl → co ukazuje displej na place (mění se max 1× za eta_refresh)
 	onChange []func()
 }
@@ -241,6 +243,7 @@ func (e *Engine) AddOrder(in NewOrder) (*model.Order, error) {
 			if it.Name == "" {
 				it.Name = l.SKU
 			}
+			e.noteUnknown(it.Name, in.Table, in.Source, it.Station)
 		}
 		if it.Course == 0 {
 			it.Course = 1
@@ -265,6 +268,41 @@ func (e *Engine) AddOrder(in NewOrder) (*model.Order, error) {
 	e.mu.Unlock()
 	e.changed()
 	return o, nil
+}
+
+// UnknownItems counts order lines that matched no dish of the menu since the server started
+// (GET /api/stats → unknown_items). Such a line still becomes an item, on the first station.
+type UnknownItems struct {
+	Count  int        `json:"count"`
+	Names  []string   `json:"names,omitempty"` // distinct names, the latest unknownNamesMax
+	LastAt *time.Time `json:"last_at,omitempty"`
+}
+
+const unknownNamesMax = 20
+
+// noteUnknown records a line that is not in the menu; the caller holds e.mu.
+func (e *Engine) noteUnknown(name, table, source, station string) {
+	now := e.now()
+	e.unknown.Count++
+	e.unknown.LastAt = &now
+	if i := slices.Index(e.unknown.Names, name); i >= 0 {
+		e.unknown.Names = slices.Delete(e.unknown.Names, i, i+1)
+	}
+	e.unknown.Names = append(e.unknown.Names, name)
+	if n := len(e.unknown.Names); n > unknownNamesMax {
+		e.unknown.Names = e.unknown.Names[n-unknownNamesMax:]
+	}
+	slog.Warn("order line is not in the menu, sent to the first station — add the name to aliases",
+		"name", name, "table", table, "source", source, "station", station)
+}
+
+// Unknown returns the lines that matched no dish since the server started.
+func (e *Engine) Unknown() UnknownItems {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	u := e.unknown
+	u.Names = slices.Clone(u.Names)
+	return u
 }
 
 // resolve maps an order line to a dish of the menu (see config.Find for the rules).
