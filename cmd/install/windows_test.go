@@ -236,8 +236,13 @@ func (w *winbox) did(prefix string) bool {
 
 func winInstall(t *testing.T, w *winbox, o options) (string, error) {
 	t.Helper()
-	def := options{Windows: true, Bin: winSrc, Prefix: `C:\Predavka`, Hostname: "predavka", Timezone: "Central Europe Standard Time",
+	// The defaults of the flags on Windows (cmd/install/main.go).
+	def := options{Windows: true, Bin: winSrc, Prefix: `C:\Predavka`, Timezone: "Central Europe Standard Time",
 		Audio: "play", Voice: "cs_CZ-jirka-medium", Start: "service", Edition: "auto", ActiveHours: "9-3"}
+	if o.Prefix != "" {
+		def.Prefix = o.Prefix
+	}
+	def.Hostname = o.Hostname
 	if o.Start != "" {
 		def.Start = o.Start
 	}
@@ -258,7 +263,8 @@ func winInstall(t *testing.T, w *winbox, o options) (string, error) {
 // machine, and repeating the command changes nothing.
 func TestWindowsInstallIsIdempotent(t *testing.T) {
 	w := newWinbox()
-	out, err := winInstall(t, w, options{Printer: "printer.example:9100"})
+	o := options{Printer: "printer.example:9100", Hostname: "predavka"}
+	out, err := winInstall(t, w, o)
 	if err != nil {
 		t.Fatalf("first run: %v\n%s", err, out)
 	}
@@ -291,7 +297,7 @@ func TestWindowsInstallIsIdempotent(t *testing.T) {
 		t.Errorf("output does not tell where the displays are:\n%s", out)
 	}
 
-	out, err = winInstall(t, w, options{Printer: "printer.example:9100"})
+	out, err = winInstall(t, w, o)
 	if err != nil {
 		t.Fatalf("second run: %v\n%s", err, out)
 	}
@@ -300,6 +306,54 @@ func TestWindowsInstallIsIdempotent(t *testing.T) {
 	}
 	if !strings.Contains(out, "změněno kroků: 0") {
 		t.Errorf("second run should report no change:\n%s", out)
+	}
+}
+
+// By default the machine keeps its name (the first real installation ran on somebody's own
+// computer). An empty value typed in PowerShell as -hostname '""' arrives, depending on the
+// PowerShell version, as nothing or as the two quote characters: both mean "keep the name".
+func TestWindowsKeepsMachineName(t *testing.T) {
+	for _, hostname := range []string{"", `""`, "''"} {
+		w := newWinbox()
+		out, err := winInstall(t, w, options{Hostname: hostname})
+		if err != nil {
+			t.Fatalf("-hostname %q: %v\n%s", hostname, err, out)
+		}
+		if w.name != "DESKTOP-ABC123" || w.did("powershell") || strings.Contains(out, "RESTARTUJ") {
+			t.Errorf("-hostname %q: the machine is now %q, changes %v", hostname, w.name, w.changes)
+		}
+		// Displays are told the address first (phones do not always resolve .local), then the real name.
+		if !strings.Contains(out, "http://<adresa počítače>:8080") || !strings.Contains(out, "http://desktop-abc123.local:8080") {
+			t.Errorf("-hostname %q: output does not tell where the displays are:\n%s", hostname, out)
+		}
+	}
+}
+
+// After the first real installation the voice helper was patched by hand on the machine. The next
+// installation has to notice that the file differs, put the shipped one back and restart the server.
+func TestWindowsReplacesEditedHelper(t *testing.T) {
+	const helper = `C:\Predavka\piperd.py`
+	w := newWinbox()
+	if out, err := winInstall(t, w, options{}); err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	shipped := string(w.files[helper])
+	if !strings.Contains(shipped, `reconfigure(encoding="utf-8"`) {
+		t.Fatal("the shipped piperd.py does not switch its pipes to UTF-8")
+	}
+	w.files[helper] = []byte(strings.Replace(shipped, "def main() -> None:", "import io  # edited by hand\n\n\ndef main() -> None:", 1))
+	out, err := winInstall(t, w, options{})
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if string(w.files[helper]) != shipped || !strings.Contains(out, "piperd.py: jiná verze") {
+		t.Errorf("the edited helper was not replaced:\n%s", out)
+	}
+	if !w.did("sc stop") || !w.did("sc start") || !w.svc.running {
+		t.Errorf("the server has to be restarted to load the new helper: %v", w.changes)
+	}
+	if out, err := winInstall(t, w, options{}); err != nil || len(w.changes) != 0 {
+		t.Errorf("run after the replacement: err %v, changes %v\n%s", err, w.changes, out)
 	}
 }
 
@@ -473,6 +527,10 @@ func TestWindowsRefusals(t *testing.T) {
 	w = newWinbox()
 	if _, err := winInstall(t, w, options{Audio: "snapcast"}); err == nil || !strings.Contains(err.Error(), "snapcast") {
 		t.Errorf("snapcast on Windows: %v", err)
+	}
+	// The system tools print paths in the console code page, so the installer could not compare them.
+	if _, err := winInstall(t, w, options{Prefix: `C:\Předávka`}); err == nil || !strings.Contains(err.Error(), "bez diakritiky") || len(w.changes) != 0 {
+		t.Errorf("directory with diacritics: err %v, changes %v", err, w.changes)
 	}
 	w = newWinbox()
 	w.python = false

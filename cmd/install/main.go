@@ -8,7 +8,7 @@
 // On Windows 11 the same program installs the server as a Windows service (or as a task started at
 // logon), from a console opened "as administrator":
 //
-//	predavka-install-windows-amd64.exe -printer <printer-ip>:9100
+//	.\predavka-install-windows-amd64.exe -printer <printer-ip>:9100
 //
 // Every step first looks at the machine and changes it only when needed, so the same command
 // installs, repairs and upgrades. An existing config.yaml is never touched. See docs/install-linux.md
@@ -21,13 +21,17 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+
+	"github.com/lioilsources/Kitchen/internal/buildinfo"
 )
 
 func main() {
 	o := options{Windows: runtime.GOOS == "windows"}
-	prefix, timezone := "/opt/predavka", "Europe/Prague"
+	prefix, timezone, hostname := "/opt/predavka", "Europe/Prague", "predavka"
 	if o.Windows {
-		prefix, timezone = `C:\Predavka`, "Central Europe Standard Time"
+		// A Windows machine keeps its name unless asked: renaming needs a restart and the machine
+		// is often somebody's own computer.
+		prefix, timezone, hostname = `C:\Predavka`, "Central Europe Standard Time", ""
 		flag.StringVar(&o.Start, "start", "service", "how the server starts: service (Windows service, runs without logon) | task (at user logon; needs automatic logon, sound is certain)")
 		flag.BoolVar(&o.Restart, "restart", false, "restart the server even when nothing changed (after editing config.yaml); the config is checked first")
 		flag.StringVar(&o.Edition, "edition", "auto", "Windows edition: auto | home | pro (Pro also gets the update policy)")
@@ -35,7 +39,7 @@ func main() {
 	}
 	flag.StringVar(&o.Bin, "bin", "", "predavka-server binary to install (default: next to this installer)")
 	flag.StringVar(&o.Prefix, "prefix", prefix, "installation directory")
-	flag.StringVar(&o.Hostname, "hostname", "predavka", "machine name; displays then open http://<name>.local:8080 (empty = keep the current name)")
+	flag.StringVar(&o.Hostname, "hostname", hostname, "rename the machine; displays then open http://<name>.local:8080 (empty = keep the current name)")
 	flag.StringVar(&o.Timezone, "timezone", timezone, "time zone of the venue (empty = keep the current one); on Windows a tzutil name")
 	flag.StringVar(&o.Audio, "audio", "play", "voice output: play (sound card of this machine) | snapcast (synchronised network speakers, Linux only) | none")
 	flag.StringVar(&o.Voice, "voice", "cs_CZ-jirka-medium", "Piper voice to download")
@@ -50,6 +54,7 @@ func main() {
 	if o.Bin == "" {
 		o.Bin = findServer()
 	}
+	fmt.Printf("Předávka, instalátor (sestavení %s)\n", buildinfo.String())
 	in := &installer{o: o, sys: realSystem{}, out: os.Stdout}
 	if err := in.run(); err != nil {
 		fmt.Fprintf(os.Stderr, "\nCHYBA: %v\nPo opravě spusť stejný příkaz znovu; hotové kroky se přeskočí.\n", err)

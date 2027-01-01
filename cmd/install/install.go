@@ -92,6 +92,9 @@ func (in *installer) p(elem ...string) string {
 }
 
 func (in *installer) run() error {
+	if in.o.Windows {
+		in.o.unquote()
+	}
 	o := in.o
 	steps := in.steps
 	if o.Windows {
