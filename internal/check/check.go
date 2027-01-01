@@ -265,6 +265,14 @@ func bons(r *report, cfg *config.Config, opt Options) {
 		r.add(Fail, "bony", "escpos.charset %q neznám (cp852, cp1250, utf8)", e.Charset)
 		ok = false
 	}
+	if e.Relay {
+		// The relay owns the printer port and the printer; it prints whether this server runs or not.
+		if ok {
+			r.add(OK, "bony", "regexy a kódová stránka v pořádku, bony dodává predavka-relay")
+		}
+		r.add(OK, "tiskárna", "tisk obstarává predavka-relay (systemctl status predavka-relay)")
+		return
+	}
 	if ok {
 		r.add(OK, "bony", "regexy a kódová stránka v pořádku, poslouchám na %s", e.Listen)
 	}

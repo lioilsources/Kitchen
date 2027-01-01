@@ -17,6 +17,7 @@ build:
 	go build -o bin/escpos-capture ./tools/escpos-capture
 	go build -o bin/escpos-parse ./tools/escpos-parse
 	go build -o bin/report ./tools/report
+	go build -o bin/predavka-relay ./cmd/relay
 
 test:
 	go vet ./...
@@ -41,6 +42,7 @@ linux:
 	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-server-linux-amd64 ./cmd/server
 	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-install-linux-amd64 ./cmd/install
 	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-report-linux-amd64 ./tools/report
+	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-relay-linux-amd64 ./cmd/relay
 	$(call no-local-paths,bin/predavka-*-linux-amd64)
 
 # Počítač s Windows 11; postup docs/install-windows.md

@@ -166,7 +166,7 @@ func TestProxyForwardsRasterBonAndWarns(t *testing.T) {
 	var mu sync.Mutex
 	var tables []string
 	proxy := &Proxy{Listen: addr, Forward: printer.ln.Addr().String(), Parser: parser,
-		OnTicket: func(tk Ticket) { mu.Lock(); tables = append(tables, tk.Table); mu.Unlock() }}
+		OnTicket: func(tk Ticket) error { mu.Lock(); tables = append(tables, tk.Table); mu.Unlock(); return nil }}
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() { done <- proxy.Run(ctx) }()

@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 	"unicode"
 
 	"golang.org/x/text/encoding"
@@ -29,6 +30,10 @@ type Ticket struct {
 	// Raster: the bon carries image data (GS v 0, GS ( L, GS 8 L, ESC *). A logo is harmless;
 	// a POS that prints the whole bon as a picture leaves no text to parse — see ImageOnly.
 	Raster bool
+	// Key and PrintedAt are set for bons that come from a spooled print job (predavka-relay): the job id plus
+	// the bon's position in the job, and when the relay captured it. Empty for bons read off the wire.
+	Key       string    `json:"-"`
+	PrintedAt time.Time `json:"-"`
 }
 
 // ImageOnly reports a bon printed as a picture: image data and no readable text.

@@ -149,6 +149,21 @@ func TestPrinterReachability(t *testing.T) {
 	}
 }
 
+// With predavka-relay in front, the printer is the relay's business: the server must not fail its check
+// (and refuse to start after an update) because the printer happens to be off.
+func TestRelayModeLeavesThePrinterToTheRelay(t *testing.T) {
+	path := write(t, deadAddr(t), func(s string) string { return strings.Replace(s, "charset: cp852}", "charset: cp852, relay: true}", 1) })
+	rs := Run(path, Options{DialTimeout: time.Second})
+	if Failed(rs) {
+		t.Fatalf("relay mode failed on an unreachable printer: %q", failures(rs))
+	}
+	var out bytes.Buffer
+	Print(&out, rs)
+	if !strings.Contains(out.String(), "predavka-relay") {
+		t.Errorf("the check does not say who prints:\n%s", out.String())
+	}
+}
+
 func TestVoiceOutput(t *testing.T) {
 	voice := func(tts string) []Result {
 		return Run(write(t, printer(t), func(s string) string {

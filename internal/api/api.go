@@ -4,12 +4,14 @@ package api
 import (
 	"encoding/json"
 	"errors"
+	"io"
 	"io/fs"
 	"log/slog"
 	"net/http"
 	"time"
 
 	"github.com/lioilsources/Kitchen/internal/queue"
+	"github.com/lioilsources/Kitchen/internal/relay"
 )
 
 type Server struct {
@@ -20,6 +22,9 @@ type Server struct {
 	Art     fs.FS // volitelně obrázky jídel (config art_dir), servírované na /art/
 	Latency func() time.Duration
 	Voice   func() any // voice output counters (tts.VoiceStats); nil = not reported
+	// Ingest takes one print job from predavka-relay: its spool id, when it was captured and the raw bytes.
+	// An error means "bring it again"; nil Ingest = bons are not read (404).
+	Ingest  func(id string, at time.Time, raw []byte) (any, error)
 	Clients func() int
 	EscPOS  func() any // počitadla čtení bonů pro admin (nil = bony se nečtou)
 }
@@ -29,6 +34,7 @@ func (s *Server) Handler() http.Handler {
 	mux.Handle("GET /ws", s.WS)
 	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, s.Engine.Snapshot()) })
 	mux.HandleFunc("POST /api/orders", s.postOrder)
+	mux.HandleFunc("POST "+relay.IngestPath, s.ingestJob)
 	mux.HandleFunc("POST /api/items/{id}/{action}", s.itemAction)
 	mux.HandleFunc("POST /api/stations/{id}/bump", s.stationBump)
 	mux.HandleFunc("POST /api/tables/{table}/{action}", s.tableAction)
@@ -80,6 +86,46 @@ func (s *Server) postOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 201, o)
+}
+
+// ingestJob takes one spooled print job from predavka-relay. The reply decides what the relay does with it:
+// 2xx = done, remove it from the spool; 400/413 = never bring it again; anything else = keep it and retry.
+func (s *Server) ingestJob(w http.ResponseWriter, r *http.Request) {
+	if s.Ingest == nil {
+		writeJSON(w, 404, errBody("bons are not read on this server (escpos.enabled)"))
+		return
+	}
+	id := r.Header.Get(relay.HeaderJobID)
+	if id == "" || len(id) > 128 {
+		writeJSON(w, 400, errBody("missing "+relay.HeaderJobID+" header"))
+		return
+	}
+	at := time.Now()
+	if h := r.Header.Get(relay.HeaderJobAt); h != "" {
+		t, err := time.Parse(time.RFC3339Nano, h)
+		if err != nil {
+			writeJSON(w, 400, errBody("bad "+relay.HeaderJobAt+" header"))
+			return
+		}
+		at = t
+	}
+	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, relay.MaxJob))
+	if err != nil {
+		var tooBig *http.MaxBytesError
+		if errors.As(err, &tooBig) {
+			writeJSON(w, 413, errBody("print job too large"))
+			return
+		}
+		writeJSON(w, 500, errBody(err.Error())) // the connection broke: the relay tries again
+		return
+	}
+	res, err := s.Ingest(id, at, raw)
+	if err != nil {
+		slog.Error("ingest: job not stored, the relay will bring it again", "job", id, "err", err)
+		writeJSON(w, 503, errBody(err.Error()))
+		return
+	}
+	writeJSON(w, 200, res)
 }
 
 var itemActions = map[string]bool{

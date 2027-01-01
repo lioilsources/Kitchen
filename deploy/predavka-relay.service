@@ -1,0 +1,20 @@
+[Unit]
+Description=Předávka relay (tisk bonů nezávislý na serveru)
+After=network-online.target
+Wants=network-online.target
+# Záměrně bez vazby na predavka.service: relay musí tisknout, i když server neběží.
+
+[Service]
+User=predavka
+StateDirectory=predavka-relay
+# Adresu tiskárny nastav jednou při instalaci: sudo systemctl edit predavka-relay
+#   [Service]
+#   Environment=PRINTER=<printer-ip>:9100
+Environment=PRINTER=
+Environment=SERVER=http://127.0.0.1:8080
+ExecStart=/opt/predavka/predavka-relay -listen :9100 -printer ${PRINTER} -server ${SERVER} -spool /var/lib/predavka-relay
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
