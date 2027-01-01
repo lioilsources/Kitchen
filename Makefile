@@ -1,5 +1,14 @@
 CONFIG ?= config.dev.yaml
-.PHONY: build test run sim bon app-web linux windows
+.PHONY: build test run sim bon app-web linux windows windows-zip
+
+# Soubory, které se rozdávají (linux, windows), se staví s -trimpath: v binárce nezůstanou cesty z vývojového
+# počítače. VERSION=windows-test-2 pojmenuje vydání; jméno je pak v logu serveru a na prvním řádku instalátoru.
+VERSION ?=
+DIST = CGO_ENABLED=0 go build -trimpath -ldflags "-X github.com/lioilsources/Kitchen/internal/buildinfo.Version=$(VERSION)"
+WINDOWS_ZIP = predavka-$(or $(VERSION),windows).zip
+# $(call no-local-paths,soubory): zastaví make, když v souborech zůstala domovská složka nebo cesta k repu.
+no-local-paths = @! LC_ALL=C grep -a -l -F -e "$(HOME)" -e "$(CURDIR)" $(1) \
+	|| { echo "V souborech zůstala cesta z tohoto počítače."; exit 1; }
 
 build:
 	go build -o bin/predavka-server ./cmd/server
@@ -30,13 +39,24 @@ app-web:
 
 # N100 box (Linux amd64); čistý Go SQLite → bez CGO
 linux:
-	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-server-linux-amd64 ./cmd/server
-	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-install-linux-amd64 ./cmd/install
-	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-report-linux-amd64 ./tools/report
-	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-relay-linux-amd64 ./cmd/relay
+	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-server-linux-amd64 ./cmd/server
+	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-install-linux-amd64 ./cmd/install
+	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-report-linux-amd64 ./tools/report
+	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-relay-linux-amd64 ./cmd/relay
+	$(call no-local-paths,bin/predavka-*-linux-amd64)
 
-# Mini PC s Windows 11; postup docs/install-windows.md
+# Počítač s Windows 11; postup docs/install-windows.md
 windows:
-	GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-server-windows-amd64.exe ./cmd/server
-	GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-install-windows-amd64.exe ./cmd/install
-	GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o bin/predavka-report-windows-amd64.exe ./tools/report
+	GOOS=windows GOARCH=amd64 $(DIST) -o bin/predavka-server-windows-amd64.exe ./cmd/server
+	GOOS=windows GOARCH=amd64 $(DIST) -o bin/predavka-install-windows-amd64.exe ./cmd/install
+	GOOS=windows GOARCH=amd64 $(DIST) -o bin/predavka-report-windows-amd64.exe ./tools/report
+	$(call no-local-paths,bin/predavka-*-windows-amd64.exe)
+
+# Balík ke stažení: tři programy a návod ke zkoušce (docs/windows-test.md jako NAVOD.md).
+# VERSION=windows-test-2 make windows-zip → bin/predavka-windows-test-2.zip
+windows-zip: windows
+	rm -f bin/$(WINDOWS_ZIP)
+	cp docs/windows-test.md bin/NAVOD.md
+	cd bin && zip -q -X $(WINDOWS_ZIP) predavka-install-windows-amd64.exe predavka-report-windows-amd64.exe \
+		predavka-server-windows-amd64.exe NAVOD.md
+	@echo bin/$(WINDOWS_ZIP)

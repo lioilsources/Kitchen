@@ -15,6 +15,7 @@ make sim          # simulovaný provoz
 make app-web      # Flutter web build servírovaný na /app/
 make linux        # server, instalátor a měření pilotu pro N100 box (bez CGO); postup docs/install-linux.md
 make windows      # totéž pro Windows 11 (služba Windows, zvuk přes winmm); postup docs/install-windows.md
+VERSION=windows-test-2 make windows-zip   # balík ke stažení s návodem docs/windows-test.md (vždy -trimpath)
 ```
 
 ## Mapa

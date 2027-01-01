@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf16"
 
 	"github.com/lioilsources/Kitchen/docs"
@@ -35,8 +36,23 @@ const (
 // wp joins a Windows path (the installer logic also runs in tests on other systems).
 func wp(elem ...string) string { return strings.Join(elem, `\`) }
 
+// unquote drops quote characters around the values. PowerShell has no plain way to hand an empty
+// value to a program: depending on its version, -hostname '""' arrives as an empty value or as the
+// two quote characters themselves.
+func (o *options) unquote() {
+	for _, v := range []*string{&o.Bin, &o.Prefix, &o.Hostname, &o.Timezone, &o.Audio, &o.Voice, &o.Printer,
+		&o.Start, &o.Edition, &o.ActiveHours} {
+		*v = strings.Trim(*v, `"'`)
+	}
+}
+
 func (in *installer) winValidate() error {
 	o := in.o
+	// The system tools print paths in the console code page; the installer compares them with what
+	// it wants (sc qc). A directory with diacritics would look different on every run.
+	if strings.ContainsFunc(o.Prefix, func(r rune) bool { return r > unicode.MaxASCII }) {
+		return fmt.Errorf("-prefix %q: složka instalace smí mít v cestě jen písmena bez diakritiky (např. C:\\Predavka)", o.Prefix)
+	}
 	switch o.Audio {
 	case "play", "none":
 	case "snapcast":
@@ -89,7 +105,9 @@ func (in *installer) winDone() {
 	}
 	cfg := in.p("config.yaml")
 	fmt.Fprintf(in.out, "\nHotovo (změněno kroků: %d).\n", in.changed)
-	fmt.Fprintf(in.out, "  Displeje:      http://%s.local%s\n", strings.ToLower(host), in.ports().web)
+	// Phones and tablets do not always resolve .local names; the address always works.
+	fmt.Fprintf(in.out, "  Displeje:      http://<adresa počítače>%s (adresu ukáže ipconfig, řádek IPv4)\n", in.ports().web)
+	fmt.Fprintf(in.out, "                 nebo http://%s.local%s\n", strings.ToLower(host), in.ports().web)
 	fmt.Fprintf(in.out, "  Konfigurace:   %s (menu, stanice, tiskárna); po úpravě spusť instalátor s -restart\n", cfg)
 	fmt.Fprintf(in.out, "  Kontrola:      %s -check -speak -config %s\n", in.p(winExe), cfg)
 	fmt.Fprintf(in.out, "  Log:           %s\n", in.p("predavka.log"))
