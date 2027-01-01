@@ -43,7 +43,7 @@ func New(c config.TTS) (Speaker, error) {
 		if script == "" {
 			script = "deploy/piperd.py"
 		}
-		syn = &piperd{cmd: []string{py, "-I", script, c.PiperModel}}
+		syn = &piperd{cmd: piperdCommand(py, script, c.PiperModel)}
 	case "say":
 		v := c.SayVoice
 		if v == "" {
@@ -137,6 +137,10 @@ func (p piper) WAV(ctx context.Context, text string) ([]byte, error) {
 	f.Close()
 	defer os.Remove(f.Name())
 	cmd := exec.CommandContext(ctx, p.bin, "--model", p.model, "--output_file", f.Name())
+	// The sentence goes in as UTF-8. When piper_bin is the Python entry point of piper-tts, Python on
+	// Windows would read it in the ANSI code page; these variables switch it to UTF-8 (a native piper
+	// binary ignores them).
+	cmd.Env = append(os.Environ(), "PYTHONUTF8=1", "PYTHONIOENCODING=utf-8")
 	cmd.Stdin = bytes.NewBufferString(text)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
@@ -144,6 +148,47 @@ func (p piper) WAV(ctx context.Context, text string) ([]byte, error) {
 		return nil, fmt.Errorf("piper: %w: %s", err, lastLine(stderr.String()))
 	}
 	return os.ReadFile(f.Name())
+}
+
+// piperdCommand is the command line of the voice helper (deploy/piperd.py).
+//
+// -I keeps the helper away from the current directory and the user's own Python packages. It also
+// makes Python ignore every PYTHON* variable, PYTHONUTF8 included, so UTF-8 has to be asked for on
+// the command line: without -X utf8 Python on Windows reads the pipe in the ANSI code page (cp1250)
+// and every Czech letter with a diacritic reaches the voice as two wrong characters.
+func piperdCommand(python, script, model string) []string {
+	return []string{python, "-I", "-X", "utf8", script, model}
+}
+
+// helperLog copies what the helper prints on stderr into the server log, line by line. A service or
+// a scheduled task has no console, so a Python traceback would otherwise be lost.
+type helperLog struct {
+	buf  []byte
+	last string            // the last line seen: for a Python traceback that is the error itself
+	emit func(line string) // tests; nil = the server log
+}
+
+func (w *helperLog) Write(p []byte) (int, error) {
+	w.buf = append(w.buf, p...)
+	for {
+		i := bytes.IndexByte(w.buf, '\n')
+		if i < 0 {
+			if len(w.buf) < 4096 {
+				break
+			}
+			i = len(w.buf) - 1 // a very long line: log what there is
+		}
+		if line := strings.TrimSpace(string(w.buf[:i+1])); line != "" {
+			w.last = line
+			if w.emit != nil {
+				w.emit(line)
+			} else {
+				slog.Info("piperd: " + line)
+			}
+		}
+		w.buf = w.buf[i+1:]
+	}
+	return len(p), nil
 }
 
 // piperd keeps one Piper process with the voice loaded (deploy/piperd.py); restarts it on failure.
@@ -165,10 +210,9 @@ func (p *piperd) start() error {
 	if err != nil {
 		return err
 	}
-	cmd.Stderr = os.Stderr
-	// Sentences go to the helper as UTF-8. Python on Windows would read a pipe in the ANSI code
-	// page and garble Czech letters; on Linux these variables change nothing.
-	cmd.Env = append(os.Environ(), "PYTHONUTF8=1", "PYTHONIOENCODING=utf-8")
+	stderr := &helperLog{}
+	cmd.Stderr = stderr
+	cmd.WaitDelay = 2 * time.Second // do not wait for stderr forever once the helper is gone
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("piperd: %w", err)
 	}
@@ -176,7 +220,10 @@ func (p *piperd) start() error {
 	line, err := r.ReadString('\n')
 	if err != nil || strings.TrimSpace(line) != "READY" {
 		cmd.Process.Kill()
-		cmd.Wait()
+		cmd.Wait() // also waits until everything the helper printed on stderr has been read
+		if stderr.last != "" {
+			return fmt.Errorf("piperd: did not start: %s", stderr.last)
+		}
 		return fmt.Errorf("piperd: did not start (%q, %v)", line, err)
 	}
 	p.proc, p.stdin, p.stdout = cmd, stdin, r

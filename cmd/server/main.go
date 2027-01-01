@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/lioilsources/Kitchen/internal/api"
+	"github.com/lioilsources/Kitchen/internal/buildinfo"
 	"github.com/lioilsources/Kitchen/internal/check"
 	"github.com/lioilsources/Kitchen/internal/config"
 	"github.com/lioilsources/Kitchen/internal/eta"
@@ -175,7 +176,8 @@ func run(ctx context.Context, cfgPath string) error {
 		defer cancel()
 		srv.Shutdown(sctx)
 	}()
-	slog.Info("predavka-server listening", "addr", cfg.Listen, "tts", cfg.TTS.Engine+"/"+cfg.TTS.Output, "escpos", cfg.EscPOS.Enabled)
+	slog.Info("predavka-server listening", "addr", cfg.Listen, "tts", cfg.TTS.Engine+"/"+cfg.TTS.Output, "escpos", cfg.EscPOS.Enabled,
+		"build", buildinfo.String())
 	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
