@@ -6,6 +6,9 @@ CONFIG ?= config.dev.yaml
 VERSION ?=
 DIST = CGO_ENABLED=0 go build -trimpath -ldflags "-X github.com/lioilsources/Kitchen/internal/buildinfo.Version=$(VERSION)"
 WINDOWS_ZIP = predavka-$(or $(VERSION),windows).zip
+# $(call no-local-paths,soubory): zastaví make, když v souborech zůstala domovská složka nebo cesta k repu.
+no-local-paths = @! LC_ALL=C grep -a -l -F -e "$(HOME)" -e "$(CURDIR)" $(1) \
+	|| { echo "V souborech zůstala cesta z tohoto počítače."; exit 1; }
 
 build:
 	go build -o bin/predavka-server ./cmd/server
@@ -38,14 +41,14 @@ linux:
 	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-server-linux-amd64 ./cmd/server
 	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-install-linux-amd64 ./cmd/install
 	GOOS=linux GOARCH=amd64 $(DIST) -o bin/predavka-report-linux-amd64 ./tools/report
+	$(call no-local-paths,bin/predavka-*-linux-amd64)
 
 # Počítač s Windows 11; postup docs/install-windows.md
 windows:
 	GOOS=windows GOARCH=amd64 $(DIST) -o bin/predavka-server-windows-amd64.exe ./cmd/server
 	GOOS=windows GOARCH=amd64 $(DIST) -o bin/predavka-install-windows-amd64.exe ./cmd/install
 	GOOS=windows GOARCH=amd64 $(DIST) -o bin/predavka-report-windows-amd64.exe ./tools/report
-	@! LC_ALL=C grep -a -l -F -e "$(HOME)" -e "$(CURDIR)" bin/predavka-*-windows-amd64.exe \
-		|| { echo "V souborech pro Windows zůstala cesta z tohoto počítače."; exit 1; }
+	$(call no-local-paths,bin/predavka-*-windows-amd64.exe)
 
 # Balík ke stažení: tři programy a návod ke zkoušce (docs/windows-test.md jako NAVOD.md).
 # VERSION=windows-test-2 make windows-zip → bin/predavka-windows-test-2.zip
